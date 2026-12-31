@@ -1,0 +1,5012 @@
+{
+ "classes": [
+  {
+   "code": "SR",
+   "name": "SR"
+  }
+ ],
+ "classSubs": [
+  {
+   "classCode": "SR",
+   "code": "RF_KSU1",
+   "name": "RF_KSU1"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_KSU2",
+   "name": "RF_KSU2"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_KSU3",
+   "name": "RF_KSU3"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_LLRF",
+   "name": "RF_LLRF"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_CM1",
+   "name": "RF_CM1"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_CM2",
+   "name": "RF_CM2"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_CM3",
+   "name": "RF_CM3"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_Tuner",
+   "name": "RF_Tuner"
+  },
+  {
+   "classCode": "SR",
+   "code": "RF_CRG",
+   "name": "RF_CRG"
+  },
+  {
+   "classCode": "SR",
+   "code": "Beam Status",
+   "name": "Beam Status"
+  }
+ ],
+ "items": [
+  {
+   "sub": "RF_KSU1",
+   "items": [
+    {
+     "pvKey": "SR:RF:KSU1:AI4",
+     "description": "KSU#1-FI1.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI17",
+     "description": "KSU#1-FI1.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:CALC1",
+     "description": "KSU#1-KLY.CollPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:CALC2",
+     "description": "KSU#1-KLY0.BodPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:CALC3",
+     "description": "KSU#1-KLY0.CavPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG20",
+     "description": "KSU#1-Cos-phi Phase L1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG23",
+     "description": "KSU#1-Current THD Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG26",
+     "description": "KSU#1-Voltage Mean THD Phase L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI1",
+     "description": "KSU#1-HVPS.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI7",
+     "description": "KSU#1-HVPS.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI12",
+     "description": "KSU#1-MOD.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI13",
+     "description": "KSU#1-MOD.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:CALC4",
+     "description": "KSU#1-PS0.Perv",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI3",
+     "description": "KSU#1-D40W.RFPi",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI26",
+     "description": "KSU#1-D40W.RFPr",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI27",
+     "description": "KSU#1-KLY.RFPi",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI32",
+     "description": "KSU#1-KLY.RFPr",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI28",
+     "description": "KSU#1-LD.RFPi",
+     "unit": "kW"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI5",
+     "description": "KSU#1-FOC.1I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI18",
+     "description": "KSU#1-FOC.1V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI6",
+     "description": "KSU#1-FOC.2I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI19",
+     "description": "KSU#1-FOC.2V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI20",
+     "description": "KSU#1-IPS.1V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI9",
+     "description": "KSU#1-IPS.2I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI21",
+     "description": "KSU#1-IPS.2V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI8",
+     "description": "KSU#1-lPS.1I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI48",
+     "description": "KSU#1-CIR.WatFlow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI22",
+     "description": "KSU#1-CIR.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI23",
+     "description": "KSU#1-CIR.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI24",
+     "description": "KSU#1-HVPS Wat Flow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI46",
+     "description": "KSU#1-HVPS.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI47",
+     "description": "KSU#1-HVPS.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI44",
+     "description": "KSU#1-KLY.AirTemp",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI29",
+     "description": "KSU#1-KLY.BodWatVo",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI33",
+     "description": "KSU#1-KLY.BodyWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI34",
+     "description": "KSU#1-KLY.BodyWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI41",
+     "description": "KSU#1-KLY.CavAirTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI35",
+     "description": "KSU#1-KLY.CavWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI36",
+     "description": "KSU#1-KLY.CavWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI37",
+     "description": "KSU#1-KLY.CollWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI38",
+     "description": "KSU#1-KLY.CollWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI30",
+     "description": "KSU#1-KLY.CollWatVo",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI42",
+     "description": "KSU#1-KLY.WinAirTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI43",
+     "description": "KSU#1-KLY.WinAirTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI31",
+     "description": "KSU#1-LD.WatFlow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI39",
+     "description": "KSU#1-LD.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI40",
+     "description": "KSU#1-LD.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG4",
+     "description": "KSU#1-Apparent Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG5",
+     "description": "KSU#1-Apparent Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG6",
+     "description": "KSU#1-Apparent Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG21",
+     "description": "KSU#1-Cos-phi Phase L2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG22",
+     "description": "KSU#1-Cos-phi Phase L3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG14",
+     "description": "KSU#1-Current Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG15",
+     "description": "KSU#1-Current Phase L2",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG16",
+     "description": "KSU#1-Current Phase L3",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG24",
+     "description": "KSU#1-Current THD Phase L2",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG25",
+     "description": "KSU#1-Current THD Phase L3",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG7",
+     "description": "KSU#1-Frequency Phase L1",
+     "unit": "Hz"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG1",
+     "description": "KSU#1-Reactive Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG2",
+     "description": "KSU#1-Reactive Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG3",
+     "description": "KSU#1-Reactive Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG17",
+     "description": "KSU#1-ReaI Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG18",
+     "description": "KSU#1-ReaI Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG19",
+     "description": "KSU#1-ReaI Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG27",
+     "description": "KSU#1-Voltage Mean THD Phase L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG28",
+     "description": "KSU#1-Voltage Mean THD Phase L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG8",
+     "description": "KSU#1-Voltage Phase L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG11",
+     "description": "KSU#1-Voltage Phase L1-L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG9",
+     "description": "KSU#1-Voltage Phase L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG12",
+     "description": "KSU#1-Voltage Phase L2-L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG10",
+     "description": "KSU#1-Voltage Phase L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:UMG13",
+     "description": "KSU#1-Voltage Phase L3-L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI2",
+     "description": "KSU#1-HVPS.llowp",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI10",
+     "description": "KSU#1-KLY.RFPrtot",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU1:CALC5",
+     "description": "KSU#1-RFL.LoadPo",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI25",
+     "description": "KSU#1-Spare_ar6",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI45",
+     "description": "KSU#1-Spare_ti1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI14",
+     "description": "KSU#1-SpareAi1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI15",
+     "description": "KSU#1-SpareAi2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI16",
+     "description": "KSU#1-SpareAi3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU1:AI11",
+     "description": "KSU#1-SpareAi4",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_KSU2",
+   "items": [
+    {
+     "pvKey": "SR:RF:KSU2:AI4",
+     "description": "KSU#2-FI1.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI17",
+     "description": "KSU#2-FI1.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:CALC1",
+     "description": "KSU#2-KLY.CollPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:CALC2",
+     "description": "KSU#2-KLY0.BodPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:CALC3",
+     "description": "KSU#2-KLY0.CavPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG20",
+     "description": "KSU#2-Cos-phi Phase L1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG23",
+     "description": "KSU#2-Current THD Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG26",
+     "description": "KSU#2-Voltage Mean THD Phase L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI1",
+     "description": "KSU#2-HVPS.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI7",
+     "description": "KSU#2-HVPS.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI12",
+     "description": "KSU#2-MOD.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI13",
+     "description": "KSU#2-MOD.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:CALC4",
+     "description": "KSU#2-PS0.Perv",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI3",
+     "description": "KSU#2-D40W.RFPi",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI26",
+     "description": "KSU#2-D40W.RFPr",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI27",
+     "description": "KSU#2-KLY.RFPi",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI32",
+     "description": "KSU#2-KLY.RFPr",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI28",
+     "description": "KSU#2-LD.RFPi",
+     "unit": "kW"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI5",
+     "description": "KSU#2-FOC.1I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI18",
+     "description": "KSU#2-FOC.1V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI6",
+     "description": "KSU#2-FOC.2I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI19",
+     "description": "KSU#2-FOC.2V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI20",
+     "description": "KSU#2-IPS.1V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI9",
+     "description": "KSU#2-IPS.2I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI21",
+     "description": "KSU#2-IPS.2V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI8",
+     "description": "KSU#2-lPS.1I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI48",
+     "description": "KSU#2-CIR.WatFlow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI22",
+     "description": "KSU#2-CIR.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI23",
+     "description": "KSU#2-CIR.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI24",
+     "description": "KSU#2-HVPS Wat Flow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI46",
+     "description": "KSU#2-HVPS.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI47",
+     "description": "KSU#2-HVPS.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI44",
+     "description": "KSU#2-KLY.AirTemp",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI29",
+     "description": "KSU#2-KLY.BodWatVo",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI33",
+     "description": "KSU#2-KLY.BodyWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI34",
+     "description": "KSU#2-KLY.BodyWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI41",
+     "description": "KSU#2-KLY.CavAirTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI35",
+     "description": "KSU#2-KLY.CavWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI36",
+     "description": "KSU#2-KLY.CavWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI37",
+     "description": "KSU#2-KLY.CollWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI38",
+     "description": "KSU#2-KLY.CollWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI30",
+     "description": "KSU#2-KLY.CollWatVo",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI42",
+     "description": "KSU#2-KLY.WinAirTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI43",
+     "description": "KSU#2-KLY.WinAirTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI31",
+     "description": "KSU#2-LD.WatFlow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI39",
+     "description": "KSU#2-LD.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI40",
+     "description": "KSU#2-LD.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG4",
+     "description": "KSU#2-Apparent Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG5",
+     "description": "KSU#2-Apparent Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG6",
+     "description": "KSU#2-Apparent Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG21",
+     "description": "KSU#2-Cos-phi Phase L2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG22",
+     "description": "KSU#2-Cos-phi Phase L3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG14",
+     "description": "KSU#2-Current Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG15",
+     "description": "KSU#2-Current Phase L2",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG16",
+     "description": "KSU#2-Current Phase L3",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG24",
+     "description": "KSU#2-Current THD Phase L2",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG25",
+     "description": "KSU#2-Current THD Phase L3",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG7",
+     "description": "KSU#2-Frequency Phase L1",
+     "unit": "Hz"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG1",
+     "description": "KSU#2-Reactive Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG2",
+     "description": "KSU#2-Reactive Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG3",
+     "description": "KSU#2-Reactive Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG17",
+     "description": "KSU#2-ReaI Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG18",
+     "description": "KSU#2-ReaI Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG19",
+     "description": "KSU#2-ReaI Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG27",
+     "description": "KSU#2-Voltage Mean THD Phase L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG28",
+     "description": "KSU#2-Voltage Mean THD Phase L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG8",
+     "description": "KSU#2-Voltage Phase L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG11",
+     "description": "KSU#2-Voltage Phase L1-L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG9",
+     "description": "KSU#2-Voltage Phase L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG12",
+     "description": "KSU#2-Voltage Phase L2-L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG10",
+     "description": "KSU#2-Voltage Phase L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:UMG13",
+     "description": "KSU#2-Voltage Phase L3-L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI2",
+     "description": "KSU#2-HVPS.llowp",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI10",
+     "description": "KSU#2-KLY.RFPrtot",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU2:CALC5",
+     "description": "KSU#2-RFL.LoadPo",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI25",
+     "description": "KSU#2-Spare_ar6",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI45",
+     "description": "KSU#2-Spare_ti1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI14",
+     "description": "KSU#2-SpareAi1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI15",
+     "description": "KSU#2-SpareAi2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI16",
+     "description": "KSU#2-SpareAi3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU2:AI11",
+     "description": "KSU#2-SpareAi4",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_KSU3",
+   "items": [
+    {
+     "pvKey": "SR:RF:KSU3:AI4",
+     "description": "KSU#3-FI1.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI17",
+     "description": "KSU#3-FI1.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:CALC1",
+     "description": "KSU#3-KLY.CollPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:CALC2",
+     "description": "KSU#3-KLY0.BodPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:CALC3",
+     "description": "KSU#3-KLY0.CavPo",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG20",
+     "description": "KSU#3-Cos-phi Phase L1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG23",
+     "description": "KSU#3-Current THD Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG26",
+     "description": "KSU#3-Voltage Mean THD Phase L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI1",
+     "description": "KSU#3-HVPS.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI7",
+     "description": "KSU#3-HVPS.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI12",
+     "description": "KSU#3-MOD.I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI13",
+     "description": "KSU#3-MOD.V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:CALC4",
+     "description": "KSU#3-PS0.Perv",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI3",
+     "description": "KSU#3-D40W.RFPi",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI26",
+     "description": "KSU#3-D40W.RFPr",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI27",
+     "description": "KSU#3-KLY.RFPi",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI32",
+     "description": "KSU#3-KLY.RFPr",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI28",
+     "description": "KSU#3-LD.RFPi",
+     "unit": "kW"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI5",
+     "description": "KSU#3-FOC.1I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI18",
+     "description": "KSU#3-FOC.1V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI6",
+     "description": "KSU#3-FOC.2I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI19",
+     "description": "KSU#3-FOC.2V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI20",
+     "description": "KSU#3-IPS.1V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI9",
+     "description": "KSU#3-IPS.2I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI21",
+     "description": "KSU#3-IPS.2V",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI8",
+     "description": "KSU#3-lPS.1I",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI48",
+     "description": "KSU#3-CIR.WatFlow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI22",
+     "description": "KSU#3-CIR.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI23",
+     "description": "KSU#3-CIR.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI24",
+     "description": "KSU#3-HVPS Wat Flow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI46",
+     "description": "KSU#3-HVPS.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI47",
+     "description": "KSU#3-HVPS.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI44",
+     "description": "KSU#3-KLY.AirTemp",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI29",
+     "description": "KSU#3-KLY.BodWatVo",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI33",
+     "description": "KSU#3-KLY.BodyWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI34",
+     "description": "KSU#3-KLY.BodyWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI41",
+     "description": "KSU#3-KLY.CavAirTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI35",
+     "description": "KSU#3-KLY.CavWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI36",
+     "description": "KSU#3-KLY.CavWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI37",
+     "description": "KSU#3-KLY.CollWatTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI38",
+     "description": "KSU#3-KLY.CollWatTOut",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI30",
+     "description": "KSU#3-KLY.CollWatVo",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI42",
+     "description": "KSU#3-KLY.WinAirTln",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI43",
+     "description": "KSU#3-KLY.WinAirTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI31",
+     "description": "KSU#3-LD.WatFlow",
+     "unit": "L/min"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI39",
+     "description": "KSU#3-LD.WatTin",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI40",
+     "description": "KSU#3-LD.WatTout",
+     "unit": "℃"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG4",
+     "description": "KSU#3-Apparent Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG5",
+     "description": "KSU#3-Apparent Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG6",
+     "description": "KSU#3-Apparent Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG21",
+     "description": "KSU#3-Cos-phi Phase L2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG22",
+     "description": "KSU#3-Cos-phi Phase L3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG14",
+     "description": "KSU#3-Current Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG15",
+     "description": "KSU#3-Current Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG16",
+     "description": "KSU#3-Current Phase L1",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG24",
+     "description": "KSU#3-Current THD Phase L2",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG25",
+     "description": "KSU#3-Current THD Phase L3",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG7",
+     "description": "KSU#3-Frequency Phase L1",
+     "unit": "Hz"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG1",
+     "description": "KSU#3-Reactive Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG2",
+     "description": "KSU#3-Reactive Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG3",
+     "description": "KSU#3-Reactive Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG17",
+     "description": "KSU#3-ReaI Power Phase L1",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG18",
+     "description": "KSU#3-ReaI Power Phase L2",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG19",
+     "description": "KSU#3-ReaI Power Phase L3",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG27",
+     "description": "KSU#3-Voltage Mean THD Phase L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG28",
+     "description": "KSU#3-Voltage Mean THD Phase L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG8",
+     "description": "KSU#3-Voltage Phase L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG11",
+     "description": "KSU#3-Voltage Phase L1-L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG9",
+     "description": "KSU#3-Voltage Phase L2",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG12",
+     "description": "KSU#3-Voltage Phase L2-L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG10",
+     "description": "KSU#3-Voltage Phase L3",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:UMG13",
+     "description": "KSU#3-Voltage Phase L3-L1",
+     "unit": "V"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI2",
+     "description": "KSU#3-HVPS.llowp",
+     "unit": "A"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI10",
+     "description": "KSU#3-KLY.RFPrtot",
+     "unit": "W"
+    },
+    {
+     "pvKey": "SR:RF:KSU3:CALC5",
+     "description": "KSU#3-RFL.LoadPo",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI25",
+     "description": "KSU#3-Spare_ar6",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI45",
+     "description": "KSU#3-Spare_ti1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI14",
+     "description": "KSU#3-SpareAi1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI15",
+     "description": "KSU#3-SpareAi2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI16",
+     "description": "KSU#3-SpareAi3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU3:AI11",
+     "description": "KSU#3-SpareAi4",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_LLRF",
+   "items": [
+    {
+     "pvKey": "SR:RF:LRF1:AUXI_ARCH",
+     "description": "LLRF#1-AUXI Auxiliary I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:AUXM_ARCH",
+     "description": "LLRF#1-AUXM Auxiliary RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:AUXP_ARCH",
+     "description": "LLRF#1-AUXP Auxiliary RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:AUXQ_ARCH",
+     "description": "LLRF#1-AUXQ Auxiliary Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CNTL2MODE_ARCH",
+     "description": "LLRF#1-Mode Status (7-Mode)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRFPI_ARCH",
+     "description": "LLRF#1-CRFPI Forward I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRFPP_ARCH",
+     "description": "LLRF#1-CRFPP Forawrd RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRFPQ_ARCH",
+     "description": "LLRF#1-CRFPQ Forawrd Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRFP_ARCH",
+     "description": "LLRF#1-CRFP Forward RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRRPI_ARCH",
+     "description": "LLRF#1-CRRPI Reflect I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRRPP_ARCH",
+     "description": "LLRF#1-CRRPP Reflect RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRRPQ_ARCH",
+     "description": "LLRF#1-CRRPI Reflect Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRRP_ARCH",
+     "description": "LLRF#1-CRRP Reflect RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GASK_ARCH",
+     "description": "LLRF#1-GASK Cavity Drive Gradient",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GCRDC_ARCH",
+     "description": "LLRF#1-GCRDC Gradient CORDIC Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GDCLr_ARCH",
+     "description": "LLRF#1-GDCL Drive Clamp Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GLDE_ARCH",
+     "description": "LLRF#1-GLDE Gradient Error @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GLOSr_ARCH",
+     "description": "LLRF#1-GLOS Gradient Loop Open Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GMES_ARCH",
+     "description": "LLRF#1-GMES Probe Gradient",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GSET_ARCH",
+     "description": "LLRF#1-GSET Gradient Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IASK_ARCH",
+     "description": "LLRF#1-IASK Cavity Drive I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IIRKA_ARCH",
+     "description": "LLRF#1-IIRKA AUX RF Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IIRKF_ARCH",
+     "description": "LLRF#1-IIRKF Forward Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IIRKL_ARCH",
+     "description": "LLRF#1-IIRKL Cavity Probe Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IIRKM_ARCH",
+     "description": "LLRF#1-IIRKM IF Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IIRKR_ARCH",
+     "description": "LLRF#1-IIRKR Reflect Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IMES_ARCH",
+     "description": "LLRF#1-IMES Cavity Probe I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IQINTDr_ARCH",
+     "description": "LLRF#1-IQINTD I gain D set @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IQINTRr_ARCH",
+     "description": "LLRF#1-IQINTR I gain R set @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IQINT_ARCH",
+     "description": "LLRF#1-IQINT I gain @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IQPROr_ARCH",
+     "description": "LLRF#1-IQPRO P Gain @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:ISET_ARCH",
+     "description": "LLRF#1-ISET Set I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PASK_ARCH",
+     "description": "LLRF#1-PASK Cavity Drive Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PCRDC_ARCH",
+     "description": "LLRF#1-PCRDC Phase CORDIC Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PLDE_ARCH",
+     "description": "LLRF#1-PLDE Phase Error @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PLSGHI_ARCH",
+     "description": "LLRF#1-PLSGHI Pulse Level High",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PLSGLO_ARCH",
+     "description": "LLRF#1-PLSGLO Pulse Level Low",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PLSOFF_ARCH",
+     "description": "LLRF#1-PLSOFF Pulse Time OFF",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PLSON_ARCH",
+     "description": "LLRF#1-PLSON Pulse Time ON",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PMES_ARCH",
+     "description": "LLRF#1-PMES Probe Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:POFFr_ARCH",
+     "description": "LLRF#1-POFF Phase Offset",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PSEThr_ARCH",
+     "description": "LLRF#1-PSET Phase Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:QASK_ARCH",
+     "description": "LLRF#1-QASK Cavity Drive Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:QMES_ARCH",
+     "description": "LLRF#1-QMES Cavity Probe Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:QSET_ARCH",
+     "description": "LLRF#1-QSET Set Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:RFONr_ARCH",
+     "description": "LLRF#1-RF Switch On/Off",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:STAT1_ARCH",
+     "description": "LLRF#1-STAT1 RF On Permit",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TDOFFr_ARCH",
+     "description": "LLRF#1-TDOFF TD Offset",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TMPD_ARCH",
+     "description": "LLRF#1-TMPD Digital Board Temperature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TMPR_ARCH",
+     "description": "LLRF#1-TMPR RF Board Temperature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:AUXI_ARCH",
+     "description": "LLRF#2-AUXI Auxiliary I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:AUXM_ARCH",
+     "description": "LLRF#2-AUXM Auxiliary RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:AUXP_ARCH",
+     "description": "LLRF#2-AUXP Auxiliary RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:AUXQ_ARCH",
+     "description": "LLRF#2-AUXQ Auxiliary Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CNTL2MODE_ARCH",
+     "description": "LLRF#2-Mode Status (7-Mode)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFPI_ARCH",
+     "description": "LLRF#2-CRFPI Forward I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFPP_ARCH",
+     "description": "LLRF#2-CRFPP Forawrd RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFPQ_ARCH",
+     "description": "LLRF#2-CRFPQ Forawrd Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFP_ARCH",
+     "description": "LLRF#2-CRFP Forward RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRRPI_ARCH",
+     "description": "LLRF#2-CRRPI Reflect I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRRPP_ARCH",
+     "description": "LLRF#2-CRRPP Reflect RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRRPQ_ARCH",
+     "description": "LLRF#2-CRRPI Reflect Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRRP_ARCH",
+     "description": "LLRF#2-CRRP Reflect RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GASK_ARCH",
+     "description": "LLRF#2-GASK Cavity Drive Gradient",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GCRDC_ARCH",
+     "description": "LLRF#2-GCRDC Gradient CORDIC Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GDCLr_ARCH",
+     "description": "LLRF#2-GDCL Drive Clamp Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GLDE_ARCH",
+     "description": "LLRF#2-GLDE Gradient Error @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GLOSr_ARCH",
+     "description": "LLRF#2-GLOS Gradient Loop Open Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GMES_ARCH",
+     "description": "LLRF#2-GMES Probe Gradient",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GSET_ARCH",
+     "description": "LLRF#2-GSET Gradient Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IASK_ARCH",
+     "description": "LLRF#2-IASK Cavity Drive I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IIRKA_ARCH",
+     "description": "LLRF#2-IIRKA AUX RF Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IIRKF_ARCH",
+     "description": "LLRF#2-IIRKF Forward Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IIRKL_ARCH",
+     "description": "LLRF#2-IIRKL Cavity Probe Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IIRKM_ARCH",
+     "description": "LLRF#2-IIRKM IF Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IIRKR_ARCH",
+     "description": "LLRF#2-IIRKR Reflect Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IMES_ARCH",
+     "description": "LLRF#2-IMES Cavity Probe I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IQINTDr_ARCH",
+     "description": "LLRF#2-IQINTD I gain D set @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IQINTRr_ARCH",
+     "description": "LLRF#2-IQINTR I gain R set @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IQINT_ARCH",
+     "description": "LLRF#2-IQINT I gain @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:IQPROr_ARCH",
+     "description": "LLRF#2-IQPRO P Gain @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:ISET_ARCH",
+     "description": "LLRF#2-ISET Set I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PASK_ARCH",
+     "description": "LLRF#2-PASK Cavity Drive Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PCRDC_ARCH",
+     "description": "LLRF#2-PCRDC Phase CORDIC Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PLDE_ARCH",
+     "description": "LLRF#2-PLDE Phase Error @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PLSGHI_ARCH",
+     "description": "LLRF#2-PLSGHI Pulse Level High",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PLSGLO_ARCH",
+     "description": "LLRF#2-PLSGLO Pulse Level Low",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PLSOFF_ARCH",
+     "description": "LLRF#2-PLSOFF Pulse Time OFF",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PLSON_ARCH",
+     "description": "LLRF#2-PLSON Pulse Time ON",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PMES_ARCH",
+     "description": "LLRF#2-PMES Probe Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:POFFr_ARCH",
+     "description": "LLRF#2-POFF Phase Offset",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:PSEThr_ARCH",
+     "description": "LLRF#2-PSET Phase Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:QASK_ARCH",
+     "description": "LLRF#2-QASK Cavity Drive Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:QMES_ARCH",
+     "description": "LLRF#2-QMES Cavity Probe Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:QSET_ARCH",
+     "description": "LLRF#2-QSET Set Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:RFONr_ARCH",
+     "description": "LLRF#2-RF Switch On/Off",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:STAT1_ARCH",
+     "description": "LLRF#2-STAT1 RF On Permit",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TDOFFr_ARCH",
+     "description": "LLRF#2-TDOFF TD Offset",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TMPD_ARCH",
+     "description": "LLRF#2-TMPD Digital Board Temperature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TMPR_ARCH",
+     "description": "LLRF#2-TMPR RF Board Temperature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:AUXI_ARCH",
+     "description": "LLRF#3-AUXI Auxiliary I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:AUXM_ARCH",
+     "description": "LLRF#3-AUXM Auxiliary RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:AUXP_ARCH",
+     "description": "LLRF#3-AUXP Auxiliary RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:AUXQ_ARCH",
+     "description": "LLRF#3-AUXQ Auxiliary Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CNTL2MODE_ARCH",
+     "description": "LLRF#3-Mode Status (7-Mode)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRFPI_ARCH",
+     "description": "LLRF#3-CRFPI Forward I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRFPP_ARCH",
+     "description": "LLRF#3-CRFPP Forawrd RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRFPQ_ARCH",
+     "description": "LLRF#3-CRFPQ Forawrd Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRFP_ARCH",
+     "description": "LLRF#3-CRFP Forward RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRRPI_ARCH",
+     "description": "LLRF#3-CRRPI Reflect I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRRPP_ARCH",
+     "description": "LLRF#3-CRRPP Reflect RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRRPQ_ARCH",
+     "description": "LLRF#3-CRRPI Reflect Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRRP_ARCH",
+     "description": "LLRF#3-CRRP Reflect RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GASK_ARCH",
+     "description": "LLRF#3-GASK Cavity Drive Gradient",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GCRDC_ARCH",
+     "description": "LLRF#3-GCRDC Gradient CORDIC Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GDCLr_ARCH",
+     "description": "LLRF#3-GDCL Drive Clamp Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GLDE_ARCH",
+     "description": "LLRF#3-GLDE Gradient Error @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GLOSr_ARCH",
+     "description": "LLRF#3-GLOS Gradient Loop Open Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GMES_ARCH",
+     "description": "LLRF#3-GMES Probe Gradient",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GSET_ARCH",
+     "description": "LLRF#3-GSET Gradient Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IASK_ARCH",
+     "description": "LLRF#3-IASK Cavity Drive I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IIRKA_ARCH",
+     "description": "LLRF#3-IIRKA AUX RF Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IIRKF_ARCH",
+     "description": "LLRF#3-IIRKF Forward Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IIRKL_ARCH",
+     "description": "LLRF#3-IIRKL Cavity Probe Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IIRKM_ARCH",
+     "description": "LLRF#3-IIRKM IF Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IIRKR_ARCH",
+     "description": "LLRF#3-IIRKR Reflect Filter Select",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IMES_ARCH",
+     "description": "LLRF#3-IMES Cavity Probe I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IQINTDr_ARCH",
+     "description": "LLRF#3-IQINTD I gain D set @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IQINTRr_ARCH",
+     "description": "LLRF#3-IQINTR I gain R set @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IQINT_ARCH",
+     "description": "LLRF#3-IQINT I gain @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:IQPROr_ARCH",
+     "description": "LLRF#3-IQPRO P Gain @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:ISET_ARCH",
+     "description": "LLRF#3-ISET Set I",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PASK_ARCH",
+     "description": "LLRF#3-PASK Cavity Drive Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PCRDC_ARCH",
+     "description": "LLRF#3-PCRDC Phase CORDIC Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PLDE_ARCH",
+     "description": "LLRF#3-PLDE Phase Error @ IQ PID",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PLSGHI_ARCH",
+     "description": "LLRF#3-PLSGHI Pulse Level High",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PLSGLO_ARCH",
+     "description": "LLRF#3-PLSGLO Pulse Level Low",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PLSOFF_ARCH",
+     "description": "LLRF#3-PLSOFF Pulse Time OFF",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PLSON_ARCH",
+     "description": "LLRF#3-PLSON Pulse Time ON",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PMES_ARCH",
+     "description": "LLRF#3-PMES Probe Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:POFFr_ARCH",
+     "description": "LLRF#3-POFF Phase Offset",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:PSEThr_ARCH",
+     "description": "LLRF#3-PSET Phase Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:QASK_ARCH",
+     "description": "LLRF#3-QASK Cavity Drive Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:QMES_ARCH",
+     "description": "LLRF#3-QMES Cavity Probe Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:QSET_ARCH",
+     "description": "LLRF#3-QSET Set Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:RFONr_ARCH",
+     "description": "LLRF#3-RF Switch On/Off",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:STAT1_ARCH",
+     "description": "LLRF#3-STAT1 RF On Permit",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TDOFFr_ARCH",
+     "description": "LLRF#3-TDOFF TD Offset",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TMPD_ARCH",
+     "description": "LLRF#3-TMPD Digital Board Temperature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TMPR_ARCH",
+     "description": "LLRF#3-TMPR RF Board Temperature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PMES",
+     "description": "LLRF1- Probe Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRFPP",
+     "description": "LLRF1-Feeder Forawrd RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GMES",
+     "description": "LLRF1-Probe Gradient",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRFPP",
+     "description": "LLRF3-Feeder Forawrd RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRRPP",
+     "description": "LLRF3-Feeder Reflected RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:QASK",
+     "description": "LLRF2-Cavity Drive Quadrature ASK Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFPQ",
+     "description": "LLRF2-Feeder Forawrd RF Quadrature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRRP",
+     "description": "LLRF2-Feeder Reflected RFPower",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFP",
+     "description": "LLRF2-Feeder Forward RF Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFPI",
+     "description": "LLRF2-Feedeer Forward RF In-Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:IASK",
+     "description": "LLRF1-Cavity Drive I ASK Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRFPQ",
+     "description": "LLRF3-Feeder Forawrd RF Quadrature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRFPQ",
+     "description": "LLRF1-Feeder Forawrd RF Quadrature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GASK",
+     "description": "LLRF1-Cavity Drive Gradient Ask Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRFPP",
+     "description": "LLRF2-Feeder Forawrd RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRFPI",
+     "description": "LLRF1-Feedeer Forward RF In-Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:RFONr",
+     "description": "LLRF2-RF Switch On/Off Control Status",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CNTL2MODE",
+     "description": "LLRF2-Mode Status(7-Mode)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:PASK",
+     "description": "LLRF1-Cavity Drive Phase ASK Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:RFONr",
+     "description": "LLRF3-RF Switch On/Off Control Status",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:RFONr",
+     "description": "LLRF1-RF Switch On/Off Control Status",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CNTL2MODE",
+     "description": "LLRF3-Mode Status(7-Mode)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CNTL2MODE",
+     "description": "LLRF1-Mode Status(7-Mode)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:QASK",
+     "description": "LLRF1-Cavity Drive Quadrature ASK Read",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRRPQ",
+     "description": "LLRF2-Feeder Reflected RF  Quadrature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CRRPI",
+     "description": "LLRF2-Feeder Reflected RF In-Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRRPQ",
+     "description": "LLRF1-Feeder Reflected RF  Quadrature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CRRPI",
+     "description": "LLRF1-Feeder Reflected RF In-Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRRPI",
+     "description": "LLRF3-Feeder Reflected RF In-Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CRRPQ",
+     "description": "LLRF3-Feeder Reflected RF  Quadrature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:GSET",
+     "description": "LLRF2-Gradient Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:ISET",
+     "description": "LLRF2-In-Phase Set Readback",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:GSET",
+     "description": "LLRF1-Gradient Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:ISET",
+     "description": "LLRF1-In-Phase Set Readback",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:QSET",
+     "description": "LLRF2-Quadrature Set Readback",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:GSET",
+     "description": "LLRF3-Gradient Set",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:ISET",
+     "description": "LLRF3-In-Phase Set Readback",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:QSET",
+     "description": "LLRF3-Quadrature Set Readback",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_CM1",
+   "items": [
+    {
+     "pvKey": "CRM1:CALC:BCC01",
+     "description": "CM#1 BCC01 Status cold cathode 1 Pump-out-box calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM1:CALC:BCC02",
+     "description": "CM#1 BCC02 Status cold cathode 2 FBT Taper calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM1:CALC:BCC03",
+     "description": "CM#1 BCC03 Status cold cathode 3 RBT Taper calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM1:CALC:BCC04",
+     "description": "CM#1 BCC04 Status cold cathode 4 Insulation vacuum calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM1:CALC:BCC05",
+     "description": "CM#1 BCC05 Status cold cathode 5 Valve Box calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP01p",
+     "description": "CM#1 AIP01p vacuum ionpump 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP01v",
+     "description": "CM#1 AIP01v voltage ionpump 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP02p",
+     "description": "CM#1 AIP02p vacuum ionpump 2 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP02v",
+     "description": "CM#1 AIP02v voltage ionpump 2 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP03p",
+     "description": "CM#1 AIP03p vacuum ionpump 3 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP03v",
+     "description": "CM#1 AIP03v voltage ionpump 3 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP04p",
+     "description": "CM#1 AIP04p vacuum ionpump 4 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP04v",
+     "description": "CM#1 AIP04v voltage ionpump 4 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP05p",
+     "description": "CM#1 AIP05p vacuum ionpump 5 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:AIP05v",
+     "description": "CM#1 AIP05v voltage ionpump 5 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCC01",
+     "description": "CM#1 BCC01 Status cold cathode 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCC02",
+     "description": "CM#1 BCC02 Status cold cathode 2 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCC03",
+     "description": "CM#1 BCC03 Status cold cathode 3 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCC04",
+     "description": "CM#1 BCC04 Status cold cathode 4 Insulation vacuum",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCC05",
+     "description": "CM#1 BCC05 Status cold cathode 5 Valve Box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL01",
+     "description": "CM#1 BCL01 CLTS-2B Cavity bottom equator",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL03",
+     "description": "CM#1 BCL03 CLTS-2B Cavity top equator",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL05",
+     "description": "CM#1 BCL05 CLTS-2B Nb Elbow near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL06",
+     "description": "CM#1 BCL06 CLTS-2B Nb Elbow far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL07",
+     "description": "CM#1 BCL07 CLTS-2B CLTS  Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL09",
+     "description": "CM#1 BCL09 CLTS-2B LN2 in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL11",
+     "description": "CM#1 BCL11 CLTS-2B LN2 out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL13",
+     "description": "CM#1 BCL13 CLTS-2B FBT near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL14",
+     "description": "CM#1 BCL14 CLTS-2B FBT far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL15",
+     "description": "CM#1 BCL15 CLTS-2B RBT near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL16",
+     "description": "CM#1 BCL16 CLTS-2B RBT far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL17",
+     "description": "CM#1 BCL17 CLTS-2B HEX near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL18",
+     "description": "CM#1 BCL18 CLTS-2B HEX far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL19",
+     "description": "CM#1 BCL19 CLTS-2B Elbow near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL20",
+     "description": "CM#1 BCL20 CLTS-2B Elbow far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL21",
+     "description": "CM#1 BCL21 CLTS-2B 70K shield",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL23",
+     "description": "CM#1 BCL23 CLTS-2B LN2 to Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL25",
+     "description": "CM#1 BCL25 CLTS-2B GHe cold return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL27",
+     "description": "CM#1 BCL27 CLTS-2B GHe warm return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL29",
+     "description": "CM#1 BCL29 CLTS-2B He supply to Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL31",
+     "description": "CM#1 BCL31 CLTS-2B He return from Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BCL33",
+     "description": "CM#1 BCL33 CLTS-2B Venturi",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BDP01",
+     "description": "CM#1 BDP01 diff. pressure transducer He Venturi",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BFT01",
+     "description": "CM#1 BFT01 force transducer Right Force",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BFT02",
+     "description": "CM#1 BFT02 force transducer Left Force",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BGF01",
+     "description": "CM#1 BGF01 flowmeter Heliumgas HEX system",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BGF02",
+     "description": "CM#1 BGF02 flowmeter Stickstoffgas N2 shield",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BHL01",
+     "description": "CM#1 BHL01 Heliumlevelsensor He vessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPO01",
+     "description": "CM#1 BPO01 Tuner displacement",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPO02",
+     "description": "CM#1 BPO02 Cavity displacement",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPR01",
+     "description": "CM#1 BPR01 pressure transducer He vessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPR02",
+     "description": "CM#1 BPR02 pressure transducer",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPR03",
+     "description": "CM#1 BPR03 pressure transducer Valve Box LHe supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPR04",
+     "description": "CM#1 BPR04 pressure transducer Valve Box He gas return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPR05",
+     "description": "CM#1 BPR05 pressure transducer Valve Box cold gas return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPR06",
+     "description": "CM#1 BPR06 pressure transducer Valve Box LN2 supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPS01",
+     "description": "CM#1 BPS01 Press. Sw. He Vessel (dry Cont.)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPS02",
+     "description": "CM#1 BPS02 Press. Sw. He Warm Return (dry Cont.)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT01",
+     "description": "CM#1 BPT01 PT100  HEX heater (heated gas)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT02",
+     "description": "CM#1 BPT02 PT100  LN2 heater (heated gas)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT03",
+     "description": "CM#1 BPT03 PT100 FBT HOM water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT04",
+     "description": "CM#1 BPT04 PT100 FBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT05",
+     "description": "CM#1 BPT05 PT100 FBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT06",
+     "description": "CM#1 BPT06 PT100 FBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT07",
+     "description": "CM#1 BPT07 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT08",
+     "description": "CM#1 BPT08 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT09",
+     "description": "CM#1 BPT09 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT10",
+     "description": "CM#1 BPT10 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT11",
+     "description": "CM#1 BPT11 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT12",
+     "description": "CM#1 BPT12 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT13",
+     "description": "CM#1 BPT13 PT100 FBT Taper Flange",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT14",
+     "description": "CM#1 BPT14 PT100 FBT Taper slide Joint",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT15",
+     "description": "CM#1 BPT15 PT100 RBT HOM water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT16",
+     "description": "CM#1 BPT16 PT100 RBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT17",
+     "description": "CM#1 BPT17 PT100 RBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT18",
+     "description": "CM#1 BPT18 PT100 RBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT19",
+     "description": "CM#1 BPT19 PT100 RBT Taper out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT20",
+     "description": "CM#1 BPT20 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT21",
+     "description": "CM#1 BPT21 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT22",
+     "description": "CM#1 BPT22 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT23",
+     "description": "CM#1 BPT23 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT24",
+     "description": "CM#1 BPT24 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT25",
+     "description": "CM#1 BPT25 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT26",
+     "description": "CM#1 BPT26 PT100 RBT Taper Flange",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT27",
+     "description": "CM#1 BPT27 PT100 RBT connect. beam tube",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT28",
+     "description": "CM#1 BPT28 PT100 RF-window water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT29",
+     "description": "CM#1 BPT29 PT100 RF-window out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT30",
+     "description": "CM#1 BPT30 PT100 Helium relief valve",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT31",
+     "description": "CM#1 BPT31 PT100 Solenoid relief valve",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT32",
+     "description": "CM#1 BPT32 PT100 HEX coil wire",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT33",
+     "description": "CM#1 BPT33 PT100 Elbow coil wire",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT34",
+     "description": "CM#1 BPT34 PT100 RF window heater 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT35",
+     "description": "CM#1 BPT35 PT100 RF window heater 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT36",
+     "description": "CM#1 BPT36 PT100 RF window heater 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BPT37",
+     "description": "CM#1 BPT37 PT100 RF window heater 4",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF01",
+     "description": "CM#1 BWF01 flowmeter water FBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF02",
+     "description": "CM#1 BWF02 flowmeter water FBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF03",
+     "description": "CM#1 BWF03 flowmeter water FBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF04",
+     "description": "CM#1 BWF04 flowmeter water RBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF05",
+     "description": "CM#1 BWF05 flowmeter water RBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF06",
+     "description": "CM#1 BWF06 flowmeter water RBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF07",
+     "description": "CM#1 BWF07 flowmeter water RBT Taper water out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:BWF08",
+     "description": "CM#1 BWF08 flowmeter water RF-window water out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:CV520",
+     "description": "CM#1 CV-Lhe cryo valve helium supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:CV542",
+     "description": "CM#1 CV-Lhe-cr cryo valve helium cold return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:CV564",
+     "description": "CM#1 CV-N2 Control valve N2-flow",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:CV608",
+     "description": "CM#1 CV-HEX Control valve HEX-flow",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:CV740",
+     "description": "CM#1 CV-GHe-wr cryo valve helium warm return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT01",
+     "description": "CM#1 DPT01 Temp.Difference BPT04-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT02",
+     "description": "CM#1 DPT02 Temp.Difference BPT05-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT03",
+     "description": "CM#1 DPT03 Temp.Difference BPT06-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT04",
+     "description": "CM#1 DPT04 Temp.Difference BPT16-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT05",
+     "description": "CM#1 DPT05 Temp.Difference BPT17-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT06",
+     "description": "CM#1 DPT06 Temp.Difference BPT18-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT07",
+     "description": "CM#1 DPT07 Temp.Difference BPT19-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:DPT08",
+     "description": "CM#1 DPT08 Temp.Difference BPT29-BPT28",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:EHH01",
+     "description": "CM#1 EHH01 heater voltage heliumvessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:EHT01",
+     "description": "CM#1 EHT01 Heater Power Setvalue HEX Gas-Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:EHT02",
+     "description": "CM#1 EHT02 Heater Power Setvalue N2 Gas-Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:EHT06",
+     "description": "CM#1 EHT06 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:EHT07",
+     "description": "CM#1 EHT07 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:EHT08",
+     "description": "CM#1 EHT08 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:EHT09",
+     "description": "CM#1 EHT09 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:IHT03",
+     "description": "CM#1 IHT03 heatercurrent",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:PTR01",
+     "description": "CM#1 PTR01 transmitted power P_trans",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM1:UHT03",
+     "description": "CM#1 UHT03 heatervoltage",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_CM2",
+   "items": [
+    {
+     "pvKey": "CRM2:CALC:BCC01",
+     "description": "CM#2 BCC01 Status cold cathode 1 Pump-out-box calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM2:CALC:BCC02",
+     "description": "CM#2 BCC02 Status cold cathode 2 FBT Taper calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM2:CALC:BCC03",
+     "description": "CM#2 BCC03 Status cold cathode 3 RBT Taper calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM2:CALC:BCC04",
+     "description": "CM#2 BCC04 Status cold cathode 4 Insulation vacuum calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM2:CALC:BCC05",
+     "description": "CM#2 BCC05 Status cold cathode 5 Valve Box calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP01p",
+     "description": "CM#2 AIP01p vacuum ionpump 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP01v",
+     "description": "CM#2 AIP01v voltage ionpump 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP02p",
+     "description": "CM#2 AIP02p vacuum ionpump 2 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP02v",
+     "description": "CM#2 AIP02v voltage ionpump 2 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP03p",
+     "description": "CM#2 AIP03p vacuum ionpump 3 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP03v",
+     "description": "CM#2 AIP03v voltage ionpump 3 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP04p",
+     "description": "CM#2 AIP04p vacuum ionpump 4 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP04v",
+     "description": "CM#2 AIP04v voltage ionpump 4 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP05p",
+     "description": "CM#2 AIP05p vacuum ionpump 5 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:AIP05v",
+     "description": "CM#2 AIP05v voltage ionpump 5 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCC01",
+     "description": "CM#2 BCC01 Status cold cathode 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCC02",
+     "description": "CM#2 BCC02 Status cold cathode 2 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCC03",
+     "description": "CM#2 BCC03 Status cold cathode 3 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCC04",
+     "description": "CM#2 BCC04 Status cold cathode 4 Insulation vacuum",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCC05",
+     "description": "CM#2 BCC05 Status cold cathode 5 Valve Box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL01",
+     "description": "CM#2 BCL01 CLTS-2B Cavity bottom equator",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL03",
+     "description": "CM#2 BCL03 CLTS-2B Cavity top equator",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL05",
+     "description": "CM#2 BCL05 CLTS-2B Nb Elbow near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL06",
+     "description": "CM#2 BCL06 CLTS-2B Nb Elbow far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL07",
+     "description": "CM#2 BCL07 CLTS-2B CLTS  Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL09",
+     "description": "CM#2 BCL09 CLTS-2B LN2 in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL11",
+     "description": "CM#2 BCL11 CLTS-2B LN2 out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL13",
+     "description": "CM#2 BCL13 CLTS-2B FBT near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL14",
+     "description": "CM#2 BCL14 CLTS-2B FBT far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL15",
+     "description": "CM#2 BCL15 CLTS-2B RBT near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL16",
+     "description": "CM#2 BCL16 CLTS-2B RBT far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL17",
+     "description": "CM#2 BCL17 CLTS-2B HEX near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL18",
+     "description": "CM#2 BCL18 CLTS-2B HEX far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL19",
+     "description": "CM#2 BCL19 CLTS-2B Elbow near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL20",
+     "description": "CM#2 BCL20 CLTS-2B Elbow far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL21",
+     "description": "CM#2 BCL21 CLTS-2B 70K shield",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL23",
+     "description": "CM#2 BCL23 CLTS-2B LN2 to Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL25",
+     "description": "CM#2 BCL25 CLTS-2B GHe cold return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL27",
+     "description": "CM#2 BCL27 CLTS-2B GHe warm return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL29",
+     "description": "CM#2 BCL29 CLTS-2B He supply to Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL31",
+     "description": "CM#2 BCL31 CLTS-2B He return from Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BCL33",
+     "description": "CM#2 BCL33 CLTS-2B Venturi",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BDP01",
+     "description": "CM#2 BDP01 diff. pressure transducer He Venturi",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BFT01",
+     "description": "CM#2 BFT01 force transducer Right Force",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BFT02",
+     "description": "CM#2 BFT02 force transducer Left Force",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BGF01",
+     "description": "CM#2 BGF01 flowmeter Heliumgas HEX system",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BGF02",
+     "description": "CM#2 BGF02 flowmeter Stickstoffgas N2 shield",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BHL01",
+     "description": "CM#2 BHL01 Heliumlevelsensor He vessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPO01",
+     "description": "CM#2 BPO01 Tuner displacement",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPO02",
+     "description": "CM#2 BPO02 Cavity displacement",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPR01",
+     "description": "CM#2 BPR01 pressure transducer He vessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPR02",
+     "description": "CM#2 BPR02 pressure transducer",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPR03",
+     "description": "CM#2 BPR03 pressure transducer Valve Box LHe supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPR04",
+     "description": "CM#2 BPR04 pressure transducer Valve Box He gas return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPR05",
+     "description": "CM#2 BPR05 pressure transducer Valve Box cold gas return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPR06",
+     "description": "CM#2 BPR06 pressure transducer Valve Box LN2 supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPS01",
+     "description": "CM#2 BPS01 Press. Sw. He Vessel (dry Cont.)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPS02",
+     "description": "CM#2 BPS02 Press. Sw. He Warm Return (dry Cont.)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT01",
+     "description": "CM#2 BPT01 PT100  HEX heater (heated gas)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT02",
+     "description": "CM#2 BPT02 PT100  LN2 heater (heated gas)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT03",
+     "description": "CM#2 BPT03 PT100 FBT HOM water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT04",
+     "description": "CM#2 BPT04 PT100 FBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT05",
+     "description": "CM#2 BPT05 PT100 FBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT06",
+     "description": "CM#2 BPT06 PT100 FBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT07",
+     "description": "CM#2 BPT07 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT08",
+     "description": "CM#2 BPT08 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT09",
+     "description": "CM#2 BPT09 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT10",
+     "description": "CM#2 BPT10 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT11",
+     "description": "CM#2 BPT11 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT12",
+     "description": "CM#2 BPT12 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT13",
+     "description": "CM#2 BPT13 PT100 FBT Taper Flange",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT14",
+     "description": "CM#2 BPT14 PT100 FBT Taper slide Joint",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT15",
+     "description": "CM#2 BPT15 PT100 RBT HOM water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT16",
+     "description": "CM#2 BPT16 PT100 RBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT17",
+     "description": "CM#2 BPT17 PT100 RBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT18",
+     "description": "CM#2 BPT18 PT100 RBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT19",
+     "description": "CM#2 BPT19 PT100 RBT Taper out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT20",
+     "description": "CM#2 BPT20 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT21",
+     "description": "CM#2 BPT21 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT22",
+     "description": "CM#2 BPT22 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT23",
+     "description": "CM#2 BPT23 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT24",
+     "description": "CM#2 BPT24 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT25",
+     "description": "CM#2 BPT25 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT26",
+     "description": "CM#2 BPT26 PT100 RBT Taper Flange",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT27",
+     "description": "CM#2 BPT27 PT100 RBT connect. beam tube",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT28",
+     "description": "CM#2 BPT28 PT100 RF-window water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT29",
+     "description": "CM#2 BPT29 PT100 RF-window out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT30",
+     "description": "CM#2 BPT30 PT100 Helium relief valve",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT31",
+     "description": "CM#2 BPT31 PT100 Solenoid relief valve",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT32",
+     "description": "CM#2 BPT32 PT100 HEX coil wire",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT33",
+     "description": "CM#2 BPT33 PT100 Elbow coil wire",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT34",
+     "description": "CM#2 BPT34 PT100 RF window heater 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT35",
+     "description": "CM#2 BPT35 PT100 RF window heater 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT36",
+     "description": "CM#2 BPT36 PT100 RF window heater 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BPT37",
+     "description": "CM#2 BPT37 PT100 RF window heater 4",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF01",
+     "description": "CM#2 BWF01 flowmeter water FBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF02",
+     "description": "CM#2 BWF02 flowmeter water FBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF03",
+     "description": "CM#2 BWF03 flowmeter water FBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF04",
+     "description": "CM#2 BWF04 flowmeter water RBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF05",
+     "description": "CM#2 BWF05 flowmeter water RBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF06",
+     "description": "CM#2 BWF06 flowmeter water RBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF07",
+     "description": "CM#2 BWF07 flowmeter water RBT Taper water out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:BWF08",
+     "description": "CM#2 BWF08 flowmeter water RF-window water out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:CV520",
+     "description": "CM#2 CV-Lhe cryo valve helium supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:CV542",
+     "description": "CM#2 CV-Lhe-cr cryo valve helium cold return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:CV564",
+     "description": "CM#2 CV-N2 Control valve N2-flow",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:CV608",
+     "description": "CM#2 CV-HEX Control valve HEX-flow",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:CV740",
+     "description": "CM#2 CV-GHe-wr cryo valve helium warm return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT01",
+     "description": "CM#2 DPT01 Temp.Difference BPT04-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT02",
+     "description": "CM#2 DPT02 Temp.Difference BPT05-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT03",
+     "description": "CM#2 DPT03 Temp.Difference BPT06-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT04",
+     "description": "CM#2 DPT04 Temp.Difference BPT16-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT05",
+     "description": "CM#2 DPT05 Temp.Difference BPT17-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT06",
+     "description": "CM#2 DPT06 Temp.Difference BPT18-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT07",
+     "description": "CM#2 DPT07 Temp.Difference BPT19-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:DPT08",
+     "description": "CM#2 DPT08 Temp.Difference BPT29-BPT28",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:EHH01",
+     "description": "CM#2 EHH01 heater voltage heliumvessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:EHT01",
+     "description": "CM#2 EHT01 Heater Power Setvalue HEX Gas-Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:EHT02",
+     "description": "CM#2 EHT02 Heater Power Setvalue N2 Gas-Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:EHT06",
+     "description": "CM#2 EHT06 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:EHT07",
+     "description": "CM#2 EHT07 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:EHT08",
+     "description": "CM#2 EHT08 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:EHT09",
+     "description": "CM#2 EHT09 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:IHT03",
+     "description": "CM#2 IHT03 heatercurrent",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:PTR01",
+     "description": "CM#2 PTR01 transmitted power P_trans",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM2:UHT03",
+     "description": "CM#2 UHT03 heatervoltage",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_CM3",
+   "items": [
+    {
+     "pvKey": "CRM3:CALC:BCC01",
+     "description": "CM#3 BCC01 Status cold cathode 1 Pump-out-box calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM3:CALC:BCC02",
+     "description": "CM#3 BCC02 Status cold cathode 2 FBT Taper calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM3:CALC:BCC03",
+     "description": "CM#3 BCC03 Status cold cathode 3 RBT Taper calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM3:CALC:BCC04",
+     "description": "CM#3 BCC04 Status cold cathode 4 Insulation vacuum calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "CRM3:CALC:BCC05",
+     "description": "CM#3 BCC05 Status cold cathode 5 Valve Box calculated",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP01p",
+     "description": "CM#3 AIP01p vacuum ionpump 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP01v",
+     "description": "CM#3 AIP01v voltage ionpump 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP02p",
+     "description": "CM#3 AIP02p vacuum ionpump 2 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP02v",
+     "description": "CM#3 AIP02v voltage ionpump 2 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP03p",
+     "description": "CM#3 AIP03p vacuum ionpump 3 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP03v",
+     "description": "CM#3 AIP03v voltage ionpump 3 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP04p",
+     "description": "CM#3 AIP04p vacuum ionpump 4 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP04v",
+     "description": "CM#3 AIP04v voltage ionpump 4 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP05p",
+     "description": "CM#3 AIP05p vacuum ionpump 5 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:AIP05v",
+     "description": "CM#3 AIP05v voltage ionpump 5 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCC01",
+     "description": "CM#3 BCC01 Status cold cathode 1 Pump-out-box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCC02",
+     "description": "CM#3 BCC02 Status cold cathode 2 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCC03",
+     "description": "CM#3 BCC03 Status cold cathode 3 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCC04",
+     "description": "CM#3 BCC04 Status cold cathode 4 Insulation vacuum",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCC05",
+     "description": "CM#3 BCC05 Status cold cathode 5 Valve Box",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL01",
+     "description": "CM#3 BCL01 CLTS-2B Cavity bottom equator",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL03",
+     "description": "CM#3 BCL03 CLTS-2B Cavity top equator",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL05",
+     "description": "CM#3 BCL05 CLTS-2B Nb Elbow near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL06",
+     "description": "CM#3 BCL06 CLTS-2B Nb Elbow far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL07",
+     "description": "CM#3 BCL07 CLTS-2B CLTS  Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL09",
+     "description": "CM#3 BCL09 CLTS-2B LN2 in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL11",
+     "description": "CM#3 BCL11 CLTS-2B LN2 out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL13",
+     "description": "CM#3 BCL13 CLTS-2B FBT near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL14",
+     "description": "CM#3 BCL14 CLTS-2B FBT far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL15",
+     "description": "CM#3 BCL15 CLTS-2B RBT near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL16",
+     "description": "CM#3 BCL16 CLTS-2B RBT far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL17",
+     "description": "CM#3 BCL17 CLTS-2B HEX near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL18",
+     "description": "CM#3 BCL18 CLTS-2B HEX far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL19",
+     "description": "CM#3 BCL19 CLTS-2B Elbow near",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL20",
+     "description": "CM#3 BCL20 CLTS-2B Elbow far",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL21",
+     "description": "CM#3 BCL21 CLTS-2B 70K shield",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL23",
+     "description": "CM#3 BCL23 CLTS-2B LN2 to Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL25",
+     "description": "CM#3 BCL25 CLTS-2B GHe cold return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL27",
+     "description": "CM#3 BCL27 CLTS-2B GHe warm return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL29",
+     "description": "CM#3 BCL29 CLTS-2B He supply to Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL31",
+     "description": "CM#3 BCL31 CLTS-2B He return from Cryostat",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BCL33",
+     "description": "CM#3 BCL33 CLTS-2B Venturi",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BDP01",
+     "description": "CM#3 BDP01 diff. pressure transducer He Venturi",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BFT01",
+     "description": "CM#3 BFT01 force transducer Right Force",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BFT02",
+     "description": "CM#3 BFT02 force transducer Left Force",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BGF01",
+     "description": "CM#3 BGF01 flowmeter Heliumgas HEX system",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BGF02",
+     "description": "CM#3 BGF02 flowmeter Stickstoffgas N2 shield",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BHL01",
+     "description": "CM#3 BHL01 Heliumlevelsensor He vessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPO01",
+     "description": "CM#3 BPO01 Tuner displacement",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPO02",
+     "description": "CM#3 BPO02 Cavity displacement",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPR01",
+     "description": "CM#3 BPR01 pressure transducer He vessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPR02",
+     "description": "CM#3 BPR02 pressure transducer",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPR03",
+     "description": "CM#3 BPR03 pressure transducer Valve Box LHe supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPR04",
+     "description": "CM#3 BPR04 pressure transducer Valve Box He gas return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPR05",
+     "description": "CM#3 BPR05 pressure transducer Valve Box cold gas return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPR06",
+     "description": "CM#3 BPR06 pressure transducer Valve Box LN2 supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPS01",
+     "description": "CM#3 BPS01 Press. Sw. He Vessel (dry Cont.)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPS02",
+     "description": "CM#3 BPS02 Press. Sw. He Warm Return (dry Cont.)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT01",
+     "description": "CM#3 BPT01 PT100  HEX heater (heated gas)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT02",
+     "description": "CM#3 BPT02 PT100  LN2 heater (heated gas)",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT03",
+     "description": "CM#3 BPT03 PT100 FBT HOM water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT04",
+     "description": "CM#3 BPT04 PT100 FBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT05",
+     "description": "CM#3 BPT05 PT100 FBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT06",
+     "description": "CM#3 BPT06 PT100 FBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT07",
+     "description": "CM#3 BPT07 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT08",
+     "description": "CM#3 BPT08 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT09",
+     "description": "CM#3 BPT09 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT10",
+     "description": "CM#3 BPT10 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT11",
+     "description": "CM#3 BPT11 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT12",
+     "description": "CM#3 BPT12 PT100 FBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT13",
+     "description": "CM#3 BPT13 PT100 FBT Taper Flange",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT14",
+     "description": "CM#3 BPT14 PT100 FBT Taper slide Joint",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT15",
+     "description": "CM#3 BPT15 PT100 RBT HOM water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT16",
+     "description": "CM#3 BPT16 PT100 RBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT17",
+     "description": "CM#3 BPT17 PT100 RBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT18",
+     "description": "CM#3 BPT18 PT100 RBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT19",
+     "description": "CM#3 BPT19 PT100 RBT Taper out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT20",
+     "description": "CM#3 BPT20 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT21",
+     "description": "CM#3 BPT21 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT22",
+     "description": "CM#3 BPT22 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT23",
+     "description": "CM#3 BPT23 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT24",
+     "description": "CM#3 BPT24 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT25",
+     "description": "CM#3 BPT25 PT100 RBT Taper",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT26",
+     "description": "CM#3 BPT26 PT100 RBT Taper Flange",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT27",
+     "description": "CM#3 BPT27 PT100 RBT connect. beam tube",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT28",
+     "description": "CM#3 BPT28 PT100 RF-window water in",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT29",
+     "description": "CM#3 BPT29 PT100 RF-window out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT30",
+     "description": "CM#3 BPT30 PT100 Helium relief valve",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT31",
+     "description": "CM#3 BPT31 PT100 Solenoid relief valve",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT32",
+     "description": "CM#3 BPT32 PT100 HEX coil wire",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT33",
+     "description": "CM#3 BPT33 PT100 Elbow coil wire",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT34",
+     "description": "CM#3 BPT34 PT100 RF window heater 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT35",
+     "description": "CM#3 BPT35 PT100 RF window heater 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT36",
+     "description": "CM#3 BPT36 PT100 RF window heater 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BPT37",
+     "description": "CM#3 BPT37 PT100 RF window heater 4",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF01",
+     "description": "CM#3 BWF01 flowmeter water FBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF02",
+     "description": "CM#3 BWF02 flowmeter water FBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF03",
+     "description": "CM#3 BWF03 flowmeter water FBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF04",
+     "description": "CM#3 BWF04 flowmeter water RBT HOM water out 1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF05",
+     "description": "CM#3 BWF05 flowmeter water RBT HOM water out 2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF06",
+     "description": "CM#3 BWF06 flowmeter water RBT HOM water out 3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF07",
+     "description": "CM#3 BWF07 flowmeter water RBT Taper water out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:BWF08",
+     "description": "CM#3 BWF08 flowmeter water RF-window water out",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:CV520",
+     "description": "CM#3 CV-Lhe cryo valve helium supply",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:CV542",
+     "description": "CM#3 CV-Lhe-cr cryo valve helium cold return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:CV564",
+     "description": "CM#3 CV-N2 Control valve N2-flow",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:CV608",
+     "description": "CM#3 CV-HEX Control valve HEX-flow",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:CV740",
+     "description": "CM#3 CV-GHe-wr cryo valve helium warm return",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT01",
+     "description": "CM#3 DPT01 Temp.Difference BPT04-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT02",
+     "description": "CM#3 DPT02 Temp.Difference BPT05-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT03",
+     "description": "CM#3 DPT03 Temp.Difference BPT06-BPT03",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT04",
+     "description": "CM#3 DPT04 Temp.Difference BPT16-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT05",
+     "description": "CM#3 DPT05 Temp.Difference BPT17-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT06",
+     "description": "CM#3 DPT06 Temp.Difference BPT18-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT07",
+     "description": "CM#3 DPT07 Temp.Difference BPT19-BPT15",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:DPT08",
+     "description": "CM#3 DPT08 Temp.Difference BPT29-BPT28",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:EHH01",
+     "description": "CM#3 EHH01 heater voltage heliumvessel",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:EHT01",
+     "description": "CM#3 EHT01 Heater Power Setvalue HEX Gas-Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:EHT02",
+     "description": "CM#3 EHT02 Heater Power Setvalue N2 Gas-Heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:EHT06",
+     "description": "CM#3 EHT06 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:EHT07",
+     "description": "CM#3 EHT07 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:EHT08",
+     "description": "CM#3 EHT08 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:EHT09",
+     "description": "CM#3 EHT09 Window heater power rating",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:IHT03",
+     "description": "CM#3 IHT03 heatercurrent",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:PTR01",
+     "description": "CM#3 PTR01 transmitted power P_trans",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRM3:UHT03",
+     "description": "CM#3 UHT03 heatervoltage",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_Tuner",
+   "items": [
+    {
+     "pvKey": "SR:RF:INT_TUP1",
+     "description": "ILC#1 Tuner Position @ ILC",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_TUP2",
+     "description": "ILC#2 Tuner Position @ ILC",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_TUP3",
+     "description": "ILC#3 Tuner Position @ ILC",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CFQEA_ARCH",
+     "description": "LLRF#1-CFQEA Cavity Freq. Error Angle",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:CFQE_ARCH",
+     "description": "LLRF#1-CFQE Cavity Freq. Error",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:DETA_ARCH",
+     "description": "LLRF#1-DETA Detune Angle",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:QL_ARCH",
+     "description": "LLRF#1-QL Loaded Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TDETA_A",
+     "description": "LLRF#1-TUNER-I_CDTUNE",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TDETA_B",
+     "description": "LLRF#1-TUNER-I_BUSY",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TDETA_C",
+     "description": "LLRF#1-TUNER-I_AUTO",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TDETA_J",
+     "description": "LLRF#1-TUNER-I_HAPPY",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TDETA_N",
+     "description": "LLRF#1-TUNER-I_START",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:TDETA_O",
+     "description": "LLRF#1-TUNER-I_STOP",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:THDRV_B",
+     "description": "LLRF#1-TUNER-I_STEPS",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:THDRV_C",
+     "description": "LLRF#1-TUNER-I_VEL",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF1:THDRV_D",
+     "description": "LLRF#1-TUNER-I_ACC",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CFQEA_ARCH",
+     "description": "LLRF#2-CFQEA Cavity Freq. Error Angle",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:CFQE_ARCH",
+     "description": "LLRF#2-CFQE Cavity Freq. Error",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:DETA_ARCH",
+     "description": "LLRF#2-DETA Detune Angle",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:QL_ARCH",
+     "description": "LLRF#2-QL Loaded Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TDETA_A",
+     "description": "LLRF#2-TUNER-I_CDTUNE",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TDETA_B",
+     "description": "LLRF#2-TUNER-I_BUSY",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TDETA_C",
+     "description": "LLRF#2-TUNER-I_AUTO",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TDETA_J",
+     "description": "LLRF#2-TUNER-I_HAPPY",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TDETA_N",
+     "description": "LLRF#2-TUNER-I_START",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:TDETA_O",
+     "description": "LLRF#2-TUNER-I_STOP",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:THDRV_B",
+     "description": "LLRF#2-TUNER-I_STEPS",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:THDRV_C",
+     "description": "LLRF#2-TUNER-I_VEL",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF2:THDRV_D",
+     "description": "LLRF#2-TUNER-I_ACC",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CFQEA_ARCH",
+     "description": "LLRF#3-CFQEA Cavity Freq. Error Angle",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:CFQE_ARCH",
+     "description": "LLRF#3-CFQE Cavity Freq. Error",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:DETA_ARCH",
+     "description": "LLRF#3-DETA Detune Angle",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:QL_ARCH",
+     "description": "LLRF#3-QL Loaded Q",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TDETA_A",
+     "description": "LLRF#3-TUNER-I_CDTUNE",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TDETA_B",
+     "description": "LLRF#3-TUNER-I_BUSY",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TDETA_C",
+     "description": "LLRF#3-TUNER-I_AUTO",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TDETA_J",
+     "description": "LLRF#3-TUNER-I_HAPPY",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TDETA_N",
+     "description": "LLRF#3-TUNER-I_SRART",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:TDETA_O",
+     "description": "LLRF#3-TUNER-I_STOP",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:THDRV_B",
+     "description": "LLRF#3-TUNER-I_STEPS",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:THDRV_C",
+     "description": "LLRF#3-TUNER-I_VEL",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:LRF3:THDRV_D",
+     "description": "LLRF#3-TUNER-I_ACC",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "RF_CRG",
+   "items": [
+    {
+     "pvKey": "SR:RF:CRG_COLD:AI_TT325",
+     "description": "[TT325] 1-2EH425 outlet temperature",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRG_UT:AI_PT371",
+     "description": "[PT371] Vacuum pressure",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRG_COMP:AI_PT275",
+     "description": "[PT275] Compressor suction pressure",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRG_COLD:AI_CMP_SPEED",
+     "description": "CMP_SPEED",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRG_LN2:AI_PT905",
+     "description": "[PT905] Phase separator pressure",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRG_DEWAR:AI_EH691",
+     "description": "[EH691] Dewar heater",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:CRG_LN2:AI_TSH_EH905",
+     "description": "[EH905] GN2 heater",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "sub": "Beam Status",
+   "items": [
+    {
+     "pvKey": "SR:G00:BEAMCURRENT_T",
+     "description": "BEAM CURRENT",
+     "unit": "mA"
+    },
+    {
+     "pvKey": "SR:G00:LIFETIME_T",
+     "description": "Beam Lifetime",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:G00:BEAMSIZE_Y",
+     "description": "Beam Size Y",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:G00:TUNE_Y",
+     "description": "TUNE Y",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:ENERGY",
+     "description": "SR Energy",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:ENERGY",
+     "description": "LINAC Energy",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM_RMS_X",
+     "description": "BPM RMS dX",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM_RMS_Y",
+     "description": "BPM RMS dY",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:G00:BEAMSIZE_X",
+     "description": "Beam Size X",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:G00:TUNE_X",
+     "description": "TUNE X",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU-FWDP2",
+     "description": "SRF2 KSU Forward Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU-FWDP1",
+     "description": "SRF1 KSU Forward Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:KSU-FWDP3",
+     "description": "SRF3 KSU Forward Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_PHASE1",
+     "description": "SRF1 Relative RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:FCGAPV1",
+     "description": "SRF 1 Gap Voltge",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_PHASE2",
+     "description": "SRF2 Relative RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:FCREFP2",
+     "description": "SRF2 Reflect Power",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_STATION1",
+     "description": "IC-STATION1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_STATION2",
+     "description": "IC-STATION2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_STATION3",
+     "description": "IC-STATION3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:INT_MIS1",
+     "description": "IC-MIS1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:DFC-FFRFP",
+     "description": "PAL-DFC SRF1 Gap Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:DFC-CFRFP",
+     "description": "PAL-DFC SRF3 Gap Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:DFC-FRRFP",
+     "description": "PAL-DFC SRF2 Gap Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:RF:DFC-AUXRFP",
+     "description": "PAL-DFC Main RF Phase",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:SR01:CH09:AI-GAMMA",
+     "description": "SR Shed Injection Gamma",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:SR01:CH10:AI-GAMMA",
+     "description": "SR RF room Gamma",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:BR01:CH01:AI-GAMMA",
+     "description": "BL 1C,D optical hutch Gamma",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:SR01:CH06:AI-GAMMA",
+     "description": "SR 8A  Gamma",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS9BB09TB1SSS",
+     "description": "BL-09-B",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS7AB07TB1SSS",
+     "description": "BL-07-A",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS9CB09TB2SSS",
+     "description": "BL-09-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS8CB08TB2SSS",
+     "description": "BL-08-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS3DB03TB2SSS",
+     "description": "BL-03-D",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS2DB02TB2SSS",
+     "description": "BL-02-D",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS4CB04TB2SSS",
+     "description": "BL-04-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS5CB05TB2SSS",
+     "description": "BL-05-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS6DB06TB2SSS",
+     "description": "BL-06-D",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS7CB07TB2SSS",
+     "description": "BL-07-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS9AB09TB1SSS",
+     "description": "BL-09-A",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS10DB10TB2SSS",
+     "description": "BL-10-D",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS3CB03TB2SSS",
+     "description": "BL-03-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS10CB10TB2SSS",
+     "description": "BL-10-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS3AB03TB1SSS",
+     "description": "BL-03-A",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS4AB04TB1SSS",
+     "description": "BL-04-A",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS4DB04TB2SSS",
+     "description": "BL-04-D",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS2AB02TB1SSS",
+     "description": "BL-02-A",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS5AB05TB1SSS",
+     "description": "BL-05-A",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS5DB05TB2SSS",
+     "description": "BL-05-D",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS8AB08TB1SSS",
+     "description": "BL-08-A",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS7DB07TB2SSS",
+     "description": "BL-07-D",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:MIS6CB06TB2SSS",
+     "description": "BL-06-C",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:VA11:LSBG01:AI-P",
+     "description": "In-vac (SFA), upstream  11 LS 01",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:MK11:A:btl_22_vac_calc",
+     "description": "BTL 2-2 Vacuum(11A)",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:PPM02A:SLEDFwdPower",
+     "description": "SLED Forword Power 02A",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:PPM06:SLEDRefPower",
+     "description": "SLED Reflect Power 06",
+     "unit": ""
+    },
+    {
+     "pvKey": "LI:PPM08:SLEDRefPower",
+     "description": "SLED Reflect Power 08",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:PBPM:3C:signals:sa.X",
+     "description": "3C Horizontal Position",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:PBPM:3C:signals:sa.Y",
+     "description": "3C Vertical Position",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:PBPM:7A:signals:sa.Y",
+     "description": "7A Vertical Position",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:PBPM:7A:signals:sa.X",
+     "description": "7A Horizontal Position",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:PBPM:8C:SA:SA_X_MONITOR",
+     "description": "8C Horizontal Position",
+     "unit": ""
+    },
+    {
+     "pvKey": "BL:PBPM:8C:SA:SA_Y_MONITOR",
+     "description": "8C Vertical Position",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM06-5:SA:SA_X_MONITOR",
+     "description": "X-06-5",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM01-8:SA:SA_Y_MONITOR",
+     "description": "Y-01-8",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM01-7:SA:SA_X_MONITOR",
+     "description": "X-01-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM06-8:SA:SA_X_MONITOR",
+     "description": "X-06-8",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM01-8:SA:SA_X_MONITOR",
+     "description": "X-01-8",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM07-7:SA:SA_X_MONITOR",
+     "description": "X-07-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM07-8:SA:SA_X_MONITOR",
+     "description": "X-07-8",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM06-3:SA:SA_Y_MONITOR",
+     "description": "Y-06-3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM11-6:SA:SA_X_MONITOR",
+     "description": "X-11-6",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM11-5:SA:SA_X_MONITOR",
+     "description": "X-11-5",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM06-6:SA:SA_X_MONITOR",
+     "description": "X-06-6",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM06-7:SA:SA_X_MONITOR",
+     "description": "X-06-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM09-6:SA:SA_Y_MONITOR",
+     "description": "Y-09-6",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM05-7:SA:SA_X_MONITOR",
+     "description": "X-05-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM09-7:SA:SA_Y_MONITOR",
+     "description": "Y-09-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM01-1:SA:SA_X_MONITOR",
+     "description": "X-01-1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM03-6:SA:SA_Y_MONITOR",
+     "description": "Y-03-6",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM04-7:SA:SA_X_MONITOR",
+     "description": "X-04-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM11-5:SA:SA_Y_MONITOR",
+     "description": "Y-11-5",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM09-7:SA:SA_X_MONITOR",
+     "description": "X-09-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM10-7:SA:SA_X_MONITOR",
+     "description": "X-10-7",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM05-2:SA:SA_Y_MONITOR",
+     "description": "Y-05-2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM05-8:SA:SA_X_MONITOR",
+     "description": "X-05-8",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:BPM07-1:SA:SA_X_MONITOR",
+     "description": "X-07-1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS11:A1VC2:SETI",
+     "description": "set    11 A1VC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS01:A1HC1:CurrentSet",
+     "description": "set    01 A1HC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS06:A1VC3:SETI",
+     "description": "set    06 A1VC3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS11:A2HC4:CurrentRD",
+     "description": "read  11 A2HC4",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS07:A1VC1:SETI",
+     "description": "set    07 A1VC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS11:A1HC2:CurrentRD",
+     "description": "read  11 A1HC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS10:A1VC4:SETI",
+     "description": "set    10 A1VC4",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS01:A1VC4:SETI",
+     "description": "set    01 A1VC4",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS12:A1HC1:CurrentRD",
+     "description": "read  12 A1HC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS11:A2VC1:SETI",
+     "description": "set    11 A2VC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS06:A1VC1:SETI",
+     "description": "set    06 A1VC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS06:A2VC1:SETI",
+     "description": "set    06 A2VC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS12:A1VC1:SETI",
+     "description": "set    12 A1VC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS02:A1VC1:SETI",
+     "description": "set    02 A1VC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS05:A1HC3:CurrentSet",
+     "description": "set    05 A1HC3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS12:A1HC2:CurrentSet",
+     "description": "set    12 A1HC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS07:A1VC2:SETI",
+     "description": "set    07 A1VC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS12:A1HC2:CurrentRD",
+     "description": "read  12 A1HC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS11:A2VC2:SETI",
+     "description": "set    11 A2VC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS02:A2VC2:SETI",
+     "description": "set    02 A2VC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS02:A1VC2:SETI",
+     "description": "set    02 A1VC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS04:A2HC2:CurrentRD",
+     "description": "read  04 A2HC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS11:A1HC2:CurrentSet",
+     "description": "set    11 A1HC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS01:A1VC2:SETI",
+     "description": "set    01 A1VC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS08:A2VC3:SETI",
+     "description": "set    08 A2VC3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS05:A1HC2:CurrentRD",
+     "description": "read  05 A1HC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS03:A1VC3:SETI",
+     "description": "set    03 A1VC3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS09:A1VC1:SETI",
+     "description": "set    09 A1VC1",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS08:A1VC3:SETI",
+     "description": "set    08 A1VC3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS07:A1VC3:SETI",
+     "description": "set    07 A1VC3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS03:A1HC2:CurrentSet",
+     "description": "set    03 A1HC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS11:A1HC4:CurrentRD",
+     "description": "read  11 A1HC4",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS09:A1VC3:SETI",
+     "description": "set    09 A1VC3",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS05:A1VC2:SETI",
+     "description": "set    05 A1VC2",
+     "unit": ""
+    },
+    {
+     "pvKey": "SR:MPS06:A1VC2:SETI",
+     "description": "set    06 A1VC2",
+     "unit": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+# Workspace files
+.openclaw/
+AGENTS.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md
+TOOLS.md
+USER.md
+MEMORY.md
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+venv-*/
+
+# Config (contains passwords, emails, API keys)
+config/config.yaml
+config/config_backup.yaml
+config/config_original.yaml
+
+# Env
+.env
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+
+# Data files
+data/
+CSS/
+*.csv
+*.parquet
+*.pq
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+*.db.bak*
+*.sqlite
+*.sqlite3
+
+# Backups
+db/backups*/
+**/backups/
+*.bak*
+*.org
+*~
+*_old.*
+*.tar.gz
+*.zip
+*.tgz
+
+# Logs
+logs/
+*.log
+
+# Generated graphs/images
+*.jpg
+*.jpeg
+*.png
+*.gif
+
+# IDE
+.idea/
+.vscode/
+.project
+*.swp
+*.swo
+
+# Report deliverables may contain internal network details; keep out of public repo
+reports/

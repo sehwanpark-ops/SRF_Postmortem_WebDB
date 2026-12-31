@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event.id }} — SRF Postmortem Viewer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/style.css?v={{ static_version('css/style.css') }}" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="/static/js/charts.js?v={{ static_version('js/charts.js') }}"></script>
+    <style>
+        body { background: #0d1117; color: #e6edf3; font-size: .9rem; }
+        .card { background: #161b22; border-color: #30363d; }
+        .card-header { background: #1c2128; border-bottom: 1px solid #30363d; }
+        .form-control, .form-select {
+            background: #0d1117; border-color: #30363d; color: #e6edf3;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #58a6ff; box-shadow: 0 0 0 0.15rem rgba(88,166,255,0.3);
+        }
+        .similar-card:hover { border-color: #58a6ff; transition: border-color .2s; }
+        .btn-outline-view { border-color: #30363d; color: #8b949e; }
+        .btn-outline-view:hover, .btn-outline-view.active {
+            background: #21262d; border-color: #58a6ff; color: #58a6ff;
+        }
+        .view-group { margin-bottom: 8px; }
+        .js-plotly-plot .plotly .modebar { background: #161b22 !important; }
+        .table-sm td { border: none; padding: 1px 4px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+        textarea.form-control { resize: vertical; min-height: 60px; }
+    </style>
+</head>
+<body>
+<div class="container-fluid py-3">
+    <!-- Header with nav -->
+    <div class="row mb-2 align-items-center">
+        <div class="col">
+            <h5 class="mb-0">
+                <a href="{{ back_url }}" class="text-decoration-none text-secondary me-2">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                {{ event.id }}
+                {% if event.case_id and event.case_id > 0 %}
+                <span class="badge case-badge-{{ event.fault_type|extract_case_id }} fs-6 ms-2 align-middle">{{ event.fault_type or ('Case ' ~ event.case_id) }}</span>
+                {% endif %}
+                {% if event.user_fault_type and event.user_fault_type != event.fault_type %}
+                <span class="badge case-badge-{{ event.user_fault_type|extract_case_id }} fs-6 ms-2 align-middle" title="User override">
+                    <i class="bi bi-pencil"></i> {{ event.user_fault_type }}
+                </span>
+                {% endif %}
+            </h5>
+            <small class="text-secondary">{{ event.timestamp }}</small>
+        </div>
+        <!-- Prev / Next buttons -->
+        <div class="col-auto d-flex gap-1">
+            <a href="/waveforms?event={{ event.id }}"
+               class="btn btn-sm btn-outline-secondary"
+               title="Open this event in the Waveform Viewer">
+                <i class="bi bi-images"></i> Waveforms
+            </a>
+            {% if prev_event_id %}
+            <a href="/events/{{ prev_event_id }}{% if filter_query %}?{{ filter_query }}{% endif %}"
+               class="btn btn-sm btn-outline-secondary"
+               title="Previous event in filtered list">
+                <i class="bi bi-chevron-left"></i> Prev
+            </a>
+            {% endif %}
+            {% if next_event_id %}
+            <a href="/events/{{ next_event_id }}{% if filter_query %}?{{ filter_query }}{% endif %}"
+               class="btn btn-sm btn-outline-secondary"
+               title="Next event in filtered list">
+                Next <i class="bi bi-chevron-right"></i>
+            </a>
+            {% endif %}
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteEvent()" title="Delete this event">
+                <i class="bi bi-trash3"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Info Bar (3 cards in a row) -->
+    <div class="row g-2 mb-3">
+        <!-- Event Sequence -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-header py-1"><strong>Event Sequence</strong></div>
+                <div class="card-body py-2">
+                    <div class="small">
+                        {% if time_groups and time_groups.first and time_groups.first.events %}
+                        {% set tg = time_groups.first %}
+                        <span style="color:#58a6ff;">① First</span>
+                        <ul class="list-unstyled mb-1 ps-2" style="font-size:.8rem;">
+                            {% for ev in tg.events[:5] %}
+                            <li>
+                                <span class="text-light">{{ ev.channel.replace('_v','').replace('_d','') }}</span>
+                                <span class="text-secondary ms-1">{{ "%.2f"|format(ev.time_s * 1000) }} ms</span>
+                                <span class="ms-1">[{{ "%.3f"|format(ev.value) }}]</span>
+                            </li>
+                            {% endfor %}
+                            {% if tg.events|length > 5 %}
+                            <li class="text-secondary">+{{ tg.events|length - 5 }} more</li>
+                            {% endif %}
+                        </ul>
+                        {% endif %}
+                        {% if time_groups and time_groups.second and time_groups.second.events %}
+                        {% set tg2 = time_groups.second %}
+                        <span style="color:#d29922;">② Second (fastest 2)</span>
+                        <ul class="list-unstyled mb-0 ps-2" style="font-size:.8rem;">
+                            {% for ev in tg2.events[:2] %}
+                            <li>
+                                <span class="text-light">{{ ev.channel.replace('_v','').replace('_d','') }}</span>
+                                <span class="text-secondary ms-1">{{ "%.2f"|format(ev.time_s * 1000) }} ms</span>
+                                <span class="ms-1">[{{ "%.3f"|format(ev.value) }}]</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <span class="text-secondary">No sequence data</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Beam Time (input + datalist) -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-header py-1"><strong>User Beam Time</strong></div>
+                <div class="card-body py-2">
+                    <div class="d-flex gap-1">
+                        <input type="text" class="form-control form-control-sm" id="user-beam-time-input"
+                               list="beam-time-list"
+                               value="{{ event.user_beam_time }}"
+                               placeholder="e.g. 2026-01"
+                               autocomplete="off">
+                        <button class="btn btn-outline-primary btn-sm" onclick="updateUserBeamTime()">
+                            <i class="bi bi-check"></i>
+                        </button>
+                        <datalist id="beam-time-list">
+                            {% for bt in user_beam_times %}
+                            <option value="{{ bt }}">
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    <small class="text-secondary" id="ubt-status"></small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-header py-1"><strong>Notes</strong></div>
+                <div class="card-body py-2">
+                    <div class="d-flex flex-column gap-1">
+                        <textarea class="form-control form-control-sm" id="notes-input"
+                                  rows="2" placeholder="Add notes about this event...">{{ event.notes or '' }}</textarea>
+                        <button class="btn btn-outline-primary btn-sm align-self-end" onclick="updateNotes()">
+                            <i class="bi bi-check"></i> Save
+                        </button>
+                    </div>
+                    <small class="text-secondary" id="notes-status"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: Fault Diagnosis -->
+    <div class="row g-2 mb-3">
+        <!-- Fault Diagnosis (editable dropdown) -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-header py-1"><strong>Fault Diagnosis</strong></div>
+                <div class="card-body py-2">
+                    {% set display_fault = event.user_fault_type or event.fault_type or 'Unknown' %}
+                    {% set is_user_set = event.user_fault_type and event.user_fault_type != '' %}
+                    <div class="d-flex flex-column gap-1">
+                        <select class="form-select form-select-sm" id="user-fault-type-select">
+                            <option value="">— Classifier result: {{ event.fault_type or 'Unknown' }} —</option>
+                            {% for cid, cname in case_fault_types.items() %}
+                            {% if cid >= 14 or (cid >= 1 and cid <= 13) %}
+                            <option value="{{ cname }}" {% if display_fault == cname and is_user_set %}selected{% endif %}>
+                                {{ cname }}
+                            </option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-outline-primary btn-sm flex-grow-1" onclick="updateUserFaultType()">
+                                <i class="bi bi-check"></i> Apply
+                            </button>
+                            {% if is_user_set %}
+                            <button class="btn btn-outline-secondary btn-sm" onclick="resetUserFaultType()" title="Restore classifier result">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                            </button>
+                            {% endif %}
+                        </div>
+                        <small class="text-secondary">
+                            {% if event.fault_type %}
+                            <span class="badge case-badge-{{ event.fault_type|extract_case_id }} me-1">
+                                {{ event.fault_type }}
+                            </span>
+                            {{ "%.0f"|format(event.fault_confidence * 100) }}% confidence
+                            {% else %}
+                            <span class="badge case-badge-0 me-1">Unknown</span>
+                            {% endif %}
+                            {% if is_user_set %}
+                            <span class="ms-2 text-info"><i class="bi bi-pencil"></i> User override</span>
+                            {% endif %}
+                        </small>
+                    </div>
+                    <small class="text-secondary" id="uft-status"></small>
+                    <div class="mt-1 small text-secondary">{{ event.case_fault[:80] }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report (if exists) -->
+        {% if event.report_md %}
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header py-1"><strong>Report</strong></div>
+                <div class="card-body py-2 small text-secondary" style="max-height:250px;overflow-y:auto;white-space:pre-wrap;">
+                    {{ event.report_md }}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Waveform Plot -->
+    <div class="row g-2 mb-3">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header py-1 d-flex justify-content-between align-items-center">
+                    <strong>Waveform</strong>
+                    <div class="btn-group btn-group-sm view-group" role="group">
+                        <button type="button" class="btn btn-outline-view active"
+                                onclick="updateViewButtons('1ms')">±1ms</button>
+                        <button type="button" class="btn btn-outline-view"
+                                onclick="updateViewButtons('5ms')">±5ms</button>
+                        <button type="button" class="btn btn-outline-view"
+                                onclick="updateViewButtons('10ms')">±10ms</button>
+                        <button type="button" class="btn btn-outline-view"
+                                onclick="updateViewButtons('50ms')">±50ms</button>
+                    </div>
+                </div>
+                <div class="card-body p-2 position-relative" id="waveform-plot-wrapper">
+                    <div id="waveform-plot" style="width:100%;height:600px;"></div>
+                    <!-- Bottom Prev / Next inside waveform card footer -->
+                    <div class="d-flex justify-content-center gap-2 mt-2 pt-2 border-top border-secondary">
+                        {% if prev_event_id %}
+                        <a href="/events/{{ prev_event_id }}{% if filter_query %}?{{ filter_query }}{% endif %}"
+                           class="btn btn-outline-secondary btn-sm"
+                           title="Previous event in filtered list">
+                            <i class="bi bi-chevron-left"></i> Prev
+                        </a>
+                        {% endif %}
+                        {% if next_event_id %}
+                        <a href="/events/{{ next_event_id }}{% if filter_query %}?{{ filter_query }}{% endif %}"
+                           class="btn btn-outline-secondary btn-sm"
+                           title="Next event in filtered list">
+                            Next <i class="bi bi-chevron-right"></i>
+                        </a>
+                        {% endif %}
+                        {% if not prev_event_id and not next_event_id %}
+                        <span class="text-secondary small">No adjacent events</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Physics Interpretation (same evidence bundle as MCP) -->
+    <div class="row g-2 mb-3" id="physics-interpretation">
+        <div class="col-md-12">
+            <div class="card border-info">
+                <div class="card-header py-1 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <strong><i class="bi bi-activity"></i> Physics Interpretation</strong>
+                    <div class="d-flex align-items-center gap-2">
+                        {% if physics.available %}
+                        <span class="badge bg-info text-dark">{{ physics.summary.class or 'unknown' }}</span>
+                        <span class="text-secondary small">observational class</span>
+                        {% elif physics.parquet_available %}
+                        <span class="badge bg-warning text-dark">feature pending</span>
+                        {% else %}
+                        <span class="badge bg-secondary">no fast-scope</span>
+                        {% endif %}
+                        <a href="/physics" class="btn btn-sm btn-outline-secondary py-0">Physics glossary</a>
+                        <a href="/waveforms?event={{ event.id }}" class="btn btn-sm btn-outline-secondary py-0">Waveform viewer</a>
+                    </div>
+                </div>
+                <div class="card-body py-2">
+                    {% if physics.available %}
+                    <div class="row g-3">
+                        <div class="col-lg-7">
+                            <div class="small mb-1"><span class="text-secondary">root cause:</span> {{ physics.root_cause.text or 'notes/unknown' }}</div>
+                            <div class="small text-secondary mb-1">
+                                first interlock:
+                                <span class="text-light">{{ physics.primary_interlock.channel or '—' }}</span>
+                                {% if physics.primary_interlock and physics.primary_interlock.t_us is not none %}
+                                at {{ physics.primary_interlock.t_us }} us
+                                {% endif %}
+                                {% if physics.primary_interlock.polarity %}({{ physics.primary_interlock.polarity }}){% endif %}
+                            </div>
+                            <div class="small text-secondary mb-1">
+                                quench unit: {{ physics.quench.unit or 'none' }}
+                                {% if physics.sequence and physics.sequence.class in ['rf_trip', 'single_cavity_quench', 'mixed'] and physics.sequence.tau_reliable is not none %}
+                                · tau_reliable: {{ physics.sequence.tau_reliable }}
+                                {% endif %}
+                                {% if physics.sequence.delay_cav50_to_beam50_us is not none %}
+                                · cavity50→beam50: {{ physics.sequence.delay_cav50_to_beam50_us }} us
+                                {% endif %}
+                            </div>
+                            {% if physics.warnings %}
+                            <div class="small text-warning mt-2"><strong>Warnings</strong></div>
+                            <ul class="small mb-1 ps-3">
+                                {% for w in physics.warnings[:4] %}<li>{{ w }}</li>{% endfor %}
+                            </ul>
+                            {% endif %}
+                            <details class="mt-2">
+                                <summary class="small"><strong>Mechanism</strong></summary>
+                                <ol class="small mt-1 mb-0">
+                                    {% for step in physics.mechanism %}
+                                    <li>{{ step.text }} <span class="cite-meta">— {{ step.evidence }}</span></li>
+                                    {% endfor %}
+                                </ol>
+                            </details>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="small text-secondary"><strong>표현 주의 (claim checks)</strong></div>
+                            <div class="cite-meta mb-1">사건의 원인 목록이 아니라, 답변에서 금지/주의할 표현입니다.</div>
+                            <ul class="small mb-1 ps-3">
+                                {% for c in physics.claim_checks %}
+                                <li><span class="badge {% if c.status == 'forbidden' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ c.status }}</span> {{ c.claim }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% if physics.required_disclosures %}
+                            <div class="small text-secondary mt-2"><strong>Required disclosures</strong></div>
+                            <ul class="small mb-1 ps-3">
+                                {% for d in physics.required_disclosures %}<li>{{ d }}</li>{% endfor %}
+                            </ul>
+                            {% endif %}
+                            <div class="cite-meta mt-2">source: fast_scope / postmortem_analyze_waveform과 동일</div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="small mb-1">{{ physics.note or physics.error or 'no waveform feature record' }}</div>
+                    {% if physics.parquet_available %}
+                    <div class="small text-secondary mb-1">이 이벤트는 fast-scope(parquet)는 있지만 feature record가 아직 빌드되지 않아 class/sequence를 계산하지 않습니다.</div>
+                    {% else %}
+                    <div class="small text-secondary mb-1">이 이벤트는 fast-scope(parquet)가 없어 class/sequence를 계산하지 않습니다.</div>
+                    {% endif %}
+                    {% if event.notes %}
+                    <div class="small"><span class="text-secondary">notes:</span> {{ event.notes }}</div>
+                    {% endif %}
+                    {% if physics.caveats %}
+                    <ul class="small text-secondary mt-2 mb-0 ps-3">
+                        {% for c in physics.caveats[:4] %}<li>{{ c }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                    <div class="cite-meta mt-2">source: notes / 1 Hz archive</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alarm Messages & PV -->
+    <div class="row g-2 mb-3">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header py-1 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <strong><i class="bi bi-bell-fill text-warning"></i> Alarm Messages &amp; PV</strong>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-secondary" id="alarm-status">loading…</span>
+                        <a href="/events/{{ event.id }}/pv-explorer"
+                           class="btn btn-sm btn-outline-info py-0" id="alarm-explorer-link">PV Explorer</a>
+                    </div>
+                </div>
+                <div class="card-body py-2">
+                    <div class="row g-3">
+                        <div class="col-lg-5">
+                            <div class="small text-secondary mb-1">
+                                덤프 t0 기준 <strong>-60s ~ +10s</strong>에 발생한 알람
+                            </div>
+                            <div class="table-responsive" style="max-height:380px;overflow-y:auto;">
+                                <table class="table table-sm table-dark table-borderless align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:90px">시각</th>
+                                            <th style="width:70px">Subsystem</th>
+                                            <th>알람</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="alarm-rows">
+                                        <tr><td colspan="3" class="text-secondary small py-3">loading…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="small text-secondary mt-2" id="alarm-hint"></div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="small text-secondary mb-1">
+                                0초 = 빔전류 하강 시작 · Archiver 초 단위 · PV 추가/삭제는 PV Explorer에서
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="small text-secondary">Time axis</span>
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Time axis controls">
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            onclick="alarmPanTime(-0.25)" title="왼쪽으로 이동">
+                                        <i class="bi bi-arrow-left"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            onclick="alarmZoomTime(0.5)" title="확대">
+                                        <i class="bi bi-zoom-in"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            onclick="alarmZoomTime(2)" title="축소">
+                                        <i class="bi bi-zoom-out"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            onclick="alarmPanTime(0.25)" title="오른쪽으로 이동">
+                                        <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-info"
+                                        onclick="alarmResetTime()">Reset</button>
+                                <span class="small font-monospace text-secondary"
+                                      id="alarm-time-range-label">-600s ~ +200s</span>
+                                <span class="small text-secondary ms-auto">휠 확대/축소 · 드래그 이동 · 최소 -6s ~ +2s</span>
+                            </div>
+                            <div id="alarm-charts">
+                                <div class="text-secondary small p-2">알람 그래프를 불러오는 중…</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attachments Section -->
+    <div class="row g-2 mb-3">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header py-1 d-flex justify-content-between align-items-center">
+                    <strong><i class="bi bi-paperclip"></i> Attachments</strong>
+                    <div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('attachment-upload-input').click()">
+                            <i class="bi bi-upload"></i> Upload
+                        </button>
+                        <input type="file" id="attachment-upload-input" multiple style="display:none"
+                               onchange="uploadAttachments(this.files)">
+                    </div>
+                </div>
+                <div class="card-body py-2" id="attachments-list">
+                    <div class="text-secondary small text-center py-2" id="attachments-loading">
+                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                        Loading attachments...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// This template is standalone (does not extend base.html), so the admin fetch
+// helper from base.html is not available here. Send the saved session password
+// and prompt once on 401. Requires auth since the 2026-11-23 hardening.
+async function srfAdminFetch(url, opts) {
+    opts = Object.assign({}, opts || {});
+    opts.headers = Object.assign({}, opts.headers || {});
+    let pw = '';
+    try { pw = sessionStorage.getItem('admin_pw') || ''; } catch (e) {}
+    if (pw) opts.headers['X-Postmortem-Password'] = pw;
+    let r = await fetch(url, opts);
+    if (r.status === 429) {
+        const d = await r.clone().json().catch(function(){ return {}; });
+        alert('Too many wrong attempts. Try again in ' + Math.ceil((d.retry_after || 60) / 60) + ' min.');
+        return r;
+    }
+    if (r.status !== 401) return r;
+    pw = prompt('Enter admin password:');
+    if (!pw) return r;
+    const vr = await fetch('/api/verify-password', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({password: pw})
+    });
+    const vd = await vr.json().catch(function(){ return {ok: false}; });
+    if (!vd.ok) { alert('Wrong password'); return r; }
+    try { sessionStorage.setItem('admin_pw', pw); } catch (e) {}
+    opts.headers['X-Postmortem-Password'] = pw;
+    return fetch(url, opts);
+}
+
+// ── User Beam Time Update ──────────────────────────────
+async function updateUserBeamTime() {
+    const input = document.getElementById('user-beam-time-input');
+    const status = document.getElementById('ubt-status');
+    const value = input.value.trim();
+    status.textContent = 'Saving...';
+    try {
+        const resp = await fetch('/api/events/{{ event.id }}/user-beam-time', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({value: value}),
+        });
+        if (resp.ok) {
+            status.textContent = '✓ Saved';
+            status.style.color = '#3fb950';
+        } else {
+            status.textContent = '✗ Error';
+            status.style.color = '#f85149';
+        }
+    } catch (e) {
+        status.textContent = '✗ Network error';
+        status.style.color = '#f85149';
+    }
+    setTimeout(() => { status.textContent = ''; }, 3000);
+}
+
+// ── Notes Update ───────────────────────────────────────
+async function updateNotes() {
+    const textarea = document.getElementById('notes-input');
+    const status = document.getElementById('notes-status');
+    const value = textarea.value.trim();
+    status.textContent = 'Saving...';
+    try {
+        const resp = await fetch('/api/events/{{ event.id }}/notes', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({value: value}),
+        });
+        if (resp.ok) {
+            status.textContent = '✓ Saved';
+            status.style.color = '#3fb950';
+        } else {
+            status.textContent = '✗ Error';
+            status.style.color = '#f85149';
+        }
+    } catch (e) {
+        status.textContent = '✗ Network error';
+        status.style.color = '#f85149';
+    }
+    setTimeout(() => { status.textContent = ''; }, 3000);
+}
+
+// ── User Fault Type Update ─────────────────────────────
+async function updateUserFaultType() {
+    const select = document.getElementById('user-fault-type-select');
+    const status = document.getElementById('uft-status');
+    const value = select.value;
+    status.textContent = 'Saving...';
+    try {
+        const resp = await srfAdminFetch('/api/events/{{ event.id }}/user-fault-type', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({value: value}),
+        });
+        if (resp.ok) {
+            status.textContent = '✓ Saved';
+            status.style.color = '#3fb950';
+            setTimeout(() => location.reload(), 800);
+        } else {
+            status.textContent = '✗ Error';
+            status.style.color = '#f85149';
+        }
+    } catch (e) {
+        status.textContent = '✗ Network error';
+        status.style.color = '#f85149';
+    }
+    setTimeout(() => { if (status.textContent !== '✓ Saved') status.textContent = ''; }, 3000);
+}
+
+// ── Reset User Fault Type ──────────────────────────────
+async function resetUserFaultType() {
+    const status = document.getElementById('uft-status');
+    status.textContent = 'Resetting...';
+    try {
+        const resp = await srfAdminFetch('/api/events/{{ event.id }}/user-fault-type', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({value: ''}),
+        });
+        if (resp.ok) {
+            status.textContent = '✓ Reset to classifier';
+            status.style.color = '#3fb950';
+            setTimeout(() => location.reload(), 800);
+        } else {
+            status.textContent = '✗ Error';
+            status.style.color = '#f85149';
+        }
+    } catch (e) {
+        status.textContent = '✗ Network error';
+        status.style.color = '#f85149';
+    }
+}
+
+// ── View Toggle ────────────────────────────────────────
+function updateViewButtons(mode) {
+    document.querySelectorAll('.view-group .btn-group > .btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view-group .btn-group > .btn').forEach(b => {
+        const onclick = b.getAttribute('onclick');
+        if (onclick && onclick.includes("'" + mode + "'")) {
+            b.classList.add('active');
+        }
+    });
+    if (typeof setView === 'function') window.setView(mode);
+}
+
+// ── Delete Event ────────────────────────────────────────
+function deleteEvent() {
+    if (!confirm('Delete this event permanently?\n\n{{ event.id }}')) return;
+    const pw = prompt('Enter password to delete:');
+    if (pw === null || pw === '') return;
+    fetch('/api/events/{{ event.id }}', { method: 'DELETE', headers: {'X-Postmortem-Password': pw} })
+        .then(r => r.json())
+        .then(d => {
+            if (d.ok) {
+                window.location.href = '{{ back_url or "/" }}';
+            } else {
+                alert('Delete failed: ' + (d.error || 'Unknown error'));
+            }
+        })
+        .catch(e => alert('Delete failed: ' + e));
+}
+
+// ── Attachments ────────────────────────────────────────
+function formatFileSize(bytes) {
+    if (bytes === null || bytes === undefined) return 'Unknown';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(1) + ' MB';
+}
+
+function getFileIcon(mimeType) {
+    if (!mimeType) return 'bi-file-earmark';
+    if (mimeType.startsWith('image/')) return 'bi-file-earmark-image';
+    if (mimeType.startsWith('video/')) return 'bi-file-earmark-play';
+    if (mimeType.startsWith('audio/')) return 'bi-file-earmark-music';
+    if (mimeType.includes('pdf')) return 'bi-file-earmark-pdf';
+    if (mimeType.includes('zip') || mimeType.includes('rar') || mimeType.includes('tar') || mimeType.includes('7z') || mimeType.includes('gzip'))
+        return 'bi-file-earmark-zip';
+    if (mimeType.includes('text') || mimeType.includes('csv') || mimeType.includes('json') || mimeType.includes('yaml'))
+        return 'bi-file-earmark-text';
+    if (mimeType.includes('spreadsheet') || mimeType.includes('excel') || mimeType.includes('csv'))
+        return 'bi-file-earmark-spreadsheet';
+    return 'bi-file-earmark';
+}
+
+async function loadAttachments() {
+    const container = document.getElementById('attachments-list');
+    const loadingEl = document.getElementById('attachments-loading');
+    if (loadingEl) loadingEl.style.display = 'block';
+    
+    try {
+        const resp = await fetch('/api/events/{{ event.id }}/attachments');
+        const data = await resp.json();
+        
+        if (loadingEl) loadingEl.style.display = 'none';
+        
+        if (!data.ok || !data.attachments || data.attachments.length === 0) {
+            container.innerHTML = '<div class="text-secondary small text-center py-2">No attachments yet. Click <strong>Upload</strong> to add files.</div>';
+            return;
+        }
+        
+        let html = '<div class="list-group list-group-flush" style="background:transparent;">';
+        for (const att of data.attachments) {
+            const iconClass = getFileIcon(att.mime_type);
+            const sizeStr = formatFileSize(att.file_size);
+            const dateStr = att.uploaded_at ? att.uploaded_at.slice(0, 19).replace('T', ' ') : '';
+            html += `
+                <div class="list-group-item d-flex justify-content-between align-items-center py-2" style="background:transparent;border-color:#30363d;">
+                    <div class="d-flex align-items-center gap-2" style="min-width:0;">
+                        <i class="bi ${iconClass} fs-5 text-secondary"></i>
+                        <a href="/api/attachments/${att.id}/download" class="text-decoration-none text-light small text-truncate" target="_blank" download="${att.original_name}">
+                            ${att.original_name}
+                        </a>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <small class="text-secondary">${sizeStr}</small>
+                        <small class="text-secondary" style="font-size:.65rem;">${dateStr}</small>
+                        <button class="btn btn-sm btn-outline-danger py-0 px-1" onclick="deleteAttachment(${att.id})" title="Delete attachment" style="font-size:.7rem;">
+                            <i class="bi bi-trash3"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        html += '</div>';
+        container.innerHTML = html;
+    } catch (e) {
+        if (loadingEl) loadingEl.style.display = 'none';
+        container.innerHTML = '<div class="text-danger small text-center py-2">Failed to load attachments: ' + e.message + '</div>';
+    }
+}
+
+async function uploadAttachments(files) {
+    if (!files || files.length === 0) return;
+    
+    const container = document.getElementById('attachments-list');
+    container.innerHTML = '<div class="text-secondary small text-center py-2"><div class="spinner-border spinner-border-sm me-2" role="status"></div>Uploading ' + files.length + ' file(s)...</div>';
+    
+    const formData = new FormData();
+    for (const file of files) {
+        formData.append('files', file);
+    }
+    
+    try {
+        const resp = await srfAdminFetch('/api/events/{{ event.id }}/attachments', {
+            method: 'POST',
+            body: formData,
+        });
+        const data = await resp.json();
+        if (data.ok) {
+            await loadAttachments();
+        } else {
+            container.innerHTML = '<div class="text-danger small text-center py-2">Upload failed: ' + (data.error || 'Unknown error') + '</div>';
+        }
+    } catch (e) {
+        container.innerHTML = '<div class="text-danger small text-center py-2">Upload failed: ' + e.message + '</div>';
+    }
+}
+
+async function deleteAttachment(attachmentId) {
+    const pw = prompt('Enter password to delete this attachment:');
+    if (!pw) return;
+    
+    try {
+        const resp = await fetch('/api/attachments/' + attachmentId, {
+            method: 'DELETE',
+            headers: {'X-Postmortem-Password': pw},
+        });
+        const data = await resp.json();
+        if (data.ok) {
+            await loadAttachments();
+        } else {
+            alert('Delete failed: ' + (data.error || 'Unknown error'));
+        }
+    } catch (e) {
+        alert('Delete failed: ' + e.message);
+    }
+}
+
+// ── Init on load ───────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+    {% if analog_metrics %}
+    const analogMetrics = {{ analog_metrics | tojson | safe }};
+    {% else %}
+    const analogMetrics = null;
+    {% endif %}
+    {% if digital_pattern %}
+    const digitalPattern = {{ digital_pattern | tojson | safe }};
+    {% else %}
+    const digitalPattern = null;
+    {% endif %}
+    const waveformStyles = {{ analog_styles | tojson | safe }};
+    const eventData = { 
+        id: '{{ event.id }}', 
+        filename: '{{ merged_filename }}' 
+    };
+
+    if (typeof renderWaveform === 'function') {
+        renderWaveform('waveform-plot', eventData, analogMetrics, digitalPattern, waveformStyles);
+    }
+    
+    // Load attachments
+    loadAttachments();
+});
+</script>
+<script>
+// ── Alarm Messages & PV ─────────────────────────────────────
+const ALARM_EVENT_ID = '{{ event.id }}';
+const ALARM_MAX_PVS = 20;
+
+let alarmDoc = null;
+let alarmSeriesMap = {};
+let alarmSelectedPvs = [];
+
+function alarmEsc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+}
+async function alarmJget(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+}
+
+function alarmTimeLabel(item) {
+    if (item.active_at_start && Number(item.first_seen_rel) < -60) return '≤ -60s';
+    return `${Number(item.first_seen_rel).toFixed(1)}s`;
+}
+
+function renderAlarmTable(doc) {
+    const tbody = document.getElementById('alarm-rows');
+    const status = document.getElementById('alarm-status');
+    const hint = document.getElementById('alarm-hint');
+    const items = doc.items || [];
+    if (!doc.available) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-secondary small py-3">알람 데이터 없음 (모니터 시작 전 이벤트)</td></tr>';
+        status.className = 'badge bg-secondary';
+        status.textContent = 'no data';
+        hint.textContent = doc.reason || '';
+        return;
+    }
+    if (!items.length) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-secondary small py-3">이 구간에 발생한 알람 없음</td></tr>';
+        status.className = 'badge bg-secondary';
+        status.textContent = 'no alarms';
+    } else {
+        status.className = 'badge bg-danger';
+        status.textContent = `${items.length} alarms`;
+        tbody.innerHTML = items.map(it => `
+            <tr class="alarm-row" data-pv="${alarmEsc(it.pv)}" style="cursor:pointer">
+                <td class="small">${alarmTimeLabel(it)}
+                    ${it.active_at_start ? '<span class="badge bg-warning text-dark ms-1">이미 활성</span>' : ''}
+                    ${it.source ? `<span class="badge bg-secondary ms-1">${alarmEsc(it.source === 'notes_backfill' ? 'backfill' : it.source)}</span>` : ''}</td>
+                <td><span class="badge bg-dark border border-secondary">${alarmEsc(it.subsystem)}</span></td>
+                <td>${alarmEsc(it.description)}</td>
+            </tr>`).join('');
+        tbody.querySelectorAll('.alarm-row').forEach(tr => {
+            tr.addEventListener('click', () => {
+                const item = (alarmDoc.items || []).find(x => x.pv === tr.dataset.pv);
+                highlightAlarmPvs(item ? item.graph_pv : []);
+            });
+        });
+    }
+    const t0 = Number(doc.t0_offset_sec || 0);
+    hint.textContent = `0초 = 빔전류 하강 시작 (이벤트 기준 ${(-t0).toFixed(2)}s) · Archiver는 초 단위`
+        + (doc.source === 'backfill' ? ' · 알람 시각은 Archiver 데이터로 복원(backfill)' : '');
+}
+
+// ── Stacked PV chart (same viewer as PV Explorer) ─────
+// All PV panels share one x axis: xaxis2..N use matches:'x', so wheel zoom,
+// drag pan and the buttons move every panel together.
+const ALARM_FULL_RANGE = {x0: -600, x1: 200};
+const ALARM_MIN_SPAN = 8;          // -6s ~ +2s
+const ALARM_DATA_PRE = 600;
+const ALARM_DATA_POST = 200;
+const ALARM_PANEL_PX = 127;
+const ALARM_PANEL_GAP = 18;
+const ALARM_MARGIN = {l: 70, r: 20, t: 38, b: 48};
+const ALARM_COLORS = ['#58a6ff', '#ff922b', '#69db7c', '#da77f2', '#ffd43b'];
+const ALARM_BG = '#161b22';
+const ALARM_PLOT_BG = '#0d1117';
+const ALARM_GRID = '#21262d';
+const ALARM_AXIS = '#8b949e';
+const ALARM_BOX = '#30363d';
+
+let alarmViewRange = {...ALARM_FULL_RANGE};
+let alarmRenderedPanels = 0;
+let alarmRenderSeq = 0;
+let alarmPanelAnnotation = {};   // pv -> annotation index (for alarm-row highlight)
+
+function alarmFmtSec(v) {
+    const n = Number(v);
+    return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : n.toFixed(1);
+}
+
+function updateAlarmRangeLabel() {
+    const el = document.getElementById('alarm-time-range-label');
+    if (el) el.textContent = `${alarmFmtSec(alarmViewRange.x0)}s ~ ${alarmFmtSec(alarmViewRange.x1)}s`;
+}
+
+function applyAlarmViewRange() {
+    updateAlarmRangeLabel();
+    const plotDiv = document.getElementById('alarm-stack-plot');
+    if (!plotDiv || !plotDiv.data || !alarmRenderedPanels) return;
+    Plotly.relayout(plotDiv, {'xaxis.range': [alarmViewRange.x0, alarmViewRange.x1]});
+}
+
+function alarmZoomTime(factor) {
+    const span = alarmViewRange.x1 - alarmViewRange.x0;
+    if (!isFinite(span) || span <= 0) return;
+    const anchor = (alarmViewRange.x0 <= 0 && 0 <= alarmViewRange.x1)
+        ? 0 : (alarmViewRange.x0 + alarmViewRange.x1) / 2;
+    let n0 = anchor + (alarmViewRange.x0 - anchor) * factor;
+    let n1 = anchor + (alarmViewRange.x1 - anchor) * factor;
+    if (n1 - n0 >= ALARM_FULL_RANGE.x1 - ALARM_FULL_RANGE.x0) {
+        n0 = ALARM_FULL_RANGE.x0;
+        n1 = ALARM_FULL_RANGE.x1;
+    } else if (n1 - n0 < ALARM_MIN_SPAN) {
+        const s = ALARM_MIN_SPAN / (n1 - n0);
+        n0 = anchor + (n0 - anchor) * s;
+        n1 = anchor + (n1 - anchor) * s;
+    }
+    if (n0 < ALARM_FULL_RANGE.x0) { n1 += ALARM_FULL_RANGE.x0 - n0; n0 = ALARM_FULL_RANGE.x0; }
+    if (n1 > ALARM_FULL_RANGE.x1) { n0 -= n1 - ALARM_FULL_RANGE.x1; n1 = ALARM_FULL_RANGE.x1; }
+    alarmViewRange = {x0: n0, x1: n1};
+    applyAlarmViewRange();
+}
+
+function alarmPanTime(frac) {
+    const span = alarmViewRange.x1 - alarmViewRange.x0;
+    if (!isFinite(span) || span <= 0) return;
+    const shift = span * frac;
+    let n0 = alarmViewRange.x0 + shift;
+    let n1 = alarmViewRange.x1 + shift;
+    if (n0 < ALARM_FULL_RANGE.x0) { n1 += ALARM_FULL_RANGE.x0 - n0; n0 = ALARM_FULL_RANGE.x0; }
+    if (n1 > ALARM_FULL_RANGE.x1) { n0 -= n1 - ALARM_FULL_RANGE.x1; n1 = ALARM_FULL_RANGE.x1; }
+    alarmViewRange = {x0: n0, x1: n1};
+    applyAlarmViewRange();
+}
+
+function alarmResetTime() {
+    alarmViewRange = {...ALARM_FULL_RANGE};
+    applyAlarmViewRange();
+}
+
+function alarmResolution(pts) {
+    const diffs = [];
+    for (let i = 1; i < pts.length; i++) {
+        const d = pts[i][0] - pts[i - 1][0];
+        if (d > 0) diffs.push(d);
+    }
+    if (!diffs.length) return null;
+    diffs.sort((a, b) => a - b);
+    return diffs[Math.floor(diffs.length / 2)];
+}
+
+async function ensureAlarmData(pv) {
+    if (alarmSeriesMap[pv]) return alarmSeriesMap[pv];
+    try {
+        const d = await alarmJget(
+            `/api/pv-data?event_id=${encodeURIComponent(ALARM_EVENT_ID)}` +
+            `&pv=${encodeURIComponent(pv)}&pre=${ALARM_DATA_PRE}&post=${ALARM_DATA_POST}`);
+        const pts = d.points || [];
+        alarmSeriesMap[pv] = {
+            points: pts,
+            unit: d.unit || '',
+            available: !!d.available,
+            resolution_s: alarmResolution(pts),
+            error: d.available ? null : (d.reason || null),
+        };
+    } catch (e) {
+        alarmSeriesMap[pv] = {
+            points: [], unit: '', available: false,
+            resolution_s: null, error: String(e),
+        };
+    }
+    return alarmSeriesMap[pv];
+}
+
+function highlightAlarmPvs(pvs) {
+    const plotDiv = document.getElementById('alarm-stack-plot');
+    if (!plotDiv) return;
+    plotDiv.scrollIntoView({behavior: 'smooth', block: 'center'});
+    const pv = (pvs || []).find(x => alarmPanelAnnotation[x] !== undefined);
+    if (pv === undefined) return;
+    const idx = alarmPanelAnnotation[pv];
+    Plotly.relayout(plotDiv, {
+        [`annotations[${idx}].font.color`]: '#58a6ff',
+        [`annotations[${idx}].font.size`]: 13,
+    });
+    setTimeout(() => {
+        if (!document.body.contains(plotDiv)) return;
+        Plotly.relayout(plotDiv, {
+            [`annotations[${idx}].font.color`]: '#e6edf3',
+            [`annotations[${idx}].font.size`]: 11,
+        });
+    }, 1600);
+}
+
+function collectAlarmPvs(doc) {
+    const out = [];
+    const seen = new Set();
+    for (const it of (doc.items || [])) {
+        (it.graph_pv || []).forEach((pv, idx) => {
+            if (seen.has(pv)) return;
+            seen.add(pv);
+            out.push({pv, description: (it.graph_description || [])[idx] || pv});
+        });
+    }
+    return out;
+}
+
+async function loadSavedAlarmPvs() {
+    try {
+        const d = await alarmJget(`/api/events/${encodeURIComponent(ALARM_EVENT_ID)}/pv-selection`);
+        if (d.saved) {
+            return (d.items || []).map(x => ({
+                pv: x.pv,
+                description: x.description || ''
+            }));
+        }
+    } catch (e) { /* no saved selection; fall back to alarm-derived PVs */ }
+    return [];
+}
+
+async function loadAlarms() {
+    try {
+        alarmDoc = await alarmJget(`/api/events/${encodeURIComponent(ALARM_EVENT_ID)}/alarms`);
+        renderAlarmTable(alarmDoc);
+        // The PV Explorer saves the user's curated selection in
+        // event_pv_selection.  Show that selection first, then append any
+        // alarm-derived graph PVs that are not already included.
+        const derived = collectAlarmPvs(alarmDoc);
+        const saved = await loadSavedAlarmPvs();
+        const merged = [];
+        const seen = new Set();
+        for (const it of saved) {
+            if (!it.pv || seen.has(it.pv)) continue;
+            seen.add(it.pv);
+            merged.push(it);
+        }
+        for (const it of derived) {
+            if (!it.pv || seen.has(it.pv)) continue;
+            seen.add(it.pv);
+            merged.push(it);
+        }
+        alarmSelectedPvs = merged.slice(0, ALARM_MAX_PVS);
+        const hint = document.getElementById('alarm-hint');
+        if (hint) {
+            const notes = [];
+            if (saved.length) notes.push(`저장된 PV 선택 ${saved.length}개 포함`);
+            if (merged.length > ALARM_MAX_PVS) {
+                notes.push(`PV 그래프 ${ALARM_MAX_PVS}개 제한으로 ${merged.length - ALARM_MAX_PVS}개 생략`);
+            }
+            if (notes.length) hint.textContent += ` · ${notes.join(' · ')}`;
+        }
+        await loadAlarmCharts();
+        updateAlarmExplorerLink();
+    } catch (e) {
+        document.getElementById('alarm-status').className = 'badge bg-danger';
+        document.getElementById('alarm-status').textContent = 'error';
+        document.getElementById('alarm-hint').textContent = String(e);
+    }
+}
+
+async function loadAlarmCharts() {
+    const box = document.getElementById('alarm-charts');
+    if (!alarmSelectedPvs.length) {
+        alarmRenderedPanels = 0;
+        box.innerHTML = '<div class="text-secondary small p-2">알람에 연결된 그래프 PV가 없습니다.</div>';
+        return;
+    }
+    const seq = ++alarmRenderSeq;
+    const items = alarmSelectedPvs.slice(0, ALARM_MAX_PVS);
+    box.innerHTML = '<div class="text-secondary small p-2">그래프를 불러오는 중…</div>';
+    const datas = await Promise.all(items.map(it => ensureAlarmData(it.pv)));
+    if (seq !== alarmRenderSeq) return;
+
+    // Fill units from the Archiver metadata when the PV list did not have one.
+    items.forEach((it, i) => {
+        const d = datas[i] || {};
+        if (!it.unit && d.unit) it.unit = d.unit;
+    });
+
+    const count = items.length;
+    const plotArea = count * ALARM_PANEL_PX + (count - 1) * ALARM_PANEL_GAP;
+    const height = plotArea + ALARM_MARGIN.t + ALARM_MARGIN.b;
+    const slots = [];
+    let cursor = plotArea;
+    for (let i = 0; i < count; i++) {
+        const bottom = cursor - ALARM_PANEL_PX;
+        slots.push({
+            item: items[i],
+            data: datas[i] || {},
+            domain: [bottom / plotArea, cursor / plotArea],
+            xId: i === 0 ? 'x' : `x${i + 1}`,
+            yId: i === 0 ? 'y' : `y${i + 1}`,
+        });
+        cursor = bottom - ALARM_PANEL_GAP;
+    }
+
+    box.innerHTML = '<div class="card"><div class="card-body p-1">' +
+        '<div id="alarm-stack-plot"></div></div></div>';
+    const plotDiv = document.getElementById('alarm-stack-plot');
+    plotDiv.style.height = height + 'px';
+    alarmRenderedPanels = count;
+    alarmPanelAnnotation = {};
+
+    const traces = [];
+    const shapes = [
+        {type:'rect', xref:'x', yref:'paper', x0: ALARM_FULL_RANGE.x0, x1: 0,
+         y0:0, y1:1, fillcolor:'rgba(88,166,255,0.07)', line:{width:0}},
+        {type:'rect', xref:'x', yref:'paper', x0: 0, x1: ALARM_FULL_RANGE.x1,
+         y0:0, y1:1, fillcolor:'rgba(248,81,73,0.08)', line:{width:0}},
+        {type:'line', xref:'x', yref:'paper', x0: 0, x1: 0,
+         y0:0, y1:1, line:{color:'#f85149', width:2, dash:'dash'}},
+    ];
+    const annotations = [];
+
+    slots.forEach((slot, i) => {
+        const it = slot.item;
+        const d = slot.data;
+        const pts = (d.available && Array.isArray(d.points)) ? d.points : [];
+        const desc = it.description || it.pv;
+        const unit = d.unit || it.unit || '';
+        const label = unit ? `${desc} [${unit}]` : desc;
+        const res = d.resolution_s ? ` · ~${d.resolution_s}s` : '';
+
+        alarmPanelAnnotation[it.pv] = annotations.length;
+        annotations.push({
+            xref:'paper', yref:'paper',
+            x: 0.006, y: slot.domain[1] - 0.008,
+            xanchor:'left', yanchor:'top',
+            text: `<b>${alarmEsc(label)}</b>`,
+            showarrow:false,
+            font:{color:'#e6edf3', size:11},
+            bgcolor:'rgba(13,17,23,0.60)',
+            borderpad:2,
+        });
+
+        if (pts.length) {
+            traces.push({
+                x: pts.map(p => p[0]),
+                y: pts.map(p => p[1]),
+                type:'scatter', mode:'lines',
+                name: desc,
+                line:{color: ALARM_COLORS[i % ALARM_COLORS.length], width:1.5},
+                hovertemplate:
+                    `${alarmEsc(desc)}<br>${alarmEsc(it.pv)}${res}` +
+                    `<br>t=%{x:.2f}s · %{y:.4f} ${alarmEsc(unit)}<extra></extra>`,
+                xaxis: slot.xId,
+                yaxis: slot.yId,
+                showlegend:false,
+            });
+        } else {
+            annotations.push({
+                xref:'paper', yref:'paper',
+                x: 0.5, y: (slot.domain[0] + slot.domain[1]) / 2,
+                text:'no data', showarrow:false,
+                font:{color:'#8b949e', size:11},
+            });
+        }
+    });
+
+    // Alarm onsets (deduped across PVs) as full-height dotted markers.
+    const alarmTimes = [];
+    const seenTimes = new Set();
+    (alarmDoc?.items || []).forEach(it => {
+        const t = Number(it.first_seen_rel);
+        if (!isFinite(t) || t < ALARM_FULL_RANGE.x0 || t > ALARM_FULL_RANGE.x1) return;
+        if (seenTimes.has(t)) return;
+        seenTimes.add(t);
+        alarmTimes.push(t);
+    });
+    alarmTimes.sort((a, b) => a - b);
+    alarmTimes.forEach((t, i) => {
+        shapes.push({
+            type:'line', xref:'x', yref:'paper', x0:t, x1:t, y0:0, y1:1,
+            line:{color:'#d29922', width:1.2, dash:'dot'},
+        });
+        annotations.push({
+            xref:'x', yref:'paper', x:t, y:1.0, yanchor:'bottom',
+            xanchor:'left', align:'left',
+            text:'alarm', showarrow:false,
+            bgcolor:'rgba(210,153,34,0.92)',
+            bordercolor:'#d29922', borderwidth:1, borderpad:2,
+            font:{color:'#0d1117', size:9},
+            yshift: (i % 3) * 9,
+        });
+    });
+
+    const layout = {
+        height,
+        paper_bgcolor: ALARM_BG,
+        plot_bgcolor: ALARM_PLOT_BG,
+        font:{color: ALARM_AXIS, size:11},
+        margin:{...ALARM_MARGIN},
+        hovermode:'closest',
+        dragmode:'pan',
+        doubleclick:false,
+        showlegend:false,
+        shapes,
+        annotations,
+    };
+
+    slots.forEach((slot, i) => {
+        const yKey = i === 0 ? 'yaxis' : `yaxis${i + 1}`;
+        const xKey = i === 0 ? 'xaxis' : `xaxis${i + 1}`;
+        layout[yKey] = {
+            domain: slot.domain,
+            anchor: slot.xId,
+            gridcolor: ALARM_GRID,
+            zerolinecolor: ALARM_BOX,
+            color: ALARM_AXIS,
+            automargin:true,
+            showline:true, mirror:true, linecolor:ALARM_BOX, linewidth:1,
+            fixedrange:true,
+        };
+        layout[xKey] = {
+            anchor: slot.yId,
+            gridcolor: ALARM_GRID,
+            zerolinecolor: ALARM_BOX,
+            color: ALARM_AXIS,
+            automargin:true,
+            showline:true, mirror:true, linecolor:ALARM_BOX, linewidth:1,
+            showticklabels: i === count - 1,
+            title: i === count - 1 ? {text:'t0 기준 시간 (초)', font:{size:10}} : {text:''},
+            ...(i === 0 ? {range:[alarmViewRange.x0, alarmViewRange.x1]} : {matches:'x'}),
+        };
+    });
+
+    await Plotly.newPlot(plotDiv, traces, layout, {
+        responsive:true,
+        displayModeBar:false,
+        scrollZoom:true,
+        displaylogo:false,
+    });
+
+    updateAlarmRangeLabel();
+
+    // Keep alarmViewRange in sync with wheel zoom / drag pan.
+    plotDiv.on('plotly_relayout', ev => {
+        let r0 = ev['xaxis.range[0]'];
+        let r1 = ev['xaxis.range[1]'];
+        if (!Number.isFinite(r0) || !Number.isFinite(r1)) {
+            const range = ev['xaxis.range'];
+            if (Array.isArray(range) && range.length === 2) {
+                r0 = range[0];
+                r1 = range[1];
+            }
+        }
+        if (Number.isFinite(r0) && Number.isFinite(r1)) {
+            alarmViewRange = {x0: r0, x1: r1};
+            updateAlarmRangeLabel();
+        } else if (ev['xaxis.autorange']) {
+            alarmViewRange = {...ALARM_FULL_RANGE};
+            updateAlarmRangeLabel();
+        }
+    });
+}
+
+function updateAlarmExplorerLink() {
+    const pvs = alarmSelectedPvs.slice(0, ALARM_MAX_PVS);
+    const params = new URLSearchParams();
+    pvs.forEach(x => {
+        params.append('pv', x.pv);
+        params.append('desc', x.description || '');
+    });
+    const link = document.getElementById('alarm-explorer-link');
+    if (!link) return;
+    link.href = `/events/${encodeURIComponent(ALARM_EVENT_ID)}/pv-explorer` +
+        (pvs.length ? `?${params.toString()}` : '');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadAlarms();
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

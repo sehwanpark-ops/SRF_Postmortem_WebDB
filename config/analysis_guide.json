@@ -1,0 +1,63 @@
+{
+  "version": "1.3",
+  "updated": "2026-12-24",
+  "title": "MCP event-analysis contract",
+  "evidence_order": [
+    "1. event classification: manual (user_fault_type) vs automatic (fault_type)",
+    "2. first digital interlock and quench_unit / quench_units_with_quen_assert",
+    "3. per-cavity sequence (90/50/10% times), not a class-level median",
+    "4. reliability flags: tau_reliable, cavity_tau_span_us, per-cavity tau",
+    "5. image panel mapping: images[].scope and visible_channels",
+    "6. root cause stated in notes, then cause_candidates as hypotheses"
+  ],
+  "rules": [
+    "physics.class is an observational pattern, never a root-cause label.",
+    "If tau_reliable=false, do not quote a single decay tau; report the 90-10% span and two-stage/slow tail.",
+    "A cavity probe dip followed by a rise is beam-loading/phase-slip oscillation, not 'recovery'.",
+    "RDY_KSU# can be downstream of QUEN_CM#, ARC_CM#, VAC_CM#, or a beam-loss event; check the earliest digital.",
+    "Do not call multi-cavity collapse simultaneous unless the per-cavity 50/10% times agree.",
+    "Forward power around 1.1-1.2 is the post-limit value from over-input protection (~1.2x power ratio; ~1.095x voltage amplitude), not the LLRF demand. This is an internal PLS-II setting, not a published value.",
+    "Do not invent He-cooling loss, thermal runaway, or QL collapse unless the note or logs state it.",
+    "For a CM single-fault example, prefer CM ARC or CM flowmeter/water-flow events; quench events often mix in multi-cavity/propagation effects.",
+    "Compare the first digital time with beam_fall.fall_50_s. If the first digital is after beam 50%, it is a post-dump consequence, not the dump trigger.",
+    "VAC_/HE-PR/MIS asserts tens of ms after beam 50% are post-dump consequences of the dumped beam; do not present them as the cause of the dump.",
+    "The rf_single_station chain dumps the beam by RF/phase mismatch within a few hundred us (beam 50% about 200-300 us after cavity collapse). Vacuum/MIS may follow later; the arrow in manual tables can be reversed.",
+    "After the beam dump, the remaining RF stations can stay on at the ~1.2x power-ratio over-input limit. With no beam loading, CM vacuum rises and VAC_CM# trips the remaining RF; this is a post-dump cascade, not the dump trigger.",
+    "Quench is one example of rf_single_station. CM ready-chain, LLRF, and KSU faults follow the same sequence: fault cavity RF off -> beam dump (~200-300 us) -> remaining RF stays on -> remaining CM VAC or MIS -> remaining RF off.",
+    "Fault count is not severity. Distinguish a short-window cluster of the same cause (e.g. SRF1 LLRF faults concentrated within about 1-2 days while the cause is investigated) from chronic, sporadic recurrence of similar faults over a long period (e.g. MPS). A short-window cluster is one incident with the severity of a single fault, not N independent faults. Chronic recurrence is the pattern that may indicate equipment aging. Always report counts together with the time window and recurrence pattern; do not rank risk by raw frequency alone.",
+    "Aggregate rows are per-period (month/year) counts and are not cumulative. Never cumulate rows, and never recompute or invent totals: a year total must equal the sum of its months and the tool's total. MCP counts default to hide_ms=true (MS excluded). The WebDB statistics page defaults to including MS (the 'MS 제외' checkbox is off). When comparing MCP counts with WebDB, apply the same MS filter and state which basis you used."
+  ],
+  "frequency_interpretation": {
+    "principle": "Fault count alone is not severity; judge the time pattern and the underlying cause first.",
+    "short_window_cluster": "Same-cause faults concentrated within about 1-2 days (e.g. SRF1 LLRF during fault investigation) are one incident; treat the severity as that of a single fault.",
+    "chronic_recurrence": "Similar faults recurring sporadically over a long period (e.g. MPS) are the concern and may indicate equipment aging or deterioration; flag them for maintenance review.",
+    "reporting": "Report the count with the event time window, clustering, and recurrence pattern. Do not conclude that a higher count means a bigger problem."
+  },
+  "tool_sequence": [
+    "postmortem_route_question(question)",
+    "postmortem_explain_event(event_id) for one event",
+    "postmortem_analyze_cohort(filters) for a multi-event pattern",
+    "postmortem_find_examples(topic) for curated teaching examples",
+    "postmortem_search_notes(query) only for similar operator wording, not for counts"
+  ],
+  "good_examples": [
+    {
+      "event_id": "20261013_212628",
+      "why": "CM3 ARC only; single cavity collapse; first digital ARC_CM3; clean CM single-fault example."
+    },
+    {
+      "event_id": "20260623_110438",
+      "why": "KSU3 HVPS water flow low; CM3 station RF off; one cavity collapses; clean flowmeter/station example."
+    }
+  ],
+  "bad_examples": [
+    {
+      "event_id": "20251205_014253",
+      "why": "CM1 quench, but class=rf_trip and 3 cavities eventually collapse; tau_reliable=false. Do not use as the canonical single-CM example, do not quote tau=17 ms, and do not call the collapses simultaneous. VAC_CM3/VAC_CM2 at +36.76/+45.85 ms are after beam 50%; do not say they dumped the beam."
+    },
+    {
+      "event_id": "20241002_171719",
+      "why": "first digital is VAC_CM3 at +37.17 ms, while beam 50% is at 0 us. Calling VAC_CM3 the primary interlock or the dump trigger reverses cause and effect."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+/* SRF Postmortem Viewer — Dark Theme */
+
+body {
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-size: 0.9rem;
+}
+
+.navbar {
+    background-color: #161b22 !important;
+}
+
+/* Event cards */
+.event-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+}
+.event-card:hover {
+    border-color: #58a6ff;
+    box-shadow: 0 0 8px rgba(88, 166, 255, 0.15);
+}
+.event-id {
+    font-family: 'SFMono-Regular', 'Fira Code', monospace;
+    font-size: 0.85rem;
+}
+
+.fault-badge {
+    font-family: 'SFMono-Regular', 'Fira Code', monospace;
+    font-size: 0.75rem;
+}
+
+/* Detail cards */
+.card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+}
+.card-header {
+    background-color: #1c2128;
+    border-bottom: 1px solid #30363d;
+    color: #e6edf3;
+}
+
+.table-borderless td {
+    padding: 0.15rem 0.25rem;
+    color: #e6edf3;
+}
+
+/* Similar events */
+.similar-card {
+    background-color: #1c2128;
+    border: 1px solid #30363d;
+    transition: border-color 0.15s;
+}
+.similar-card:hover {
+    border-color: #58a6ff;
+}
+
+/* Report */
+.report-body {
+    background-color: #0d1117;
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+/* Pagination */
+.pagination {
+    --bs-pagination-bg: #161b22;
+    --bs-pagination-border-color: #30363d;
+    --bs-pagination-color: #e6edf3;
+    --bs-pagination-hover-bg: #1c2128;
+    --bs-pagination-hover-color: #58a6ff;
+    --bs-pagination-active-bg: #1f6feb;
+    --bs-pagination-active-border-color: #1f6feb;
+    --bs-pagination-disabled-bg: #0d1117;
+    --bs-pagination-disabled-color: #484f58;
+}
+
+/* Form controls on dark */
+.form-control, .form-select {
+    background-color: #0d1117;
+    border-color: #30363d;
+    color: #e6edf3;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #0d1117;
+    border-color: #58a6ff;
+    color: #e6edf3;
+    box-shadow: 0 0 0 0.15rem rgba(88, 166, 255, 0.25);
+}
+
+/* Progress bar for similarity */
+.progress {
+    background-color: #21262d;
+}
+
+/* Plotly legend: reduce line height for digital items */
+/* Custom digital legend box */
+/* Offset, width limit and max-height are set inline by charts.js so the box
+   tracks the digital panel in the stacked layout. */
+.digital-legend-box {
+    position: absolute;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 7.2px;
+    line-height: 1.1;
+    z-index: 10;
+    pointer-events: none;
+    overflow-y: auto;
+}
+.digital-legend-item {
+    white-space: nowrap;
+    padding: 0;
+    margin: 0;
+    line-height: 1.244;
+}
+
+/* Case badge colors (matching stats chart palette) */
+/* Case colors — keep in sync with CASE_COLORS in templates/stats.html.
+   Bright backgrounds with dark text; high-frequency cases are spread apart. */
+.case-badge-0  { background-color: #B3ADA6; color: #000; }  /* Unknown: warm gray */
+.case-badge-1  { background-color: #DA8B93; color: #000; }  /* Beam_loss: dusty rose */
+.case-badge-2  { background-color: #E3ED2C; color: #000; }  /* MPS: yellow */
+.case-badge-3  { background-color: #F04545; color: #000; }  /* RF_Interlock: red */
+.case-badge-4  { background-color: #EDA92C; color: #000; }  /* MIS: amber */
+.case-badge-5  { background-color: #F372F3; color: #000; }  /* PSI: magenta */
+.case-badge-6  { background-color: #728CF3; color: #000; }  /* Multi same group: periwinkle */
+.case-badge-7  { background-color: #51C8C2; color: #000; }  /* Multi different group: teal */
+.case-badge-8  { background-color: #52ED2C; color: #000; }  /* Cavity_blip: green */
+.case-badge-9  { background-color: #ED6F2C; color: #000; }  /* Cavity_quench: orange */
+.case-badge-10 { background-color: #E7A87E; color: #000; }  /* RF_path_Forward: peach */
+.case-badge-11 { background-color: #A4C851; color: #000; }  /* RF_path_Cavity: lime */
+.case-badge-12 { background-color: #F9B9DC; color: #000; }  /* Cavity_detune: pale pink */
+.case-badge-13 { background-color: #8B95A3; color: #000; }  /* RF_source_fault: gray */
+.case-badge-14 { background-color: #AB8BDA; color: #000; }  /* Utility: lavender */
+.case-badge-15 { background-color: #C2EDF0; color: #000; }  /* Others: pale cyan */
+.case-badge-16 { background-color: #35E3AF; color: #000; }  /* Beam line: mint */
+.case-badge-17 { background-color: #2CA0ED; color: #000; }  /* Control: blue */
+.case-badge-18 { background-color: #2CC6ED; color: #000; }  /* Kicker: sky blue */
+.case-badge-19 { background-color: #CBC5ED; color: #000; }  /* Magnet: pale lavender */
+.case-badge-20 { background-color: #DAC68B; color: #000; }  /* Operator: tan */
+.case-badge-21 { background-color: #D5DCE3; color: #000; }  /* MechVac: light gray */
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .event-card .card-body {
+        padding: 0.5rem 0.75rem;
+    }
+}

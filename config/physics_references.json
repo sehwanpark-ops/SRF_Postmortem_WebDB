@@ -1,0 +1,1536 @@
+{
+  "version": "1.5",
+  "updated": "2026-11-30",
+  "title": "빔덤프 물리 해석 참고문헌",
+  "scope": "PLS-II SRF cavity와 저장링 빔물리, 기계보호(BLM/MPS), 빔덤프 순차 해석에 인용할 교과서/강의록/논문",
+  "pls2": {
+    "energy_gev": 3.0,
+    "circumference_m": 281.82,
+    "f_rev_mhz": 1.0638,
+    "f_rf_mhz": 499.973,
+    "harmonic": 470,
+    "u0_mev_per_turn": 1.242,
+    "v_total_mv": [
+      4.5,
+      4.5
+    ],
+    "q0": [
+      750000000.0,
+      1100000000.0
+    ],
+    "qext": [
+      150000.0,
+      170000.0
+    ],
+    "r_over_q_ohm": 89,
+    "beam_current_ma": [
+      300,
+      400
+    ],
+    "cavities": 3,
+    "over_input_forward_ratio": 1.2,
+    "over_input_note": "내부 운전 설정값. forward power를 해당 station의 정상 운전 forward power의 약 1.2배로 제한한다(전력비 1.2; 전압 진폭비로는 sqrt(1.2)≈1.095). 공개 문헌에서 확인된 값이 아니라 PLS-II 내부 설정이며, '정상'은 각 station의 정상 운전 forward power를 뜻한다.",
+    "rf_acceptance_percent": 2.8,
+    "acceptance_note": "PLS-II RF acceptance 2.8% at 3 GeV, 4.5 MV.",
+    "vertical_test": {
+      "date": "2020-04-05",
+      "cavity_type": "500 MHz CESR-B type",
+      "acceptance": [
+        "Q0 >= 1e9 at Eacc <= 6.67 MV/m (2.0 MV)",
+        "Q0 >= 5e8 at Eacc <= 9.33 MV/m (2.8 MV)"
+      ],
+      "max_eacc_mv_m": 11.06,
+      "max_xray_mr_hr": 14800,
+      "note": "수직시험은 빔이 없는 상태다. beta≈1.77, tau는 power decay 기준이며 PLS-II 운전 결합(beta≈5000)과 다르다. SN/Date 셀이 비어 있어 개별 캐비티를 식별할 수 없다. 상승/하강 스윕 Q0가 다르고(7.3 MV/m에서 9.3e8 vs 1.28e9), 내장 스크린샷 일부 파워 값은 시트 Step3 셀과 일치하지 않는다."
+    },
+    "q0_qext_note": "Q0/Qext는 IPAC2013 WEPWO041의 2013 커미셔닝 module 2/3 개별값(Module 2: Qext 1.7e5, Q0 7.5e8; Module 3: Qext 1.5e5, Q0 1.1e9; 시도 빔전류 ≤250 mA)이다. 300–400 mA 운전값으로 인용하지 않는다. R/Q=89 Ω는 CESR-B 형상 값이며 그 논문의 빔전류 의존 측정값이 아니다.",
+    "beam_power_note": "Pbeam은 캐비티당 값이다. V_c=1.5 MV, I_b=300/400 mA, cosφ=U0/V_total=1.242/4.5≈0.276 (crest 기준, φ≈74°). 캐비티당 124/166 kW, 3개 cavity 전체는 약 3배다."
+  },
+  "references": [
+    {
+      "id": "padamsee2008",
+      "category": "srf",
+      "title": "RF Superconductivity for Accelerators",
+      "authors": "H. Padamsee, J. Knobloch, T. Hays",
+      "year": 2008,
+      "edition": "2nd",
+      "publisher": "Wiley-VCH",
+      "isbn": "978-3-527-40842-9",
+      "locator": "Part I Cavity Fundamentals; Part III Couplers and Tuners, Ch. 17 Coupling Power to the Beam",
+      "topics": [
+        "cavity figures of merit",
+        "surface resistance",
+        "multipacting",
+        "thermal breakdown",
+        "field emission",
+        "HOM couplers",
+        "tuners",
+        "beam loading"
+      ],
+      "note": "SRF cavity의 표준 교과서. 4부 구성, 각 부 끝에 연습문제. Ch. 17에 beam loading/phase stability."
+    },
+    {
+      "id": "wangler2008",
+      "category": "srf",
+      "title": "RF Linear Accelerators",
+      "authors": "T. P. Wangler",
+      "year": 2008,
+      "edition": "2nd",
+      "publisher": "Wiley-VCH",
+      "doi": "10.1002/9783527623426",
+      "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9783527623426",
+      "locator": "Ch. 10 Beam Loading; §10.7 Transient Turn-On of a Beam-Loaded Cavity",
+      "topics": [
+        "beam loading",
+        "transient beam loading",
+        "beam-loaded cavity"
+      ],
+      "note": "Transient beam loading의 표준 교과서 장."
+    },
+    {
+      "id": "belomestnykh2013",
+      "category": "srf",
+      "title": "Tutorial on Superconducting RF cavities operation with beam",
+      "authors": "S. Belomestnykh",
+      "year": 2013,
+      "publisher": "CERN/IN2P3 tutorial",
+      "url": "https://indico.in2p3.fr/event/9782/contributions/50513/attachments/40909/50686/03_-_SC_RF_Cavities_operation_with_Beam_icld_LLRF_-_Belomestnykh.pdf",
+      "locator": "Beam loading, phasor diagrams, LLRF/interlocks",
+      "topics": [
+        "beam loading",
+        "phasor",
+        "LLRF",
+        "interlocks"
+      ],
+      "note": "SC cavity를 빔과 함께 운전할 때의 beam loading/LLRF tutorial."
+    },
+    {
+      "id": "liu2018",
+      "category": "srf",
+      "title": "Modeling the interaction of a heavily beam loaded SRF cavity with its low-level RF feedback loops",
+      "authors": "Z.-K. Liu et al.",
+      "year": 2018,
+      "publisher": "NIM-A 894, 57-71",
+      "doi": "10.1016/j.nima.2018.03.046",
+      "url": "https://doi.org/10.1016/j.nima.2018.03.046",
+      "locator": "Cavity voltage oscillation under heavy beam loading",
+      "topics": [
+        "beam loading",
+        "cavity voltage oscillation",
+        "LLRF feedback"
+      ],
+      "note": "Heavy beam loading 시 cavity probe voltage가 400–700 Hz로 진동하고 LLRF가 overwhelmed되는 사례. 400–700 Hz는 ms-scale 현상으로, RF off 후 수십–수백 µs 감쇠와 같은 시간 척도가 아니다."
+    },
+    {
+      "id": "padamsee2009",
+      "category": "srf",
+      "title": "RF Superconductivity: Science, Technology and Applications",
+      "authors": "H. Padamsee",
+      "year": 2009,
+      "publisher": "Wiley-VCH",
+      "isbn": "978-3-527-40572-5",
+      "locator": "Chapters on cavity geometry, surface resistance, multipacting, field emission, fabrication",
+      "topics": [
+        "cavity geometry",
+        "surface resistance",
+        "critical field",
+        "multipacting",
+        "field emission",
+        "fabrication"
+      ],
+      "note": "Padamsee 2008의 단독 저자 보조 교재."
+    },
+    {
+      "id": "padamsee2023",
+      "category": "srf",
+      "title": "Superconducting Radiofrequency Technology for Accelerators",
+      "authors": "H. Padamsee",
+      "year": 2023,
+      "publisher": "Wiley-VCH",
+      "isbn": "978-3-527-41409-3",
+      "locator": "Chapters on N-doping, flux expulsion, high-field Q-slope, Nb3Sn",
+      "topics": [
+        "N-doping",
+        "N-infusion",
+        "flux expulsion",
+        "high-field Q-slope",
+        "anti-Q-slope",
+        "Nb3Sn"
+      ],
+      "note": "최신 동향. 2008 교과서의 보완."
+    },
+    {
+      "id": "caspers2024",
+      "category": "srf",
+      "title": "II.5 — Superconducting RF cavities",
+      "authors": "F. Caspers, S. Calatroni",
+      "year": 2024,
+      "publisher": "CERN Yellow Reports: School Proceedings",
+      "doi": "10.23730/CYRSP-2024-003.1085",
+      "url": "https://e-publishing.cern.ch/index.php/CYRSP/article/view/1621",
+      "locator": "Sections on surface impedance, R/Q, geometry factor, measurement techniques",
+      "topics": [
+        "surface impedance",
+        "R/Q",
+        "geometry factor",
+        "Q0",
+        "measurement"
+      ],
+      "note": "CC-BY 4.0 오픈액세스. 기술·응용 중심."
+    },
+    {
+      "id": "schmuser2003",
+      "category": "srf",
+      "title": "Basic Principles of RF Superconductivity and Superconducting Cavities",
+      "authors": "P. Schmüser",
+      "year": 2003,
+      "publisher": "SRF2003 / CERN-2006-002",
+      "doi": "10.5170/CERN-2006-002.183",
+      "url": "https://proceedings.jacow.org/SRF2003/papers/mot01.pdf",
+      "locator": "Sections on pillbox cavity, two-fluid model, BCS surface resistance",
+      "topics": [
+        "pillbox cavity",
+        "two-fluid model",
+        "BCS surface resistance",
+        "Q0",
+        "geometry constant"
+      ],
+      "note": "20쪽 내외의 가장 간결한 물리 유도."
+    },
+    {
+      "id": "geng2015",
+      "category": "srf",
+      "title": "Superconducting RF Cavity Basics",
+      "authors": "R. Geng",
+      "year": 2015,
+      "publisher": "USPAS, JLab",
+      "url": "https://indico.jlab.org/event/98/contributions/7446/attachments/6320/8368/1T__3T_-_SRF_cavity_basics.pdf",
+      "locator": "Slides on Q0=G/Rs, pillbox G=257 ohm, R/Q=196 ohm, fabrication and processing",
+      "topics": [
+        "Q0",
+        "geometry factor",
+        "R/Q",
+        "fabrication",
+        "processing"
+      ],
+      "note": "실무 입문 슬라이드."
+    },
+    {
+      "id": "wiedemann2015",
+      "category": "beam_physics",
+      "title": "Particle Accelerator Physics",
+      "authors": "H. Wiedemann",
+      "year": 2015,
+      "edition": "4th",
+      "publisher": "Springer",
+      "doi": "10.1007/978-3-319-18317-6",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-18317-6",
+      "locator": "Chapters on longitudinal dynamics, synchrotron motion, beam parameters and emittance",
+      "topics": [
+        "single-particle dynamics",
+        "longitudinal dynamics",
+        "synchrotron motion",
+        "emittance",
+        "beam parameters"
+      ],
+      "note": "CC-BY 4.0 오픈액세스. 표준 교과서."
+    },
+    {
+      "id": "edwards1993",
+      "category": "beam_physics",
+      "title": "An Introduction to the Physics of High Energy Accelerators",
+      "authors": "D. A. Edwards, M. J. Syphers",
+      "year": 1993,
+      "publisher": "Wiley",
+      "isbn": "978-0-471-55163-8",
+      "locator": "First half single-particle motion and phase stability; second half intensity-dependent effects",
+      "topics": [
+        "betatron motion",
+        "phase stability",
+        "space charge",
+        "coherent instabilities",
+        "emittance"
+      ],
+      "note": "고에너지 가속기 입문."
+    },
+    {
+      "id": "lee2011",
+      "category": "beam_physics",
+      "title": "Accelerator Physics",
+      "authors": "S. Y. Lee",
+      "year": 2011,
+      "edition": "3rd",
+      "publisher": "World Scientific",
+      "doi": "10.1142/8335",
+      "locator": "Chapters on betatron motion, synchrotron motion, linacs, beam-beam",
+      "topics": [
+        "betatron motion",
+        "synchrotron motion",
+        "linacs",
+        "beam-beam",
+        "action-angle"
+      ],
+      "note": "대학원 수준 교재."
+    },
+    {
+      "id": "chao2023",
+      "category": "beam_physics",
+      "title": "Handbook of Accelerator Physics and Engineering",
+      "authors": "A. Chao, K. H. Mess, M. Tigner, F. Zimmermann (eds.)",
+      "year": 2023,
+      "edition": "3rd",
+      "publisher": "World Scientific",
+      "locator": "Reference tables and formulas",
+      "topics": [
+        "accelerator physics",
+        "engineering",
+        "reference formulas"
+      ],
+      "note": "공식·수치 사전."
+    },
+    {
+      "id": "peggs2017",
+      "category": "beam_physics",
+      "title": "Introduction to Accelerator Dynamics",
+      "authors": "S. Peggs, T. Satogata",
+      "year": 2017,
+      "publisher": "Cambridge University Press",
+      "isbn": "978-1-107-06394-7",
+      "locator": "Introductory chapters on transverse and longitudinal dynamics",
+      "topics": [
+        "transverse dynamics",
+        "longitudinal dynamics",
+        "accelerator dynamics"
+      ],
+      "note": "학부 수준 입문."
+    },
+    {
+      "id": "forck_juas",
+      "category": "machine_protection",
+      "title": "Beam Instrumentation and Diagnostics",
+      "authors": "P. Forck",
+      "year": 2011,
+      "publisher": "GSI / JUAS lecture notes",
+      "url": "https://www-bd.gsi.de/conf/juas/juas_script.pdf",
+      "locator": "Section 8.3 Machine protection using beam loss detectors",
+      "topics": [
+        "beam instrumentation",
+        "beam loss detectors",
+        "machine protection"
+      ],
+      "note": "계기 일반과 BLM 기반 기계보호."
+    },
+    {
+      "id": "zhukov2010",
+      "category": "machine_protection",
+      "title": "Beam Loss Monitors: Physics, Simulations and Applications in Accelerators",
+      "authors": "A. Zhukov",
+      "year": 2010,
+      "publisher": "BIW2010",
+      "url": "https://proceedings.jacow.org/BIW2010/papers/thtnb01.pdf",
+      "locator": "Tutorial on BLM types, simulation codes, MPS interfaces",
+      "topics": [
+        "BLM",
+        "ionization chambers",
+        "scintillators",
+        "machine protection system"
+      ],
+      "note": "BLM 원리와 machine protection system 인터페이스. 여기서 MPS는 기계보호 의미이며, 이 자료의 MPS=Magnet Power Supply와 다르다."
+    },
+    {
+      "id": "holzer2016",
+      "category": "machine_protection",
+      "title": "Beam Loss Measurement for Protection and Diagnostics",
+      "authors": "E. B. Holzer",
+      "year": 2016,
+      "publisher": "CERN Accelerator School",
+      "url": "https://indico.cern.ch/event/532397/",
+      "locator": "CAS 2016 handout, LHC BLM requirements and time response",
+      "topics": [
+        "BLM dynamic range",
+        "time resolution",
+        "LHC BLM",
+        "thresholds"
+      ],
+      "note": "LHC BLM 100–200 us 반응, 3600 ionization chambers."
+    },
+    {
+      "id": "dehning2014",
+      "category": "machine_protection",
+      "title": "Beam Instrumentation used for Machine Protection",
+      "authors": "B. Dehning",
+      "year": 2014,
+      "publisher": "Joint International Accelerator School on Beam Loss and Accelerator Protection",
+      "locator": "Lectures on LHC beam loss measurement and system response",
+      "topics": [
+        "beam loss measurement",
+        "machine protection",
+        "LHC"
+      ],
+      "note": "CERN beam-loss school."
+    },
+    {
+      "id": "pls2_status2016",
+      "category": "pls2",
+      "title": "Status of PLS-II Operation",
+      "authors": "PLS-II team",
+      "year": 2016,
+      "publisher": "NAPAC2016 THPOA60",
+      "locator": "Table 1 main parameters",
+      "topics": [
+        "3 GeV",
+        "400 mA",
+        "499.973 MHz",
+        "3 SRF cavities",
+        "4.5 MV"
+      ],
+      "note": "PLS-II 운전 파라미터."
+    },
+    {
+      "id": "pls2_srf2013",
+      "category": "pls2",
+      "title": "Beam Commissioning Superconducting RF Cavities for PLS-II Upgrade",
+      "authors": "PLS-II SRF team",
+      "year": 2013,
+      "publisher": "IPAC2013 WEPWO041",
+      "locator": "Measured Q0 and Qext",
+      "topics": [
+        "Q0 7.5e8 (module 2) / 1.1e9 (module 3) @ 2 MV",
+        "Qext 1.7e5 (module 2) / 1.5e5 (module 3)",
+        "Vacc 2.35–2.40 MV/cavity (2-cavity commissioning, 2013; attempted beam current <=250 mA)"
+      ],
+      "note": "2013년 2대 커미셔닝 당시 module 2/3 개별값. 3대 운전의 1.5 MV/cavity(총 4.5 MV)와 300–400 mA 운전값으로 직접 인용하지 않는다. R/Q는 이 논문의 빔전류 의존 측정값이 아니다."
+    },
+    {
+      "id": "pls2_llrf2019",
+      "category": "pls2",
+      "title": "The Low Level RF Control System of PLS-II Storage Ring at 400 mA 3.0 GeV",
+      "authors": "PLS-II LLRF team",
+      "year": 2019,
+      "publisher": "arXiv:1910.01861",
+      "url": "https://arxiv.org/abs/1910.01861",
+      "locator": "Sections on cavity voltage and reflected power at 400 mA",
+      "topics": [
+        "LLRF",
+        "reflected power 1–5 kW",
+        "1.5 MV/cavity operation (4.5 MV total)"
+      ],
+      "note": "운전점은 1.5 MV/cavity(4.5 MV). forward 140–190 kW는 이 논문 값이 아니라 TTC 2022 발표 값이다."
+    },
+    {
+      "id": "pls2_srf2015",
+      "category": "pls2",
+      "title": "400 mA Beam Store with Superconducting RF Cavities at PLS-II",
+      "authors": "PLS-II SRF team",
+      "year": 2015,
+      "publisher": "IPAC2015 WEPMN042",
+      "locator": "Sections on optimal reflected power and coupling",
+      "topics": [
+        "400 mA",
+        "optimal coupling",
+        "reflected power",
+        "window vacuum"
+      ],
+      "note": "고전류 운전과 결합 최적화."
+    },
+    {
+      "id": "pls2_srf2012",
+      "category": "pls2",
+      "title": "Preliminary Test of Superconducting RF Cavities for PLS-II",
+      "authors": "Y.U. Sohn et al.",
+      "year": 2012,
+      "publisher": "IPAC2012 WEPPC024",
+      "url": "https://proceedings.jacow.org/IPAC2012/papers/weppc024.pdf",
+      "locator": "Table 1: 4.5 MV, RF acceptance 2.8%, U0 1242 keV/turn",
+      "topics": [
+        "RF acceptance 2.8%",
+        "4.5 MV",
+        "1242 keV/turn"
+      ],
+      "note": "PLS-II 3 GeV RF/acceptance 기준."
+    },
+    {
+      "id": "pls2_mis2020",
+      "category": "pls2",
+      "title": "Fast Interlock System for Machine Protection in PLS-II",
+      "authors": "M. Lee, T. Ha, J. Lee, S.H. Ahn, I. Hwang",
+      "year": 2020,
+      "publisher": "J. Korean Phys. Soc. 76, 301-305",
+      "doi": "10.3938/jkps.76.301",
+      "url": "https://doi.org/10.3938/jkps.76.301",
+      "locator": "Fast interlock design and bench test",
+      "topics": [
+        "MIS",
+        "fast interlock",
+        "vacuum protection"
+      ],
+      "note": "2020 논문은 벤치시험 후 설치 계획을 기술한다. 현재 운전 적용 여부는 별도 확인이 필요하다."
+    },
+    {
+      "id": "pls2_mis_hmi2006",
+      "category": "pls2",
+      "title": "Development of Machine Interlock System HMI for PLS",
+      "authors": "B.R. Park, J.C. Yoon, J.W. Lee, H.S. Kang, J. Choi",
+      "year": 2006,
+      "publisher": "EPAC2006 THPCH121",
+      "url": "https://proceedings.jacow.org/e06/PAPERS/THPCH121.pdf",
+      "locator": "MIS function and interlock chain",
+      "topics": [
+        "MIS",
+        "PLC",
+        "interlock chain"
+      ],
+      "note": "PLS/PLS-II MIS의 기본 기능과 interlock chain."
+    },
+    {
+      "id": "pls2_vacuum2015",
+      "category": "pls2",
+      "title": "Design and Operation Experience of PLS-II Vacuum System",
+      "authors": "T. Ha, C. Park",
+      "year": 2015,
+      "publisher": "KEK seminar, 2015-01-27",
+      "url": "https://www2.kek.jp/accl/legacy/seminar/file/PLS-II_vacuum_@KEK_20150127.pdf",
+      "locator": "MIS/thermocouple/gauge-controller beam-dump events",
+      "topics": [
+        "MIS",
+        "vacuum",
+        "thermocouple",
+        "gauge controller"
+      ],
+      "note": "2013 thermocouple, gauge controller MIS 트립 사례."
+    },
+    {
+      "id": "pls2_operation2019",
+      "category": "pls2",
+      "title": "Several Significant Fault Recoveries and the Operation Status of the PLS-II",
+      "authors": "M. Kim",
+      "year": 2019,
+      "publisher": "ARW2019",
+      "url": "https://indico.ihep.ac.cn/event/9154/contributions/107486/attachments/57851/66718/191114_ARW2019_KimM.pdf",
+      "locator": "Fault categories and fast orbit interlock 200 ms -> 10 ms",
+      "topics": [
+        "fault statistics",
+        "MPS",
+        "magnet",
+        "kicker",
+        "TFS",
+        "vacuum",
+        "control"
+      ],
+      "note": "PLS-II 운전 고장 통계와 fast interlock 업그레이드."
+    },
+    {
+      "id": "pls2_tfs2021",
+      "category": "pls2",
+      "title": "Transverse bunch-by-bunch feedback system for time-resolved experiments at PLS-II",
+      "authors": "J. Lee et al.",
+      "year": 2021,
+      "publisher": "J. Synchrotron Rad. 28, 1417-1422",
+      "doi": "10.1107/S1600577521005889",
+      "url": "https://doi.org/10.1107/S1600577521005889",
+      "locator": "Bunch-by-bunch transverse feedback, 500 MHz ADC, single-bunch control",
+      "topics": [
+        "TFS",
+        "coupled-bunch instability",
+        "transverse feedback"
+      ],
+      "note": "PLS-II TFS."
+    },
+    {
+      "id": "pls2_fofb2016",
+      "category": "pls2",
+      "title": "Fast Orbit Feedback System at the PLS-II Storage Ring",
+      "authors": "S.-C. Kim et al.",
+      "year": 2016,
+      "publisher": "IPAC2016 WEPOR004",
+      "doi": "10.18429/JACoW-IPAC2016-WEPOR004",
+      "url": "https://proceedings.jacow.org/ipac2016/papers/wepor004.pdf",
+      "locator": "96 BPMs, 48 correctors/plane, 813 Hz operation",
+      "topics": [
+        "FOFB",
+        "fast orbit feedback",
+        "orbit stability"
+      ],
+      "note": "PLS-II FOFB."
+    },
+    {
+      "id": "pls2_kicker2012",
+      "category": "pls2",
+      "title": "Injection Transient Motion at PLS-II",
+      "authors": "I. Hwang et al.",
+      "year": 2012,
+      "publisher": "IPAC2012 MOPPP056",
+      "url": "https://proceedings.jacow.org/IPAC2012/papers/moppp056.pdf",
+      "locator": "Four kicker magnets, single thyratron, 6.8 us pulse",
+      "topics": [
+        "kicker",
+        "thyratron",
+        "4-bump injection"
+      ],
+      "note": "PLS-II kicker pulse power 구조."
+    },
+    {
+      "id": "pls2_control2014",
+      "category": "pls2",
+      "title": "PLS-II Control System",
+      "authors": "M.G. Kim",
+      "year": 2014,
+      "publisher": "WAO 2014, Mainz",
+      "url": "https://slideum.com/doc/24048/linac-control-and-monitoring",
+      "locator": "SR RF Control: RF Ready (MIS, PSI); MIS OPI; SR MPS panel; PSI radiation/access",
+      "topics": [
+        "MIS",
+        "PSI",
+        "MPS",
+        "RF Ready",
+        "stored beam scraper"
+      ],
+      "note": "슬라이드 전사본. MIS/PSI/MPS 분리와 RF Ready 근거."
+    },
+    {
+      "id": "ttc2022",
+      "category": "pls2",
+      "title": "Machine Availability and Reliability of PLS-II at PAL",
+      "authors": "Younguk Sohn",
+      "year": 2022,
+      "publisher": "TTC 2022",
+      "topics": [
+        "forward power 140–190 kW",
+        "Vacc/cavity 1.5 MV",
+        "unit당 1.4 MV 표기",
+        "reflected power <2 kW"
+      ],
+      "note": "TTC 2022 발표. 총 4.5 MV와 unit당 1.4 MV, Vacc/cavity 1.5 MV 표기가 함께 있다."
+    }
+  ],
+  "topics": {
+    "cavity_figures_of_merit": {
+      "title": "Cavity figures of merit",
+      "summary_ko": "SRF cavity의 상태는 Q0, QL, R/Q, shunt impedance, coupling beta로 요약된다. Q0는 벽 손실 대비 저장에너지, QL은 외부 결합을 포함한 부하 Q, beta는 외부 결합 세기다. 빔이 있으면 빔부하가 추가되어 QL과 유효 감쇠가 달라진다. LLRF는 gap voltage의 amplitude/phase를 closed loop로 제어하고, PLS-II는 CM 보호를 위해 과입력 방지기로 forward power를 정상 대비 약 1.2배(전력비; 전압 진폭 1.095배)로 제한한다.",
+      "equations": [
+        {
+          "name": "loaded Q",
+          "expr": "1/QL = 1/Q0 + 1/Qext = (1+beta)/Q0",
+          "note": "beta = Q0/Qext"
+        },
+        {
+          "name": "R/Q",
+          "expr": "R/Q = V^2 / (omega*U)",
+          "note": "89 Ω은 R=V²/Pc (accelerator 정의) 기준. R=V²/(2Pc) (circuit 정의)로는 44.5 Ω."
+        },
+        {
+          "name": "stored energy",
+          "expr": "U = V^2 / (omega*(R/Q))",
+          "note": "V는 gap voltage"
+        },
+        {
+          "name": "cavity dissipation",
+          "expr": "Pc = V^2 / ((R/Q)*Q0)",
+          "note": "벽 손실"
+        },
+        {
+          "name": "beam power",
+          "expr": "Pbeam = V*I*cos(phi)",
+          "note": "V는 캐비티당 gap voltage(1.5 MV), I는 빔전류, φ는 crest 기준. cosφ=U0/V_total=1.242/4.5≈0.276 (φ≈74°); Pbeam은 캐비티당"
+        },
+        {
+          "name": "optimal coupling",
+          "expr": "beta_opt = 1 + Pbeam/Pc",
+          "note": "reflected power 최소"
+        }
+      ],
+      "citations": [
+        {
+          "id": "padamsee2008",
+          "locator": "Part I Cavity Fundamentals; Ch. 17 Coupling Power to the Beam",
+          "supports": "Q0, R/Q, geometry factor, shunt impedance의 정의와 beam loading"
+        },
+        {
+          "id": "wangler2008",
+          "locator": "Ch. 10 Beam Loading",
+          "supports": "beam-loaded cavity와 transient beam loading"
+        },
+        {
+          "id": "belomestnykh2013",
+          "locator": "Beam loading, phasor diagrams, LLRF",
+          "supports": "SC cavity를 빔과 함께 운전할 때의 LLRF 제어"
+        },
+        {
+          "id": "caspers2024",
+          "locator": "Sections on R/Q and geometry factor",
+          "supports": "cavity figures of merit와 측정"
+        },
+        {
+          "id": "schmuser2003",
+          "locator": "Sections on pillbox cavity and Q0",
+          "supports": "Q0와 기하 인자의 유도"
+        },
+        {
+          "id": "padamsee2009",
+          "locator": "Chapters on cavity geometry and surface resistance",
+          "supports": "cavity geometry and surface resistance"
+        },
+        {
+          "id": "padamsee2023",
+          "locator": "Chapters on high-field Q-slope and N-doping",
+          "supports": "modern cavity performance limits"
+        },
+        {
+          "id": "geng2015",
+          "locator": "Slides on Q0=G/Rs, geometry factor and R/Q",
+          "supports": "cavity figures of merit"
+        }
+      ],
+      "caveats": [
+        "Q0와 R/Q는 문헌/측정값이며 이벤트별 실측값이 아니다.",
+        "Cavity probe 전압의 dip 후 상승은 '회복'이 아니라 beam loading/phase slip에 따른 진동일 수 있으며 파형으로 확인한다."
+      ]
+    },
+    "cavity_decay_after_rf_off": {
+      "title": "RF off 이후 Vgap 감쇠",
+      "summary_ko": "RF 전원이 꺼지면 캐비티 전압은 저장에너지가 벽 손실/외부 결합/빔부하로 빠져나가며 감소한다. 자연 감쇠의 amplitude 시정수는 tau=2*QL/omega이고, PLS-II Qext 1.5–1.7e5, Q0 7.5e8–1.1e9에서 약 95–108 us다. 에너지 시정수는 그 절반(약 48–54 us)이다. 빔이 있으면 초기 amplitude 시정수는 1/tau_amp = omega/(2QL) + Pbeam/(2U)로 줄어 300 mA에서 약 55–59 us, 400 mA에서 약 48–51 us가 된다. 에너지 시정수는 다시 그 절반이다.",
+      "equations": [
+        {
+          "name": "natural decay",
+          "expr": "tau_Q = 2*QL/omega",
+          "note": "amplitude; QL=1/(1/Q0+1/Qext); 에너지는 exp(-2t/tau_Q)"
+        },
+        {
+          "name": "beam-loaded decay",
+          "expr": "1/tau_amp = omega/(2*QL) + P_beam/(2*U)",
+          "note": "초기 amplitude; tau_energy=tau_amp/2"
+        },
+        {
+          "name": "exponential",
+          "expr": "V(t) = V0*exp(-t/tau_amp)",
+          "note": "단순 근사"
+        }
+      ],
+      "citations": [
+        {
+          "id": "padamsee2008",
+          "locator": "Part I, cavity time constant and loaded Q",
+          "supports": "tau=2QL/omega"
+        },
+        {
+          "id": "caspers2024",
+          "locator": "Sections on loaded Q and decay",
+          "supports": "loaded cavity decay"
+        },
+        {
+          "id": "pls2_srf2013",
+          "locator": "Measured Q0 and Qext",
+          "supports": "PLS-II Qext 1.5–1.7e5, Q0 7.5e8–1.1e9"
+        }
+      ],
+      "caveats": [
+        "실제 감쇠는 빔전류가 줄면서 빔부하가 사라지는 과도과정이라 단일 지수함수가 아니다.",
+        "감쇠 중에도 빔-위상 slip과 LLRF 작동으로 cavity probe 전압이 비단조적으로 진동할 수 있다. dip 후 상승을 '회복'으로 부르지 않는다.",
+        "tau_Q/tau_amp는 amplitude 기준이다. 에너지/전력 U∝V²는 exp(-2t/tau)로 감쇠하므로 에너지 시정수는 절반이다.",
+        "단일 지수는 근사다. 실제로는 빔전류가 줄며 빔부하가 사라지고 LLRF/phase slip이 개입한다."
+      ]
+    },
+    "beam_loading_llrf": {
+      "title": "Beam loading, LLRF, 과입력 방지",
+      "summary_ko": "Cavity gap voltage는 generator 전압과 beam-induced 전압의 phasor 합이다. Field Controller(LLRF)는 gap voltage의 amplitude와 phase를 closed loop로 제어한다. 빔전류/위상이 변하면 빔이 받아가는 에너지가 달라져 cavity probe 전압이 진동할 수 있다. 따라서 dip 후 값이 다시 올라가는 것을 \"회복\"으로 단정하지 말고 beam loading/phase slip에 의한 진동일 수 있으며 파형으로 확인한다. PLS-II는 CM 보호를 위해 과입력 방지기(over-input protection)를 두어 LLRF가 요구해도 forward power를 정상 대비 약 1.2배(전력비; 전압 진폭 1.095배)로 제한한다. 이 한계는 He vessel overpressure/rupture disk 파손을 막기 위한 내부 설정이다.",
+      "equations": [
+        {
+          "name": "cavity voltage",
+          "expr": "V_c = V_g + V_b (phasor)",
+          "note": "generator + beam-induced voltage"
+        },
+        {
+          "name": "beam power",
+          "expr": "P_beam = V_c*I_b*cos(phi_b)",
+          "note": "캐비티당; V_c=1.5 MV, I_b, cosφ=U0/V_total≈0.276 (crest 기준, φ≈74°); 전체 3 cavity는 3×"
+        },
+        {
+          "name": "forward limit",
+          "expr": "P_forward <= ~1.2 * P_nominal",
+          "note": "PLS-II 내부 설정; 전력비 1.2, 전압 진폭비 1.095"
+        }
+      ],
+      "citations": [
+        {
+          "id": "padamsee2008",
+          "locator": "Ch. 17 Coupling Power to the Beam, §17.3 Beam Loading, §17.5 Phase Stability",
+          "supports": "beam loading과 phase stability"
+        },
+        {
+          "id": "wangler2008",
+          "locator": "Ch. 10 Beam Loading; §10.7 Transient Turn-On of a Beam-Loaded Cavity",
+          "supports": "transient beam loading"
+        },
+        {
+          "id": "belomestnykh2013",
+          "locator": "Beam loading, phasor diagrams, LLRF/interlocks",
+          "supports": "SC cavity operation with beam"
+        },
+        {
+          "id": "liu2018",
+          "locator": "Cavity voltage oscillation under heavy beam loading",
+          "supports": "probe voltage oscillation, not simple recovery"
+        }
+      ],
+      "caveats": [
+        "Cavity probe voltage가 dip 후 다시 올라가는 것은 '회복'이 아니라 beam phase slip/beam loading에 따른 진동일 수 있으며 파형으로 확인한다.",
+        "과입력 방지기 1.2배는 PLS-II 운전 설정이다. 파형의 1.1~1.2는 제한 후 값이며 LLRF demand는 더 클 수 있다. 이벤트별 실제 forward power는 파형/아카이브로 확인한다.",
+        "과입력 1.2배는 전력비 기준 내부 설정값이다. 전압 진폭비로는 1.095배이며, 공개 문헌에서 확인된 값이 아니다.",
+        "Liu 2018의 400–700 Hz 진동은 ms-scale heavy beam loading 사례다. RF off 후 수십–수백 µs 감쇠와 같은 시간 척도로 인용하지 않는다."
+      ]
+    },
+    "mis_machine_interlock": {
+      "title": "MIS(Machine Interlock System)와 RF 인터록",
+      "summary_ko": "PLS-II의 기계 보호 인터록은 MIS(Machine Interlock System)가 담당한다. MIS는 진공도, 빔튜브/빔라인 온도, 방사선량, 게이트밸브 상태를 감시하고, 임계값을 넘으면 RF Ready를 끊어 RF를 OFF시켜 빔을 덤프한다. MIS와 PSI가 healthy일 때만 'RF Ready'가 성립하므로, MIS 또는 PSI trip 모두 RF off로 이어진다. MPS는 SR MPS/BTL MPS/Linac MPS로 별도이며, MPS 고장은 마그넷 전원을 끊어 빔 손실을 만들고 RF를 직접 끄지 않는다. BLM은 빔손실 모니터링 계측기이고, 방사선량 한도 초과는 MIS 트립 입력이다. PSI는 출입/인명 안전을 담당하며 MIS와 구분한다. Fast Interlock System(2020)은 MIS와 별도 빠른 보호 계층으로 설계/벤치시험되었고, 운전 적용 여부는 원문 확인이 필요하다. Fast orbit interlock(200→10 ms)은 ARW2019에 보고된 별도 계층이다.",
+      "equations": [
+        {
+          "name": "MIS inputs",
+          "expr": "vacuum, temperature, radiation dose, gate valve",
+          "note": "임계 초과 시 RF Ready 차단"
+        },
+        {
+          "name": "RF Ready",
+          "expr": "MIS healthy AND PSI healthy",
+          "note": "MIS/PSI trip -> RF off"
+        },
+        {
+          "name": "MIS/PSI trip",
+          "expr": "MIS/PSI trip -> RF Ready off -> HPRF off -> beam dump",
+          "note": "MPS 전원은 유지"
+        },
+        {
+          "name": "MPS trip",
+          "expr": "magnet PS off -> beam loss (RF not directly off)",
+          "note": "SR/BTL/Linac MPS"
+        }
+      ],
+      "citations": [
+        {
+          "id": "pls2_mis_hmi2006",
+          "locator": "MIS function and interlock chain",
+          "supports": "MIS 기본 기능"
+        },
+        {
+          "id": "pls2_control2014",
+          "locator": "RF Ready (MIS, PSI), MIS OPI, SR MPS panel, PSI panels",
+          "supports": "MIS/PSI/MPS 분리, RF Ready"
+        },
+        {
+          "id": "pls2_mis2020",
+          "locator": "Fast interlock design and beam shut-off time",
+          "supports": "별도 fast interlock 계층"
+        },
+        {
+          "id": "pls2_vacuum2015",
+          "locator": "MIS/thermocouple/gauge events",
+          "supports": "진공/온도 MIS 트립 사례"
+        },
+        {
+          "id": "pls2_operation2019",
+          "locator": "Fault categories and fast orbit interlock 200 ms -> 10 ms",
+          "supports": "운전 고장 통계, 별도 orbit interlock"
+        },
+        {
+          "id": "forck_juas",
+          "locator": "Section 8.3 Machine protection using beam loss detectors",
+          "supports": "BLM 모니터링 원리"
+        },
+        {
+          "id": "zhukov2010",
+          "locator": "BLM tutorial",
+          "supports": "BLM 종류와 신호(일반)"
+        },
+        {
+          "id": "holzer2016",
+          "locator": "LHC BLM requirements",
+          "supports": "BLM 동적범위/시간응답(일반)"
+        },
+        {
+          "id": "dehning2014",
+          "locator": "Machine protection instrumentation",
+          "supports": "BLM 시스템(일반)"
+        }
+      ],
+      "caveats": [
+        "방사선 안전/출입(PSI)과 기계 보호용 방사선량(MIS)을 구분한다.",
+        "MIS는 RF를 직접 끄는 장치가 아니라 RF Ready를 끊는 인터록이다. 실제 HPRF off는 RF interlock/LLRF를 통해 이루어진다.",
+        "MIS trip은 MPS 전원을 끄지 않는다. MPS는 SR/BTL/Linac MPS로 별도 계통이다.",
+        "Fast Interlock System(2020)은 벤치시험 후 설치 계획으로 기술되었다. 현재 운전 적용 여부는 원문으로 확인한다.",
+        "Fast orbit interlock(200→10 ms)은 ARW2019에 보고된 별도 계층이다."
+      ]
+    },
+    "beam_energy_loss_after_rf_trip": {
+      "title": "RF trip 이후 빔 에너지 손실",
+      "summary_ko": "RF가 꺼지면 빔은 매 회전마다 동기복사 에너지 U0를 잃는다. PLS-II는 U0=1.242 MeV/turn, T_rev=0.940 us이므로 dE/dt≈1.32 GeV/ms다. RF acceptance 2.8%(84 MeV)는 4.5 MV 기준이며, RF 감쇠를 무시한 상수 손실률 기준 2.8%는 약 64 us다. 실제 Vgap은 초기 amplitude tau 48–59 us로 감쇠하고(에너지 tau는 그 절반), 빔이 받는 에너지가 V(t)에 비례하고 위상이 고정된다는 단순 적분 모델에서 2.8%까지 약 106–114 us가 걸린다. 그러나 RF 감쇠 중에는 bucket이 줄고 phase slip/beam loading 변화가 있어, 이 시간을 실제 손실 시각으로 쓰면 안 된다. 관측 beam 50%와도 직접 비교하지 않는다.",
+      "equations": [
+        {
+          "name": "energy loss rate",
+          "expr": "dE/dt = -U0/T_rev",
+          "note": "RF off"
+        },
+        {
+          "name": "integrated loss with decay",
+          "expr": "dE(t) = (U0/T_rev)*[t - tau*(1-exp(-t/tau))]",
+          "note": "V(t)=V0*exp(-t/tau_amp); tau는 amplitude 시정수"
+        }
+      ],
+      "citations": [
+        {
+          "id": "wiedemann2015",
+          "locator": "Chapters on longitudinal dynamics and synchrotron motion",
+          "supports": "에너지 손실과 동기운동"
+        },
+        {
+          "id": "lee2011",
+          "locator": "Chapters on synchrotron motion",
+          "supports": "종방향 역학"
+        },
+        {
+          "id": "pls2_srf2012",
+          "locator": "Table 1: RF acceptance 2.8%, 4.5 MV, 1242 keV/turn",
+          "supports": "PLS-II 3 GeV 기준"
+        },
+        {
+          "id": "chao2023",
+          "locator": "Beam dynamics formulas",
+          "supports": "longitudinal dynamics reference"
+        },
+        {
+          "id": "peggs2017",
+          "locator": "Introductory chapters on longitudinal dynamics",
+          "supports": "beam dynamics"
+        }
+      ],
+      "caveats": [
+        "RF acceptance 2.8%는 4.5 MV 기준 상한값이다.",
+        "RF 감쇠 중에는 bucket이 줄어든다. 적분식의 약 106–114 us를 실제 빔 손실 시각으로 쓰면 안 된다.",
+        "적분식은 빔이 받는 에너지가 V(t)에 비례하고 위상이 고정된다고 가정한다. 실제로는 phase slip, beam loading 변화, bucket shrinkage가 있다.",
+        "\"빔은 이 한계를 넘는 순간 손실\"도 근사다. 실제 손실 시작은 lattice acceptance와 bucket dynamics로 결정된다.",
+        "tau 표기는 amplitude 기준이다. 에너지 시정수는 절반이며, 관측 90–10% fit은 단일 지수 모델 상수가 아니다.",
+        "모델의 2.8% 도달 시간과 실측 beam 50% 시각은 다른 양이다. DCCT/scope 응답 지연과 beam loading 변화를 함께 본다."
+      ]
+    },
+    "transverse_instability": {
+      "title": "횡방향 불안정과 궤도",
+      "summary_ko": "횡방향 불안정은 betatron 진동 진폭이 지수적으로 자라며 빔손실을 만든다. PLS-II는 TFS(bunch-by-bunch transverse feedback)로 coupled-bunch instability를 억제하고, FOFB(96 BPM, 48 corrector/plane, 813 Hz)로 저장빔 궤도를 안정화한다. 성장 시간은 수 ms~수십 ms일 수 있어 1 Hz/10 Hz BPM으로는 직접 볼 수 없다. 1 Hz/10 Hz BPM에서 보이는 것은 초 단위 궤도 drift나 corrector/FOFB 이상이며, ms급 불안정과 구분해야 한다.",
+      "equations": [
+        {
+          "name": "exponential growth",
+          "expr": "x(t) = x0 * exp(t/tau_g)",
+          "note": "tau_g는 성장 시간"
+        },
+        {
+          "name": "betatron tune",
+          "expr": "nu = f_beta / f_rev",
+          "note": "측정 f_beta는 소수부 ν_frac을 준다. 정수부 n은 격자 모델/기존 tune 없이는 확정할 수 없다 (ν=n+ν_frac)."
+        }
+      ],
+      "citations": [
+        {
+          "id": "wiedemann2015",
+          "locator": "Chapters on transverse dynamics and perturbations",
+          "supports": "betatron motion과 불안정"
+        },
+        {
+          "id": "edwards1993",
+          "locator": "Second half, coherent instabilities",
+          "supports": "집단 불안정"
+        },
+        {
+          "id": "pls2_tfs2021",
+          "locator": "Bunch-by-bunch transverse feedback at PLS-II",
+          "supports": "TFS"
+        },
+        {
+          "id": "pls2_fofb2016",
+          "locator": "96 BPMs, 48 correctors/plane, 813 Hz",
+          "supports": "FOFB"
+        },
+        {
+          "id": "forck_juas",
+          "locator": "Beam instrumentation",
+          "supports": "BPM과 turn-by-turn 계측"
+        },
+        {
+          "id": "chao2023",
+          "locator": "Beam dynamics formulas",
+          "supports": "transverse dynamics reference"
+        },
+        {
+          "id": "peggs2017",
+          "locator": "Introductory chapters on transverse dynamics",
+          "supports": "beam dynamics"
+        }
+      ],
+      "caveats": [
+        "turn-by-turn BPM 데이터가 없으면 ms급 성장 시간을 확정할 수 없다.",
+        "TFS는 coupled-bunch instability 억제, FOFB는 closed-orbit 안정화로 역할이 다르다.",
+        "측정한 베타트론 주파수만으로는 tune의 정수부를 알 수 없다. 소수부와 정수부를 구분해 표기한다."
+      ]
+    },
+    "beam_dump_causes": {
+      "title": "빔덤프 원인 분류 (PLS-II 운전 경험)",
+      "summary_ko": "아래 표는 PLS-II 운전 경험/고장 통계 기반 원인 분류다. 분류는 교과서가 아니라 운전 경험이며, 머신 구성이 바뀌면 달라질 수 있다.",
+      "equations": [],
+      "categories": [
+        {
+          "key": "rf_single_station",
+          "title_ko": "RF 단일 station 고장",
+          "summary_ko": "RF station(LLRF-HPRF-Cavity=CM) 1기 fault. quench는 이 범주의 한 예시이며, CM ready-chain/LLRF/KSU fault도 같은 순서를 따른다. 해당 station RF off -> 나머지 2개 station의 LLRF가 gap voltage를 유지하려 forward를 올리지만 과입력 방지기(전력비 약 1.2배) 때문에 제한 -> Vgap 하강/phase 이탈 -> RF/phase mismatch -> 약 200~300 us 후 빔덤프 -> 빔이 없어도 Vgap 하락 보상으로 RF power가 1.2배 한계까지 유지 -> 나머지 2개 CM의 Vacuum trip 또는 MIS -> 남은 RF 2개 off. beam 50% 이후 처음 뜬 VAC/MIS는 post-dump 반응으로 보며, first-assert가 beam 50% 전이면 원인 후보로 본다. Beam loading 없는 CM에 고전력이 인가되면 BCC01_Pump out box(ceramic window) 진공과 BPR01 He 용기 압력이 상승해 인터록이 발생할 수 있다.",
+          "signature_ko": "한 station만 급격히 붕괴, 나머지는 LLRF 보상(약 1.2배 한계)으로 부분 sag; cavity가 beam보다 먼저; 이후 MIS/진공/He 압력 트립 가능",
+          "causes_ko": "LLRF, HPRF, CM 각각",
+          "interlock_sources_ko": [
+            "CM1/2/3 ready-chain interlock (RDY_CM#)",
+            "LLRF1/2/3 field-controller fault",
+            "KSU1/2/3 interlock (HPRF/KSU internal fault)"
+          ],
+          "propagation_ko": "faulty station RF off -> 나머지 2개 cavity Vgap 감소 -> 2개 RF power 증가 & 빔과 phase 불일치 -> reflection 증가, 빔 불안정 -> 약 200~300 us 후 빔덤프 (기준: cavity 50% → beam 50%) -> 빔이 없어도 Vgap 하락 보상으로 RF power가 과입력 방지 한계(전력비 약 1.2배)까지 유지 -> 나머지 2개 CM의 Vacuum trip 또는 MIS -> 남은 RF 2개 off. beam 50% 이후 처음 뜬 VAC/MIS는 post-dump 반응이고, first-assert가 beam 50% 전이면 원인 후보다. quench는 이 범주의 한 예시이며 CM ready-chain/LLRF/KSU fault도 동일하다.",
+          "post_dump_chain_ko": "2025-12-05 CM1 quench: QUEN_CM1 -426 us -> KSU1/Forward1 off -> beam 50% 0 us -> RF2/3 계속 on(약 1.2배) -> VAC_CM3 +36.76 ms, VAC_CM2 +45.85 ms -> RF3/2 off. beam 50% 이후 처음 뜬 VAC는 post-dump다.",
+          "interlock_rows": [
+            {
+              "interlock": "CM1/2/3 interlock (ready chain)",
+              "detail": "alarm-dashboard의 CM1,2,3 등록 Alarm"
+            },
+            {
+              "interlock": "LLRF1/2/3 fault",
+              "detail": "LLRF(Field controller) 자체 faults"
+            },
+            {
+              "interlock": "KSU1/2/3 interlock",
+              "detail": "alarm-dashboard의 KSU1,2,3 등록 Alarm"
+            }
+          ],
+          "timing_note_ko": "기준 cavity50→beam50: postmortem 21건 median 298 us (275–333; beam-first 2건 제외). 표의 \"빔튜브 온도/진공 상승\"은 운전 경험 기술이며, fast-scope에서 빔덤프 전 200–300 us 내 온도/진공 상승은 확인되지 않았다."
+        },
+        {
+          "key": "rf_common",
+          "title_ko": "RF 공통점 고장 (전 station 동시 off)",
+          "summary_ko": "각 RF station 앞 common point fault. RF interlock controller, master oscillator, RF distributor, 또는 CG(Cryogenic) 고장. CG fault 시 CM에 액체헬륨 정상 압력 공급 불가 -> 각 CM BPR01 압력 인터록 -> 모든 RF 동시 OFF. 매우 드물다.",
+          "signature_ko": "3개 cavity 동시 붕괴, cavity가 beam보다 먼저; BPR01/CM 인터록 동반 가능",
+          "causes_ko": "RF interlock controller, master oscillator, RF distributor, CG(Cryogenic)",
+          "interlock_sources_ko": [
+            "master oscillator",
+            "RF interlock controller",
+            "RF distributor",
+            "CG/Cryogenic fault (BPR01 pressure interlock)",
+            "CG/Cryogenic fault (BPR01 pressure interlock)"
+          ],
+          "propagation_ko": "common point fault 또는 CG fault(BPR01 pressure interlock) -> 3개 cavity RF 동시 off -> cavity가 beam보다 먼저 붕괴 -> 빔덤프. 덤프된 빔이 MIS를 추가로 트립할 수 있다.",
+          "interlock_rows": [
+            {
+              "interlock": "master oscillator",
+              "detail": "master oscillator"
+            },
+            {
+              "interlock": "RF interlock controller",
+              "detail": "RF interlock controller"
+            },
+            {
+              "interlock": "RF distributor",
+              "detail": "RF distributor"
+            },
+            {
+              "interlock": "CG/Cryogenic fault",
+              "detail": "BPR01 pressure interlock -> all RF off"
+            }
+          ]
+        },
+        {
+          "key": "mps",
+          "title_ko": "MPS(대용량 마그넷 전원) 고장",
+          "summary_ko": "SR MPS/BTL MPS/Linac MPS 등 대용량 마그넷 전원 고장 시 빔덤프. 소용량 MPS보다 영향이 크다. 빔이 즉시 죽기보다 수백 ms 동안 서서히 흩어지며 beam current가 RF보다 먼저 감소하는 형태. MPS는 RF를 직접 끄지 않는다.",
+          "signature_ko": "beam current가 RF/cavity보다 먼저 감소; 수백 ms 스케일; cavity 전압 변화 방향은 phase/detuning/LLRF 응답에 따라 다름",
+          "causes_ko": "대용량 magnet power supply",
+          "interlock_sources_ko": [
+            "MPS fault",
+            "MPS cooling water",
+            "MPS temperature"
+          ],
+          "propagation_ko": "MPS off -> 빔이 흩어지기 시작 -> 빔챔버 온도/진공 상승 -> 빔 불안정/RF out-of-phase -> 모든 cavity Vgap 일시 감소 -> forward/reflect 증가 -> 빔이 에너지를 충분히 받지 못해 덤프. 빔 손실 양상에 따라 MIS 또는 CM VAC가 먼저 뜰 수 있다. beam current가 RF보다 먼저 감소하는 경향이 있다.",
+          "interlock_rows": [
+            {
+              "interlock": "mps_interlock",
+              "detail": "MPS faults, MPS cooling water, MPS temp"
+            }
+          ]
+        },
+        {
+          "key": "magnet",
+          "title_ko": "MAGNET (temp/water flow)",
+          "summary_ko": "마그넷 고장은 대부분 temp sensor나 water flow. 차단되는 것은 MPS 전원이므로 결과 패턴은 MPS 고장과 거의 같다.",
+          "signature_ko": "MPS와 동일: beam current가 RF보다 먼저 감소",
+          "causes_ko": "magnet temp sensor, LCW flow",
+          "interlock_sources_ko": [
+            "magnet temperature",
+            "magnet cooling water flow"
+          ],
+          "propagation_ko": "magnet temp/LCW fault -> MPS off -> MPS와 같은 beam-first 패턴으로 빔덤프.",
+          "interlock_rows": [
+            {
+              "interlock": "magnet_interlock",
+              "detail": "magnet temp, magnet cooling water flow"
+            }
+          ]
+        },
+        {
+          "key": "mechvac",
+          "title_ko": "MECHVAC (진공/냉각)",
+          "summary_ko": "Beam loss와 CM 진공 인터록이 동시에 발생할 수 있다. 빔 손실 구역이 cavity 근방이면 CM 인터록으로 죽는 경우도 있다. SR#12 Cell(CM1/2 설치 구역) 사례. 보통은 MIS.",
+          "signature_ko": "CM 진공/He 압력 인터록 + beam loss 동시 가능",
+          "causes_ko": "CM vacuum, He pressure, cooling",
+          "interlock_sources_ko": [
+            "mech_temp",
+            "mech_vac"
+          ],
+          "propagation_ko": "빔튜브 온도/진공 상승이 MIS 인터록 cause로 설정되어 있다. MIS와 같은 패턴(RF off -> 약 300 us 후 빔덤프, forward/Vgap 하강, Reflect 증가 후 하강)을 보인다.",
+          "interlock_rows": [
+            {
+              "interlock": "mech_temp / mech_vac",
+              "detail": "mech_temp interlock / mech_vac interlock"
+            }
+          ],
+          "timing_note_ko": "MIS와 같은 패턴으로 기술되어 있으나, feature store cm_vacuum 56건은 beam-first를 포함해 동일한 300 us 분포로 확인되지 않았다."
+        },
+        {
+          "key": "mis",
+          "title_ko": "MIS 트립 (진공/온도/방사선/gate valve)",
+          "summary_ko": "빔튜브/빔라인 온도, 진공도, 방사선량, 게이트밸브 등이 임계 초과 -> MIS가 RF Ready를 끊고 RF off(MPS 전원은 유지). Beamline과 MechVac의 상당수가 여기에 포함. MIS는 root cause가 아니라 보호 트리거일 수 있다.",
+          "signature_ko": "RF off 전에 진공/온도/방사선 신호 상승; beam loss가 먼저일 수도 있음",
+          "causes_ko": "vacuum, temperature, radiation dose, gate valve",
+          "interlock_sources_ko": [
+            "MIS_interlock",
+            "operator MIS reset"
+          ],
+          "propagation_ko": "MIS -> RF Ready off -> 3개 cavity RF off -> 약 300 us 후 빔덤프. RF forward와 Vgap은 모두 하강하고 Reflect는 증가 후 하강한다. 운전자 실수로 MIS를 reset한 경우도 MIS 트립으로 기록될 수 있다.",
+          "interlock_rows": [
+            {
+              "interlock": "MIS_interlock",
+              "detail": "MIS_interlock, operator 실수로 MIS reset"
+            }
+          ],
+          "timing_note_ko": "기준 cavity50→beam50: postmortem 157건 median 294 us (158–346). \"RF off 후 약 300 us\"는 이 정의다."
+        },
+        {
+          "key": "psi",
+          "title_ko": "PSI (Personnel Safety Interlock)",
+          "summary_ko": "PSI(Personnel Safety Interlock)는 출입/인명 안전을 담당한다. MIS와 별개이며, PSI trip도 RF Ready를 끊어 빔을 덤프할 수 있다. 기계 보호용 방사선량 임계는 MIS가 담당한다.",
+          "signature_ko": "PSI/출입/방사선 안전 로그; RF/MPS 자체는 정상",
+          "causes_ko": "access, radiation safety",
+          "interlock_sources_ko": [
+            "PSI_interlock",
+            "operator PSI reset"
+          ],
+          "propagation_ko": "PSI -> RF Ready off -> 3개 cavity RF off -> 약 300 us 후 빔덤프. RF forward와 Vgap은 모두 하강하고 Reflect는 증가 후 하강한다.",
+          "interlock_rows": [
+            {
+              "interlock": "PSI_interlock",
+              "detail": "PSI_interlock, operator 실수로 PSI reset"
+            }
+          ],
+          "timing_note_ko": "기준 cavity50→beam50: postmortem 2건 median 295.1 us (292–298.2). 표본이 2건뿐이다."
+        },
+        {
+          "key": "control",
+          "title_ko": "CONTROL (FOFB/TFS/operator)",
+          "summary_ko": "FOFB(Fast Orbit Feedback), TFS(Transverse Feedback System), 또는 operator 실수로 빔 불안정성이 커지면 빔이 흩어진다. 이때 가장 먼저 MIS, beam loss, 또는 인터록 설정이 상대적으로 tight한 CM Vacuum 인터록이 발생할 수 있다.",
+          "signature_ko": "beam current/RF 위상 불안정, MIS/beam loss/CM VAC 순서 확인; FOFB/TFS/operator 로그 확인",
+          "causes_ko": "FOFB, TFS, operator 실수",
+          "interlock_rows": [
+            {
+              "interlock": "Control 장치 fault",
+              "detail": "FOFB (Fast Orbit Feedback), TFS (Transverse Feedback System), Operator 실수"
+            }
+          ],
+          "interlock_sources_ko": [
+            "FOFB",
+            "TFS",
+            "Operator 실수"
+          ],
+          "propagation_ko": "FOFB/TFS 오작동 또는 operator 실수 -> 빔 불안정성 증가 -> 빔이 흩어짐 -> MIS, beam loss, 또는 상대적으로 tight한 CM Vacuum 인터록이 먼저 발생 -> 빔덤프."
+        },
+        {
+          "key": "beamline",
+          "title_ko": "BEAMLINE (진공/온도)",
+          "summary_ko": "Beamline_vacuum 또는 Beamline_temp 인터록이 발생하면 MIS가 발생하면서 빔덤프가 발생한다. MIS 인터록에 의한 빔덤프와 동일한 패턴을 보인다.",
+          "signature_ko": "MIS trip; beamline vacuum/temperature; RF 자체는 정상",
+          "causes_ko": "Beamline_vacuum, Beamline_temp",
+          "interlock_rows": [
+            {
+              "interlock": "Beamline fault",
+              "detail": "Beamline_vacuum, Beamline_temp"
+            }
+          ],
+          "interlock_sources_ko": [
+            "Beamline_vacuum",
+            "Beamline_temp"
+          ],
+          "propagation_ko": "Beamline 진공 또는 온도 인터록 -> MIS 발생 -> 모든 RF off -> 빔덤프. MIS 인터록과 동일한 패턴이다."
+        },
+        {
+          "key": "utility",
+          "title_ko": "UTILITY (냉각수 누수/전압 sag/blackout)",
+          "summary_ko": "저장링에 냉각수 누수가 발생하면 MIS로 빔덤프가 발생한다. Voltage sag는 전압강하에 민감한 일부 MPS/KSU fault를 유발해 빔덤프를 만들 수 있다. Blackout은 UPS에 연결되지 않은 가속장치(MPS, KSU 등)의 trip으로 빔덤프가 발생하며, MIS/PSI는 UPS에 연결되어 있다.",
+          "signature_ko": "cooling water leak -> MIS; voltage sag -> MPS/KSU fault; blackout -> MPS/KSU trip; MIS/PSI on UPS",
+          "causes_ko": "cooling water leakage, voltage sag, blackout",
+          "interlock_rows": [
+            {
+              "interlock": "Utility fault",
+              "detail": "Cooling water leakage, Voltage sag, Blackout"
+            }
+          ],
+          "interlock_sources_ko": [
+            "Cooling water leakage",
+            "Voltage sag",
+            "Blackout"
+          ],
+          "propagation_ko": "냉각수 누수 -> MIS -> 빔덤프. Voltage sag -> 전압강하에 민감한 일부 MPS/KSU fault -> 빔덤프. Blackout -> UPS 미연결 MPS/KSU trip -> 빔덤프 (MIS/PSI는 UPS)."
+        },
+        {
+          "key": "external",
+          "title_ko": "EXTERNAL (지진/unknown)",
+          "summary_ko": "지진, unknown 등 외부 이벤트. ARW2019 고장 통계에 포함된 범주.",
+          "signature_ko": "외부 이벤트 로그/지진 기록 확인",
+          "causes_ko": "earthquake, unknown",
+          "interlock_rows": [
+            {
+              "interlock": "External event",
+              "detail": "earthquake, unknown"
+            }
+          ],
+          "interlock_sources_ko": [
+            "earthquake",
+            "unknown"
+          ],
+          "propagation_ko": "외부 이벤트/지진 -> 설비 trip 또는 빔 손실 -> 빔덤프. 원인은 외부 이벤트 로그로 확인한다."
+        },
+        {
+          "key": "kicker",
+          "title_ko": "KICKER 펄스전원",
+          "summary_ko": "PLS-II Kicker는 Linac 빔을 저장링에 넣는 4-bump 방식. 4개 magnet이 하나의 thyratron 펄스전원에 연결되어 phase만 다르게 인가된다. Kicker fault는 대부분 pulse power supply(thyratron) 고장이며 빔이 통째로 덤프된다.",
+          "signature_ko": "전체 빔 급격 손실, RF/cavity는 정상",
+          "causes_ko": "thyratron/pulse power supply",
+          "interlock_rows": [
+            {
+              "interlock": "kicker pulse supply",
+              "detail": "thyratron / pulse power supply"
+            }
+          ]
+        },
+        {
+          "key": "linac",
+          "title_ko": "LINAC",
+          "summary_ko": "Linac RF/마그넷/변조기 고장은 주로 입사(injection)에 영향을 준다. Top-up 중이면 입사 중단/빔 손실로 이어질 수 있으나, 저장빔 자체는 유지되는 경우가 많다.",
+          "signature_ko": "Linac interlock/입사 로그; 저장빔 RF는 정상",
+          "causes_ko": "linac RF, modulator, injection",
+          "interlock_rows": [
+            {
+              "interlock": "linac/injection",
+              "detail": "linac RF, modulator, injection"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "pls2_operation2019",
+          "locator": "Fault categories and operation status",
+          "supports": "운전 경험 기반 원인 범주"
+        },
+        {
+          "id": "pls2_llrf2019",
+          "locator": "RF trip signatures and LLRF",
+          "supports": "RF station fault"
+        },
+        {
+          "id": "pls2_kicker2012",
+          "locator": "Four kickers, single thyratron",
+          "supports": "kicker fault"
+        },
+        {
+          "id": "pls2_tfs2021",
+          "locator": "Transverse feedback",
+          "supports": "control/TFS"
+        },
+        {
+          "id": "pls2_fofb2016",
+          "locator": "Fast orbit feedback",
+          "supports": "control/FOFB"
+        },
+        {
+          "id": "pls2_mis2020",
+          "locator": "Fast interlock",
+          "supports": "MIS"
+        },
+        {
+          "id": "pls2_vacuum2015",
+          "locator": "Vacuum MIS events",
+          "supports": "MIS/진공"
+        },
+        {
+          "id": "pls2_srf2013",
+          "locator": "CM/SRF commissioning",
+          "supports": "RF/CM"
+        },
+        {
+          "id": "pls2_srf2015",
+          "locator": "400 mA operation",
+          "supports": "RF/CM 고전류 운전"
+        }
+      ],
+      "caveats": [
+        "이 분류는 교과서가 아니라 PLS-II 운전 경험/고장 통계 기반이다.",
+        "MIS는 보호 트리거이고 root cause는 별도일 수 있다.",
+        "postmortem scope 313건의 class는 측정 패턴이며 원인 라벨이 아니다.",
+        "표의 빔덤프 시퀀스는 일반 경로다. 실제 순서는 이벤트별 postmortem scope의 digital first_assert_t_s와 beam_fall로 확인한다.",
+        "VAC/MIS가 원인인지 결과인지는 행이 아니라 first-assert 시각으로 판정한다. beam 50% 이후 처음 뜨면 post-dump, 그 전이면 원인 후보다.",
+        "rf_single_station의 \"빔튜브 온도/진공 상승\"은 운전 경험 기술이며, fast-scope에서 빔덤프 전 200–300 us 내 온도/진공 상승은 확인되지 않았다.",
+        "빔 손실 후 캐비티 전압 변화 방향은 빔 위상, detuning, LLRF 응답에 따라 달라진다. \"부분 sag\"를 일반 법칙으로 쓰지 않는다.",
+        "class 이름 single_cavity_quench는 관측된 단일 캐비티 붕괴 모양을 가리킨다. QUEN 채널이 없으면 quench로 단정하지 않는다.",
+        "빔덤프 시간은 기준점이 다르다. 표의 200–300/300 us는 cavity50→beam50 기준이며, 단순 에너지 모델의 106–114 us와 같은 정의가 아니다."
+      ],
+      "source_ko": "분류 키와 빔덤프 시퀀스는 PLS-II 운전 경험 표(2026-11-30 제공)와 postmortem scope 이벤트로 대조했다. 표의 화살표는 일반 경로이며, 실제 순서는 이벤트별 digital/beam timing으로 확인한다.",
+      "verified_events_ko": [
+        "20251205_014253: QUEN_CM1 -426 us, beam 50% 0 us, VAC_CM3 +36.76 ms, VAC_CM2 +45.85 ms.",
+        "20261013_212628: ARC_CM3 -412 us, beam 50% 0 us, CM1/CM2 only sag, no VAC/MIS in trace.",
+        "20241002_171719: first digital VAC_CM3 +37.17 ms, beam 50% 0 us; VAC is post-dump."
+      ]
+    },
+    "pls2_operating_point": {
+      "title": "PLS-II 운전점",
+      "summary_ko": "PLS-II는 3 GeV, 400 mA, 499.973 MHz, 3개 SRF cavity로 운전된다. 각 cavity는 1.5 MV로 운전하며 총 4.5 MV다. 회당 에너지 손실은 1.242 MeV, 회전주파수는 1.0638 MHz, RF acceptance는 2.8%다. Q0/Qext는 2013 커미셔닝 module 2/3 개별값이고, R/Q=89 Ω는 CESR-B 형상 값이다. LLRF가 gap voltage를 유지하려 해도 과입력 방지기가 forward power를 정상 대비 약 1.2배(전력비)로 제한한다. 2020-04-05 500 MHz CESR-B 수직시험은 Q0 >= 1e9 at Eacc <= 6.67 MV/m, Q0 >= 5e8 at Eacc <= 9.33 MV/m를 통과했고, 빔이 없고 beta≈1.77이라 PLS-II 운전 결합(beta≈5000)과 직접 비교하지 않는다.",
+      "equations": [
+        {
+          "name": "over-input protection",
+          "expr": "P_forward <= ~1.2 * P_nominal",
+          "note": "LLRF/HPRF forward limit; CM He vessel/rupture disk 보호"
+        }
+      ],
+      "citations": [
+        {
+          "id": "pls2_status2016",
+          "locator": "Table 1",
+          "supports": "3 GeV, 400 mA, 499.973 MHz, 3 cavities, 4.5 MV"
+        },
+        {
+          "id": "pls2_srf2013",
+          "locator": "Measured Q0/Qext",
+          "supports": "Q0/Qext"
+        },
+        {
+          "id": "pls2_llrf2019",
+          "locator": "Cavity voltage and power at 4.5 MV",
+          "supports": "1.5 MV/cavity 운전"
+        },
+        {
+          "id": "pls2_srf2015",
+          "locator": "400 mA operation",
+          "supports": "고전류 결합 최적화"
+        },
+        {
+          "id": "pls2_srf2012",
+          "locator": "Table 1: RF acceptance 2.8%",
+          "supports": "RF acceptance"
+        },
+        {
+          "id": "ttc2022",
+          "locator": "Machine availability, forward power, cavity voltage",
+          "supports": "forward 140–190 kW, 4.5 MV, 1.4/1.5 MV 표기"
+        }
+      ],
+      "caveats": [
+        "운전점은 시기별로 조금씩 다르다. 이벤트별 실제 값은 아카이브 PV를 봐야 한다.",
+        "각 cavity 1.5 MV(총 4.5 MV)가 실제 운전값이다.",
+        "과입력 1.2배는 전력비 기준 내부 설정값이다. 전압 진폭비로는 1.095배이며, 공개 문헌 확인값이 아니다.",
+        "수직시험은 PLS-II 운전점의 Q0/Qext와 별개다. 운전 파라미터 표의 Q0/Qext는 PLS-II 값이고, 수직시험 값은 인수 기준과 beta≈1.77 caveat으로만 쓴다.",
+        "Q0/Qext는 2013 커미셔닝 module 2/3 개별값(시도 빔전류 ≤250 mA)이며 300–400 mA 운전값이 아니다. R/Q는 형상 값이다.",
+        "TTC 2022에는 총 4.5 MV와 unit당 1.4 MV, Vacc/cavity 1.5 MV 표기가 함께 있다. 1.4/1.5 표기를 시점 차이로 해석하지 않는다.",
+        "forward 140–190 kW는 TTC 2022 발표 값으로, LLRF 2019 논문의 값이 아니다. 반사전력은 <2 kW 수준으로 보고된다."
+      ]
+    }
+  },
+  "classes": {
+    "rf_trip": {
+      "title_ko": "RF-first (전체 RF trip)",
+      "summary_ko": "3개 캐비티가 붕괴하고 캐비티가 빔보다 먼저 움직인다. cavity50→beam50 지연은 대표 MIS 이벤트 157건에서 median 294 us(158–346)로 관측된다. 인터록/RF off가 원인 후보이고, Vgap 감쇠 후 빔이 에너지를 잃는다.",
+      "citations": [
+        "cavity_decay_after_rf_off",
+        "beam_loading_llrf",
+        "beam_energy_loss_after_rf_trip",
+        "mis_machine_interlock",
+        "pls2_operating_point"
+      ],
+      "cause_candidates": [
+        {
+          "key": "rf_common",
+          "why_ko": "3개 캐비티 동시 off는 RF 공통점/interlock controller/CG를 먼저 의심",
+          "check_ko": "RF interlock controller, LLRF, CG/BPR01"
+        },
+        {
+          "key": "mis",
+          "why_ko": "MIS가 RF Ready를 끊으면 3개 캐비티가 동시에 off",
+          "check_ko": "MIS OPI/trip log, vacuum/temperature"
+        },
+        {
+          "key": "psi",
+          "why_ko": "PSI trip도 RF Ready를 끊음",
+          "check_ko": "PSI status/access/radiation log"
+        },
+        {
+          "key": "rf_single_station",
+          "why_ko": "한 station trip 후 나머지 LLRF가 보상하지만 과입력 방지기 약 1.2배 한계로 따라 붕괴",
+          "check_ko": "LLRF/HPRF station log"
+        },
+        {
+          "key": "utility",
+          "why_ko": "냉각수 누수, voltage sag, blackout이 MIS 또는 MPS/KSU fault를 유발",
+          "check_ko": "utility/LCW/UPS log"
+        }
+      ]
+    },
+    "beam_first_rf_trip": {
+      "title_ko": "Beam-first (빔 손실 후 RF trip)",
+      "summary_ko": "빔전류가 먼저 떨어지고 캐비티는 그 뒤에 붕괴한다. Forward가 유지되면 빔 손실이 원인이고 RF trip은 결과다. 캐비티 전압 변화 방향은 phase/detuning/LLRF 응답에 따라 달라질 수 있다.",
+      "citations": [
+        "cavity_figures_of_merit",
+        "transverse_instability",
+        "beam_dump_causes"
+      ],
+      "cause_candidates": [
+        {
+          "key": "mps",
+          "why_ko": "beam current가 RF보다 먼저 감소하는 대표 패턴",
+          "check_ko": "SR/BTL/Linac MPS log"
+        },
+        {
+          "key": "magnet",
+          "why_ko": "마그넷 temp/water flow -> MPS 전원 차단",
+          "check_ko": "magnet LCW/temp log"
+        },
+        {
+          "key": "control",
+          "why_ko": "TFS/FOFB/feedback 불안정으로 빔이 흩어짐",
+          "check_ko": "TFS/FOFB/BPM log"
+        },
+        {
+          "key": "mis",
+          "why_ko": "진공/온도/방사선량 상승이 beam loss 뒤에 발생",
+          "check_ko": "MIS OPI/trip log"
+        },
+        {
+          "key": "beamline",
+          "why_ko": "빔라인 photon/진공/온도 이상",
+          "check_ko": "beamline vacuum/temperature log"
+        },
+        {
+          "key": "utility",
+          "why_ko": "냉각수 누수, voltage sag, blackout이 MIS 또는 MPS/KSU fault를 유발",
+          "check_ko": "utility/LCW/UPS log"
+        }
+      ]
+    },
+    "beam_only": {
+      "title_ko": "Beam-only (RF 무관)",
+      "summary_ko": "캐비티 진폭 붕괴는 20% 아래로 관측되지 않는다. RF 진폭은 원인이 아닐 가능성이 크지만, 부분 전압 강하나 위상 점프도 빔 손실을 만들 수 있으므로 RF 위상/LLRF 로그는 별도 확인한다. beam line, kicker, 궤도, 횡방향 손실도 함께 본다.",
+      "citations": [
+        "transverse_instability",
+        "mis_machine_interlock",
+        "beam_dump_causes"
+      ],
+      "cause_candidates": [
+        {
+          "key": "mis",
+          "why_ko": "RF는 정상인데 진공/온도/방사선량/게이트밸브가 빔을 덤프",
+          "check_ko": "MIS OPI/trip log"
+        },
+        {
+          "key": "control",
+          "why_ko": "TFS/FOFB/feedback 불안정으로 빔만 손실",
+          "check_ko": "TFS/FOFB/BPM log"
+        },
+        {
+          "key": "beamline",
+          "why_ko": "빔라인 photon/진공/온도 이상",
+          "check_ko": "beamline vacuum/temperature log"
+        },
+        {
+          "key": "kicker",
+          "why_ko": "kicker pulse power 고장은 빔 전체를 덤프",
+          "check_ko": "kicker/thyratron log"
+        },
+        {
+          "key": "psi",
+          "why_ko": "PSI trip은 RF Ready를 끊지만 cavity 신호 변화가 작을 수 있음",
+          "check_ko": "PSI status/access log"
+        },
+        {
+          "key": "utility",
+          "why_ko": "냉각수 누수, voltage sag, blackout이 MIS 또는 MPS/KSU fault를 유발",
+          "check_ko": "utility/LCW/UPS log"
+        }
+      ]
+    },
+    "single_cavity_quench": {
+      "title_ko": "단일 캐비티 quench",
+      "summary_ko": "1개 캐비티만 0으로 붕괴하고 캐비티가 빔보다 먼저 움직인다. class 이름은 관측된 모양(단일 캐비티 붕괴)을 가리키며, QUEN 채널이 없으면 quench로 단정하지 않는다. 해당 CM의 quench 또는 RF station fault를 의심하고 QUEN/forward/reflect를 확인한다.",
+      "citations": [
+        "cavity_decay_after_rf_off",
+        "beam_loading_llrf",
+        "mis_machine_interlock"
+      ],
+      "cause_candidates": [
+        {
+          "key": "rf_single_station",
+          "why_ko": "한 station의 LLRF/HPRF/CM 고장 또는 quench",
+          "check_ko": "LLRF/HPRF/QUEN log"
+        },
+        {
+          "key": "mechvac",
+          "why_ko": "CM 진공/He 압력 이상이 quench와 동반",
+          "check_ko": "CM vacuum/BPR01 log"
+        },
+        {
+          "key": "mis",
+          "why_ko": "CM 진공/온도 인터록이 RF Ready를 끊을 수 있음",
+          "check_ko": "MIS OPI/trip log"
+        }
+      ]
+    },
+    "mixed": {
+      "title_ko": "혼합/판정 보류",
+      "summary_ko": "캐비티 변화는 있으나 순서가 명확하지 않거나, 2개 캐비티만 붕괴한 경우다. 2개 붕괴를 dual quench로 단정하지 말고 RF station/common point, LLRF/HPRF 로그를 확인한다.",
+      "citations": [
+        "beam_dump_causes",
+        "mis_machine_interlock"
+      ],
+      "cause_candidates": [
+        {
+          "key": "rf_single_station",
+          "why_ko": "2개 캐비티 붕괴는 dual quench가 아니라 station/common-point 이상일 수 있음",
+          "check_ko": "LLRF/HPRF station log"
+        },
+        {
+          "key": "rf_common",
+          "why_ko": "공통 RF/CG/interlock 계통 이상",
+          "check_ko": "RF interlock controller, CG/BPR01"
+        },
+        {
+          "key": "mis",
+          "why_ko": "MIS/PSI가 RF Ready를 끊었을 수 있음",
+          "check_ko": "MIS/PSI trip log"
+        },
+        {
+          "key": "mps",
+          "why_ko": "beam first 흔적이 있으면 MPS/magnet 확인",
+          "check_ko": "MPS log"
+        }
+      ]
+    }
+  },
+  "caveats": [
+    "Q0, Qext, R/Q는 문헌/측정값이며 이벤트별 실측값이 아니다.",
+    "1 Hz 아카이브는 RF off와 beam off를 같은 샘플에 묶는 경우가 대부분이라 인과 순서를 줄 수 없다.",
+    "Class는 서술적 분류이며 root cause 라벨과 1:1 대응하지 않는다.",
+    "turn-by-turn BPM이 없으므로 ms급 횡방향 불안정 성장은 확정할 수 없다.",
+    "postmortem 통계 수치(313건 class/delay/tau 등)만 feature store에서 코드로 계산했다. 문헌값, 내부 운전 설정(과입력 1.2배 등), 운전 경험 표는 별도 출처다."
+  ]
+}

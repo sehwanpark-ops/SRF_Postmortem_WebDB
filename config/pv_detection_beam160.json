@@ -1,0 +1,966 @@
+{
+ "version": "2026-12-04",
+ "source": "beamdump/필수_PV_최종.csv (필수 PV 160)",
+ "items": [
+  {
+   "pv": "SR:G00:LIFETIME_T",
+   "description": "Beam Lifetime",
+   "role": "빔상태",
+   "table": ""
+  },
+  {
+   "pv": "SR:G00:BEAMSIZE_Y",
+   "description": "Beam Size Y",
+   "role": "빔상태",
+   "table": ""
+  },
+  {
+   "pv": "SR:G00:TUNE_Y",
+   "description": "TUNE Y",
+   "role": "빔상태",
+   "table": ""
+  },
+  {
+   "pv": "SR:ENERGY",
+   "description": "SR Energy",
+   "role": "빔상태",
+   "table": ""
+  },
+  {
+   "pv": "LI:ENERGY",
+   "description": "LINAC Energy",
+   "role": "빔상태",
+   "table": ""
+  },
+  {
+   "pv": "SR:BPM_RMS_X",
+   "description": "BPM RMS dX",
+   "role": "빔상태",
+   "table": ""
+  },
+  {
+   "pv": "SR:BPM_RMS_Y",
+   "description": "BPM RMS dY",
+   "role": "빔상태",
+   "table": ""
+  },
+  {
+   "pv": "SR:G00:BEAMCURRENT_T",
+   "description": "Beam Current",
+   "role": "빔상태",
+   "table": "SR_BSTATUS"
+  },
+  {
+   "pv": "SR:G00:BEAMSIZE_X",
+   "description": "Beam Size X",
+   "role": "빔상태",
+   "table": "SR_BSTATUS"
+  },
+  {
+   "pv": "SR:G00:TUNE_X",
+   "description": "TUNE X",
+   "role": "빔상태",
+   "table": "SR_BSTATUS"
+  },
+  {
+   "pv": "SR:RF:LRF1:PMES",
+   "description": "LLRF1- Probe Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:CRFPP",
+   "description": "LLRF1-Feeder Forawrd RF Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:GMES",
+   "description": "LLRF1-Probe Gradient",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:CRFPP",
+   "description": "LLRF3-Feeder Forawrd RF Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:CRRPP",
+   "description": "LLRF3-Feeder Reflected RF Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:QASK",
+   "description": "LLRF2-Cavity Drive Quadrature ASK Read",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CRFPQ",
+   "description": "LLRF2-Feeder Forawrd RF Quadrature",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CRRP",
+   "description": "LLRF2-Feeder Reflected RFPower",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CRFP",
+   "description": "LLRF2-Feeder Forward RF Power",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CRFPI",
+   "description": "LLRF2-Feedeer Forward RF In-Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:IASK",
+   "description": "LLRF1-Cavity Drive I ASK Read",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:CRFPQ",
+   "description": "LLRF3-Feeder Forawrd RF Quadrature",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:CRFPQ",
+   "description": "LLRF1-Feeder Forawrd RF Quadrature",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:GASK",
+   "description": "LLRF1-Cavity Drive Gradient Ask Read",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CRFPP",
+   "description": "LLRF2-Feeder Forawrd RF Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:CRFPI",
+   "description": "LLRF1-Feedeer Forward RF In-Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:RFONr",
+   "description": "LLRF2-RF Switch On/Off Control Status",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CNTL2MODE",
+   "description": "LLRF2-Mode Status(7-Mode)",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:PASK",
+   "description": "LLRF1-Cavity Drive Phase ASK Read",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:RFONr",
+   "description": "LLRF3-RF Switch On/Off Control Status",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:RFONr",
+   "description": "LLRF1-RF Switch On/Off Control Status",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:CNTL2MODE",
+   "description": "LLRF3-Mode Status(7-Mode)",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:CNTL2MODE",
+   "description": "LLRF1-Mode Status(7-Mode)",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:QASK",
+   "description": "LLRF1-Cavity Drive Quadrature ASK Read",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CRRPQ",
+   "description": "LLRF2-Feeder Reflected RF  Quadrature",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:CRRPI",
+   "description": "LLRF2-Feeder Reflected RF In-Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:CRRPQ",
+   "description": "LLRF1-Feeder Reflected RF  Quadrature",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:CRRPI",
+   "description": "LLRF1-Feeder Reflected RF In-Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:CRRPI",
+   "description": "LLRF3-Feeder Reflected RF In-Phase",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:CRRPQ",
+   "description": "LLRF3-Feeder Reflected RF  Quadrature",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:GSET",
+   "description": "LLRF2-Gradient Set",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:ISET",
+   "description": "LLRF2-In-Phase Set Readback",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:GSET",
+   "description": "LLRF1-Gradient Set",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF1:ISET",
+   "description": "LLRF1-In-Phase Set Readback",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF2:QSET",
+   "description": "LLRF2-Quadrature Set Readback",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:GSET",
+   "description": "LLRF3-Gradient Set",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:ISET",
+   "description": "LLRF3-In-Phase Set Readback",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:LRF3:QSET",
+   "description": "LLRF3-Quadrature Set Readback",
+   "role": "RF-LLRF",
+   "table": "SR_RF_LLRF"
+  },
+  {
+   "pv": "SR:RF:KSU-FWDP2",
+   "description": "SRF2 KSU Forward Power",
+   "role": "RF-KSU",
+   "table": ""
+  },
+  {
+   "pv": "SR:RF:KSU-FWDP1",
+   "description": "SRF1 KSU Forward Power",
+   "role": "RF-KSU",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:KSU-FWDP3",
+   "description": "SRF3 KSU Forward Power",
+   "role": "RF-KSU",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:INT_PHASE1",
+   "description": "SRF1 Relative RF Phase",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:FCGAPV1",
+   "description": "SRF 1 Gap Voltge",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:INT_PHASE2",
+   "description": "SRF2 Relative RF Phase",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:FCREFP2",
+   "description": "SRF2 Reflect Power",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:INT_STATION1",
+   "description": "IC-STATION1",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:INT_STATION2",
+   "description": "IC-STATION2",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:INT_STATION3",
+   "description": "IC-STATION3",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:INT_MIS1",
+   "description": "IC-MIS1",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:DFC-FFRFP",
+   "description": "PAL-DFC SRF1 Gap Phase",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:DFC-CFRFP",
+   "description": "PAL-DFC SRF3 Gap Phase",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:DFC-FRRFP",
+   "description": "PAL-DFC SRF2 Gap Phase",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "SR:RF:DFC-AUXRFP",
+   "description": "PAL-DFC Main RF Phase",
+   "role": "RF-기타",
+   "table": "SR_RF_MAIN"
+  },
+  {
+   "pv": "LI:SR01:CH09:AI-GAMMA",
+   "description": "SR Shed Injection Gamma",
+   "role": "방사선",
+   "table": ""
+  },
+  {
+   "pv": "LI:SR01:CH10:AI-GAMMA",
+   "description": "SR RF room Gamma",
+   "role": "방사선",
+   "table": ""
+  },
+  {
+   "pv": "LI:BR01:CH01:AI-GAMMA",
+   "description": "BL 1C,D optical hutch Gamma",
+   "role": "방사선",
+   "table": "TOPUP_RADIATION"
+  },
+  {
+   "pv": "LI:SR01:CH06:AI-GAMMA",
+   "description": "SR 8A  Gamma",
+   "role": "방사선",
+   "table": "TOPUP_RADIATION"
+  },
+  {
+   "pv": "BL:MIS9BB09TB1SSS",
+   "description": "BL-09-B",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS7AB07TB1SSS",
+   "description": "BL-07-A",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS9CB09TB2SSS",
+   "description": "BL-09-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS8CB08TB2SSS",
+   "description": "BL-08-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS3DB03TB2SSS",
+   "description": "BL-03-D",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS2DB02TB2SSS",
+   "description": "BL-02-D",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS4CB04TB2SSS",
+   "description": "BL-04-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS5CB05TB2SSS",
+   "description": "BL-05-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS6DB06TB2SSS",
+   "description": "BL-06-D",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS7CB07TB2SSS",
+   "description": "BL-07-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS9AB09TB1SSS",
+   "description": "BL-09-A",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS10DB10TB2SSS",
+   "description": "BL-10-D",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS3CB03TB2SSS",
+   "description": "BL-03-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS10CB10TB2SSS",
+   "description": "BL-10-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS3AB03TB1SSS",
+   "description": "BL-03-A",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS4AB04TB1SSS",
+   "description": "BL-04-A",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS4DB04TB2SSS",
+   "description": "BL-04-D",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS2AB02TB1SSS",
+   "description": "BL-02-A",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS5AB05TB1SSS",
+   "description": "BL-05-A",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS5DB05TB2SSS",
+   "description": "BL-05-D",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS8AB08TB1SSS",
+   "description": "BL-08-A",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS7DB07TB2SSS",
+   "description": "BL-07-D",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "BL:MIS6CB06TB2SSS",
+   "description": "BL-06-C",
+   "role": "MIS/빔라인",
+   "table": "BL_SHUTTER"
+  },
+  {
+   "pv": "SR:VA11:LSBG01:AI-P",
+   "description": "In-vac (SFA), upstream  11 LS 01",
+   "role": "진공/온도",
+   "table": "SR_VACGAUGE"
+  },
+  {
+   "pv": "LI:MK11:A:btl_22_vac_calc",
+   "description": "BTL 2-2 Vacuum(11A)",
+   "role": "LINAC",
+   "table": "LINAC_VAC"
+  },
+  {
+   "pv": "LI:PPM02A:SLEDFwdPower",
+   "description": "SLED Forword Power 02A",
+   "role": "LINAC",
+   "table": "LINAC_PPM2"
+  },
+  {
+   "pv": "LI:PPM06:SLEDRefPower",
+   "description": "SLED Reflect Power 06",
+   "role": "LINAC",
+   "table": "LINAC_PPM2"
+  },
+  {
+   "pv": "LI:PPM08:SLEDRefPower",
+   "description": "SLED Reflect Power 08",
+   "role": "LINAC",
+   "table": "LINAC_PPM2"
+  },
+  {
+   "pv": "BL:PBPM:3C:signals:sa.X",
+   "description": "3C Horizontal Position",
+   "role": "BPM/궤도",
+   "table": "BL_PBPM"
+  },
+  {
+   "pv": "BL:PBPM:3C:signals:sa.Y",
+   "description": "3C Vertical Position",
+   "role": "BPM/궤도",
+   "table": "BL_PBPM"
+  },
+  {
+   "pv": "BL:PBPM:7A:signals:sa.Y",
+   "description": "7A Vertical Position",
+   "role": "BPM/궤도",
+   "table": "BL_PBPM"
+  },
+  {
+   "pv": "BL:PBPM:7A:signals:sa.X",
+   "description": "7A Horizontal Position",
+   "role": "BPM/궤도",
+   "table": "BL_PBPM"
+  },
+  {
+   "pv": "BL:PBPM:8C:SA:SA_X_MONITOR",
+   "description": "8C Horizontal Position",
+   "role": "BPM/궤도",
+   "table": "BL_PBPM"
+  },
+  {
+   "pv": "BL:PBPM:8C:SA:SA_Y_MONITOR",
+   "description": "8C Vertical Position",
+   "role": "BPM/궤도",
+   "table": "BL_PBPM"
+  },
+  {
+   "pv": "SR:BPM06-5:SA:SA_X_MONITOR",
+   "description": "X-06-5",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM01-8:SA:SA_Y_MONITOR",
+   "description": "Y-01-8",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM01-7:SA:SA_X_MONITOR",
+   "description": "X-01-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM06-8:SA:SA_X_MONITOR",
+   "description": "X-06-8",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM01-8:SA:SA_X_MONITOR",
+   "description": "X-01-8",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM07-7:SA:SA_X_MONITOR",
+   "description": "X-07-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM07-8:SA:SA_X_MONITOR",
+   "description": "X-07-8",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM06-3:SA:SA_Y_MONITOR",
+   "description": "Y-06-3",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM11-6:SA:SA_X_MONITOR",
+   "description": "X-11-6",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM11-5:SA:SA_X_MONITOR",
+   "description": "X-11-5",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM06-6:SA:SA_X_MONITOR",
+   "description": "X-06-6",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM06-7:SA:SA_X_MONITOR",
+   "description": "X-06-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM09-6:SA:SA_Y_MONITOR",
+   "description": "Y-09-6",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM05-7:SA:SA_X_MONITOR",
+   "description": "X-05-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM09-7:SA:SA_Y_MONITOR",
+   "description": "Y-09-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM01-1:SA:SA_X_MONITOR",
+   "description": "X-01-1",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM03-6:SA:SA_Y_MONITOR",
+   "description": "Y-03-6",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM04-7:SA:SA_X_MONITOR",
+   "description": "X-04-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM11-5:SA:SA_Y_MONITOR",
+   "description": "Y-11-5",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM09-7:SA:SA_X_MONITOR",
+   "description": "X-09-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM10-7:SA:SA_X_MONITOR",
+   "description": "X-10-7",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM05-2:SA:SA_Y_MONITOR",
+   "description": "Y-05-2",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM05-8:SA:SA_X_MONITOR",
+   "description": "X-05-8",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:BPM07-1:SA:SA_X_MONITOR",
+   "description": "X-07-1",
+   "role": "BPM/궤도",
+   "table": "SR_BPM"
+  },
+  {
+   "pv": "SR:MPS11:A1VC2:SETI",
+   "description": "set    11 A1VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS01:A1HC1:CurrentSet",
+   "description": "set    01 A1HC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS06:A1VC3:SETI",
+   "description": "set    06 A1VC3",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS11:A2HC4:CurrentRD",
+   "description": "read  11 A2HC4",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS07:A1VC1:SETI",
+   "description": "set    07 A1VC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS11:A1HC2:CurrentRD",
+   "description": "read  11 A1HC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS10:A1VC4:SETI",
+   "description": "set    10 A1VC4",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS01:A1VC4:SETI",
+   "description": "set    01 A1VC4",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS12:A1HC1:CurrentRD",
+   "description": "read  12 A1HC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS11:A2VC1:SETI",
+   "description": "set    11 A2VC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS06:A1VC1:SETI",
+   "description": "set    06 A1VC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS06:A2VC1:SETI",
+   "description": "set    06 A2VC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS12:A1VC1:SETI",
+   "description": "set    12 A1VC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS02:A1VC1:SETI",
+   "description": "set    02 A1VC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS05:A1HC3:CurrentSet",
+   "description": "set    05 A1HC3",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS12:A1HC2:CurrentSet",
+   "description": "set    12 A1HC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS07:A1VC2:SETI",
+   "description": "set    07 A1VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS12:A1HC2:CurrentRD",
+   "description": "read  12 A1HC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS11:A2VC2:SETI",
+   "description": "set    11 A2VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS02:A2VC2:SETI",
+   "description": "set    02 A2VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS02:A1VC2:SETI",
+   "description": "set    02 A1VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS04:A2HC2:CurrentRD",
+   "description": "read  04 A2HC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS11:A1HC2:CurrentSet",
+   "description": "set    11 A1HC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS01:A1VC2:SETI",
+   "description": "set    01 A1VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS08:A2VC3:SETI",
+   "description": "set    08 A2VC3",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS05:A1HC2:CurrentRD",
+   "description": "read  05 A1HC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS03:A1VC3:SETI",
+   "description": "set    03 A1VC3",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS09:A1VC1:SETI",
+   "description": "set    09 A1VC1",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS08:A1VC3:SETI",
+   "description": "set    08 A1VC3",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS07:A1VC3:SETI",
+   "description": "set    07 A1VC3",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS03:A1HC2:CurrentSet",
+   "description": "set    03 A1HC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS11:A1HC4:CurrentRD",
+   "description": "read  11 A1HC4",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS09:A1VC3:SETI",
+   "description": "set    09 A1VC3",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS05:A1VC2:SETI",
+   "description": "set    05 A1VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  },
+  {
+   "pv": "SR:MPS06:A1VC2:SETI",
+   "description": "set    06 A1VC2",
+   "role": "기타",
+   "table": "SR_PSCOR"
+  }
+ ]
+}

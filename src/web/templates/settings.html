@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+
+{% block title %}Settings — SRF Postmortem Viewer{% endblock %}
+
+{% block extra_head %}
+<style>
+.section-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+.section-card .card-header {
+    background-color: #1c2128;
+    border-bottom: 1px solid #30363d;
+    font-weight: 600;
+}
+.form-label-sm { font-size: 0.85rem; color: #8b949e; margin-bottom: 0.2rem; }
+.status-badge { font-size: 0.8rem; padding: 0.2rem 0.6rem; }
+.log-box {
+    background-color: #0d1117; border: 1px solid #30363d; border-radius: 0.25rem;
+    padding: 0.75rem; max-height: 400px; min-height: 200px; overflow-y: auto;
+    font-family: 'SFMono-Regular', 'Fira Code', monospace; font-size: 0.8rem; color: #8b949e;
+    white-space: pre-wrap; word-break: break-all;
+}
+.log-box .log-running { color: #58a6ff; }
+.log-box .log-ok { color: #3fb950; }
+.log-box .log-error { color: #f85149; }
+.log-box .log-info { color: #8b949e; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if auth_required %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5 class="mb-3"><i class="bi bi-lock-fill me-2"></i>Admin Login</h5>
+            <input id="login-pw" type="password" class="form-control mb-2" placeholder="Password"
+                   autocomplete="current-password">
+            <button class="btn btn-primary" onclick="doAdminLogin()">Login</button>
+            <div id="login-msg" class="text-danger small mt-2"></div>
+            <a href="/" class="btn btn-outline-secondary mt-3">Back to Events</a>
+        </div>
+    </div>
+</div>
+<script>
+async function doAdminLogin() {
+    const pw = document.getElementById('login-pw').value;
+    const r = await fetch('/api/verify-password', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({password: pw})
+    });
+    const d = await r.json();
+    if (d.ok) {
+        try { sessionStorage.setItem('admin_pw', pw); } catch (e) {}
+        location.reload();
+    } else if (d.error === 'rate_limited') {
+        document.getElementById('login-msg').textContent =
+            'Too many wrong attempts. Try again in ' + Math.ceil((d.retry_after || 60) / 60) + ' min.';
+    } else {
+        document.getElementById('login-msg').textContent = 'Wrong password';
+    }
+}
+document.getElementById('login-pw').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') doAdminLogin();
+});
+</script>
+{% else %}
+
+<div class="row mb-3">
+    <div class="col">
+        <h4><i class="bi bi-gear-fill me-2"></i>Pipeline Control
+            <a href="/" class="btn btn-sm btn-outline-warning ms-2" title="Lock" onclick="srfAdminLogout(event);"><i class="bi bi-lock"></i></a>
+        </h4>
+        <p class="text-secondary">Configure watch folders, email settings, and run the monitoring pipeline.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-5 mb-3">
+        <div class="section-card p-3">
+            <h6 class="mb-3"><i class="bi bi-activity me-2"></i>Pipeline Status</h6>
+            <div id="pipeline-status">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2">Status:</span>
+                    <span id="status-indicator" class="badge {% if pipeline_status.running %}bg-primary{% else %}bg-secondary{% endif %} status-badge">
+                        {{ "Running" if pipeline_status.running else "Idle" }}
+                    </span>
+                </div>
+                <div class="mb-1"><small class="text-secondary">Mode:</small> <span id="status-mode">{{ pipeline_status.mode or "-" }}</span></div>
+                <div class="mb-1"><small class="text-secondary">Progress:</small> <span id="status-progress">{{ pipeline_status.progress or "-" }}</span></div>
+                <div class="mb-1"><small class="text-secondary">Started:</small> <span id="status-started">{{ pipeline_status.started_at or "-" }}</span></div>
+                <div class="mb-1 d-flex align-items-center gap-2 flex-wrap">
+                    <small class="text-secondary">Alarm Monitor:</small>
+                    <span id="alarm-monitor-status">-</span>
+                    <button class="btn btn-sm btn-outline-success py-0" onclick="alarmMonitorAction('start')">Start</button>
+                    <button class="btn btn-sm btn-outline-danger py-0" onclick="alarmMonitorAction('stop')">Stop</button>
+                </div>
+                <div class="small text-secondary mb-1">
+                    알람 모니터는 postmortem과 함께 자동 시작/종료됩니다.
+                    Start Monitor는 CSV 파이프라인만 제어합니다.
+                </div>
+                <div class="log-box mt-2" id="status-log"><div class="log-entry text-secondary">Pipeline idle.</div></div>
+            </div>
+        </div>
+        <div class="section-card p-3">
+            <h6 class="mb-3"><i class="bi bi-play-fill me-2"></i>Actions</h6>
+            <div class="d-grid gap-2">
+                <button class="btn btn-primary" onclick="runPipeline('batch')" id="btn-batch"><i class="bi bi-gear-wide-connected me-1"></i> Run Full Pipeline</button>
+<div class="btn-group">
+                <button class="btn btn-info" onclick="backupDB()" id="btn-backup"><i class="bi bi-cloud-download me-1"></i> Backup DB</button>
+                <button class="btn btn-warning" onclick="listBackups()" id="btn-list-backups"><i class="bi bi-archive me-1"></i> Get Backup Files</button>
+                </div>
+                <div id="restore-panel" style="display:none;" class="d-flex gap-2 align-items-center mt-1">
+                    <select class="form-select form-select-sm" id="backup-select" style="max-width:300px;">
+                        <option value="">Select backup to restore...</option>
+                    </select>
+                    <button class="btn btn-sm btn-danger" onclick="restoreBackup()"><i class="bi bi-exclamation-triangle"></i> Restore</button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('restore-panel').style.display='none'">Cancel</button>
+                </div>
+                <button class="btn btn-success" onclick="runPipeline('import')" id="btn-import"><i class="bi bi-database-fill-add me-1"></i> Import to DB</button>
+                <div class="btn-group">
+                    <button class="btn btn-warning" onclick="runPipeline('monitor-start')" id="btn-monitor-start"><i class="bi bi-eye-fill me-1"></i> Start Monitor</button>
+                    <button class="btn btn-danger" onclick="runPipeline('monitor-stop')" id="btn-monitor-stop"><i class="bi bi-stop-fill me-1"></i> Stop Monitor</button>
+                    <button class="btn btn-danger" onclick="runPipeline('stop')" id="btn-stop-all"><i class="bi bi-x-circle-fill me-1"></i> Stop All</button>
+                </div>
+            </div>
+        </div>
+        <div class="section-card p-3 mt-3">
+            <h6 class="mb-3"><i class="bi bi-folder-plus me-2"></i>Append Data</h6>
+            <div class="mb-2">
+                <input type="text" class="form-control form-control-sm mb-1" id="append-0" placeholder="Scope 1 (CSV 폴더 경로)">
+                <input type="text" class="form-control form-control-sm mb-1" id="append-1" placeholder="Scope 2 (CSV 폴더 경로)">
+                <input type="text" class="form-control form-control-sm mb-1" id="append-2" placeholder="Scope 3 (CSV 폴더 경로)">
+            </div>
+            <button class="btn btn-primary w-100" onclick="runAppend()" id="btn-append"><i class="bi bi-play-fill me-1"></i> Append (CSV Preprocess→Merge→Classify→Import)</button>
+            <small class="text-secondary mt-1 d-block"><i class="bi bi-info-circle"></i> 동일 이벤트 ID는 기존 DB/parquet을 덮어씁니다.</small>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="section-card p-3">
+            <h6 class="mb-3"><i class="bi bi-folder2-open me-2"></i>Watch Folders</h6>
+            {% for i in range(3) %}
+            <div class="mb-2">
+                <label class="form-label-sm">Scope {{ i + 1 }}</label>
+                <input type="text" class="form-control form-control-sm watch-folder-input" id="watch-{{ i }}"
+                       value="{{ watch_folders[i] if i < watch_folders|length else '' }}">
+            </div>
+            {% endfor %}
+            <button class="btn btn-sm btn-outline-primary mt-1" onclick="saveWatchFolders()">
+                <i class="bi bi-save me-1"></i>Save Folders
+            </button>
+            <span id="folder-save-msg" class="ms-2 small"></span>
+        </div>
+        <div class="section-card p-3">
+            <h6 class="mb-3"><i class="bi bi-envelope-fill me-2"></i>Email Settings</h6>
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <label class="form-label-sm">SMTP Server</label>
+                    <input type="text" class="form-control form-control-sm" id="email-server" value="{{ email.smtp_server }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label-sm">Port</label>
+                    <input type="number" class="form-control form-control-sm" id="email-port" value="{{ email.smtp_port }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label-sm">Subject</label>
+                    <input type="text" class="form-control form-control-sm" id="email-subject" value="{{ email.subject_template }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label-sm">Sender</label>
+                    <input type="email" class="form-control form-control-sm" id="email-sender" value="{{ email.sender_email }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label-sm">Receivers (comma separated)</label>
+                    <input type="text" class="form-control form-control-sm" id="email-receivers" value="{{ email.receiver_emails | join(', ') }}">
+                </div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary mt-2" onclick="saveEmailSettings()"><i class="bi bi-save me-1"></i>Save</button>
+            <span id="email-save-msg" class="ms-2 small"></span>
+        </div>
+        <div class="section-card p-3">
+            <h6 class="mb-3">
+                <i class="bi bi-filetype-yml me-2"></i>Configuration (config.yaml)
+                <button class="btn btn-sm btn-outline-secondary ms-2" onclick="reloadYaml()"><i class="bi bi-arrow-clockwise"></i></button>
+            </h6>
+            <textarea class="form-control font-monospace" id="config-yaml" rows="10" style="font-size: 0.75rem;">{{ config_text }}</textarea>
+            <div class="mt-2">
+                <button class="btn btn-sm btn-outline-primary" onclick="saveYamlConfig()"><i class="bi bi-save me-1"></i>Save YAML</button>
+                <button class="btn btn-sm btn-outline-danger ms-1" onclick="resetServer()"><i class="bi bi-arrow-repeat me-1"></i>Reload Config</button>
+                <span id="yaml-save-msg" class="ms-2 small"></span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let _pw = '';
+try { _pw = sessionStorage.getItem('admin_pw') || ''; } catch (e) {}
+function _ensurePw() {
+    if (_pw) return _pw;
+    const p = prompt('Enter admin password:');
+    if (p) { _pw = p; try { sessionStorage.setItem('admin_pw', p); } catch (e) {} }
+    return p || '';
+}
+function api(url, o) {
+    const opts = Object.assign({}, o || {});
+    if (_pw) {
+        opts.headers = Object.assign({}, opts.headers || {},
+                                     {'X-Postmortem-Password': _pw});
+    }
+    return fetch(url, opts);
+}
+
+function pollStatus() {
+    api('/api/pipeline/status').then(r=>r.json()).then(s=>{
+        const wasRunning = window._pipelineRunning;
+        const nowRunning = s.running;
+        window._pipelineRunning = nowRunning;
+        // running→idle 전환 시 즉시 한 번 더 폴링 (마지막 메시지 수신)
+        if (wasRunning === true && nowRunning === false) {
+            setTimeout(pollStatus, 100);
+        }
+        document.getElementById('status-indicator').textContent = s.running ? 'Running' : 'Idle';
+        document.getElementById('status-indicator').className = s.running ? 'badge bg-primary status-badge' : 'badge bg-secondary status-badge';
+        document.getElementById('status-mode').textContent = s.mode || '-';
+        document.getElementById('status-progress').textContent = s.progress || '-';
+        document.getElementById('status-started').textContent = s.started_at || '-';
+        const el = document.getElementById('status-log');
+        const _logAppend = (html) => {
+            el.innerHTML += html;
+            el.scrollTop = el.scrollHeight;
+        };
+        if (s.running) {
+            ['btn-batch','btn-import','btn-monitor-start'].forEach(id=>document.getElementById(id).disabled=true);
+            document.getElementById('btn-monitor-stop').disabled = false;
+            // 실시간 진행률: 로그에 중복 없이 마지막 메시지만 업데이트
+            const progressMsg = '▶ ' + s.progress;
+            const lastEntry = el.lastElementChild;
+            if (lastEntry && lastEntry.classList.contains('log-running')) {
+                lastEntry.textContent = progressMsg;
+            } else {
+                _logAppend('<div class="log-entry log-running">' + progressMsg + '</div>');
+            }
+            setTimeout(pollStatus, 300);
+        } else {
+            ['btn-batch','btn-import','btn-monitor-start'].forEach(id=>document.getElementById(id).disabled=false);
+            document.getElementById('btn-monitor-stop').disabled = true;
+            let appended = false;
+            if (s.last_result) {
+                const r = s.last_result;
+                let msg = '';
+                if (r.db_imported !== undefined) msg = '✓ Batch complete: ' + r.db_imported + ' events imported';
+                else if (r.imported !== undefined) msg = '✓ Import: ' + r.imported + ' events';
+                else if (r.message) msg = '✓ ' + r.message;
+                else msg = '✓ ' + JSON.stringify(r);
+                // Check for duplicate before appending
+                const lastEntry = el.lastElementChild;
+                if (!lastEntry || lastEntry.textContent.trim() !== msg) {
+                    _logAppend('<div class="log-entry log-ok">' + msg + '</div>');
+                    appended = true;
+                }
+            }
+            if (s.error) {
+                _logAppend('<div class="log-entry log-error">✗ ' + s.error + '</div>');
+                appended = true;
+            }
+            if (!appended && el.children.length === 0) {
+                el.innerHTML = '<div class="log-entry log-info">Pipeline idle.</div>';
+            }
+        }
+    });
+}
+
+function runPipeline(a) {
+    if (a === 'stop') {
+        fetch(_url('/api/pipeline/stop'), {method: 'POST'}).then(r => r.json()).then(d => {
+            document.getElementById('status-log').innerHTML += '<div class="log-entry log-error">⏹ Pipeline stop requested...</div>';
+        });
+        return;
+    }
+    const el = document.getElementById('status-log');
+    el.innerHTML += '<div class="log-entry log-running">▶ Starting ' + a + '...</div>';
+    el.scrollTop = el.scrollHeight;
+    const m = {batch:'/api/pipeline/batch',import:'/api/pipeline/import','monitor-start':'/api/pipeline/monitor/start','monitor-stop':'/api/pipeline/monitor/stop'};
+    api(m[a],{method:'POST'}).then(r=>r.json()).then(d=>{
+        if (d.error) el.innerHTML += '<div class="log-entry log-error">✗ ' + d.error + '</div>';
+        else el.innerHTML += '<div class="log-entry log-ok">✓ ' + d.message + '</div>';
+        el.scrollTop = el.scrollHeight;
+        if (!d.error) setTimeout(pollStatus, 500);
+    });
+}
+
+function saveWatchFolders() {
+    const f=[],m=document.getElementById('folder-save-msg'); m.textContent='Saving...';
+    for(let i=0;i<3;i++) f.push(document.getElementById('watch-'+i).value.trim());
+    api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({watch_folders:f})})
+        .then(r=>r.json()).then(d=>{m.textContent=d.ok?'✅ Saved':'❌ '+(d.error||'');m.className=d.ok?'text-success':'text-danger';if(d.ok)setTimeout(()=>m.textContent='',3000);});
+}
+
+function saveEmailSettings() {
+    const m=document.getElementById('email-save-msg'); m.textContent='Saving...';
+    api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:{smtp_server:document.getElementById('email-server').value, smtp_port:parseInt(document.getElementById('email-port').value)||587, sender_email:document.getElementById('email-sender').value, receiver_emails:document.getElementById('email-receivers').value.split(',').map(s=>s.trim()).filter(s=>s), subject_template:document.getElementById('email-subject').value}})
+    }).then(r=>r.json()).then(d=>{m.textContent=d.ok?'✅ Saved':'❌ '+(d.error||'');m.className=d.ok?'text-success':'text-danger';if(d.ok)setTimeout(()=>m.textContent='',3000);});
+}
+
+function backupDB() {
+    const log = document.getElementById('status-log');
+    log.innerHTML += '<div class="log-entry log-running">▶ Backing up database...</div>';
+    log.scrollTop = log.scrollHeight;
+    api('/api/db/backup', {method:'POST'}).then(r=>r.json()).then(d => {
+        if (d.ok) {
+            log.innerHTML += '<div class="log-entry log-ok">✓ Backup saved: ' + d.path + '</div>';
+        } else {
+            log.innerHTML += '<div class="log-entry log-error">✗ ' + (d.error || 'Backup failed') + '</div>';
+        }
+        log.scrollTop = log.scrollHeight;
+    }).catch(e => {
+        log.innerHTML += '<div class="log-entry log-error">✗ Network error: ' + e.message + '</div>';
+        log.scrollTop = log.scrollHeight;
+    });
+}
+
+function runAppend() {
+    const dirs = [
+        document.getElementById('append-0').value.trim(),
+        document.getElementById('append-1').value.trim(),
+        document.getElementById('append-2').value.trim()
+    ];
+    if (dirs.some(d => !d)) { alert('3개 scope 폴더를 모두 입력해주세요.'); return; }
+    const log = document.getElementById('status-log');
+    log.innerHTML += '<div class="log-entry log-running">▶ Append pipeline starting...</div>';
+    log.scrollTop = log.scrollHeight;
+    document.getElementById('btn-append').disabled = true;
+    api('/api/pipeline/append', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({input_dirs: dirs})
+    }).then(r=>r.json()).then(d => {
+        if (d.error) {
+            log.innerHTML += '<div class="log-entry log-error">✗ ' + d.error + '</div>';
+            document.getElementById('btn-append').disabled = false;
+        } else {
+            log.innerHTML += '<div class="log-entry log-ok">✓ ' + d.message + '</div>';
+        }
+        log.scrollTop = log.scrollHeight;
+        if (!d.error) setTimeout(pollStatus, 1000);
+    }).catch(e => {
+        log.innerHTML += '<div class="log-entry log-error">✗ Network error: ' + e.message + '</div>';
+        log.scrollTop = log.scrollHeight;
+        document.getElementById('btn-append').disabled = false;
+    });
+}
+
+function loadAppendDirs() {
+    api('/api/config/append-dirs').then(r=>r.json()).then(d => {
+        if (d.append_dirs) {
+            d.append_dirs.forEach((p, i) => { if (i < 3) document.getElementById('append-' + i).value = p; });
+        }
+    }).catch(() => {});
+}
+
+function listBackups() {
+    const panel = document.getElementById('restore-panel');
+    const select = document.getElementById('backup-select');
+    panel.style.display = 'flex';
+    select.disabled = true;
+    select.innerHTML = '<option value="">Loading backups...</option>';
+    
+    // cookie 세션이 있으면 비번 없이 동작; 없으면 한 번 입력받는다.
+    if (!_pw) _ensurePw();
+    
+    api('/api/db/backups').then(r=>r.json()).then(d => {
+        select.innerHTML = '<option value="">Select backup to restore...</option>';
+        if (d.error) {
+            select.innerHTML = '<option value="">Error: ' + d.error + '</option>';
+        } else if (d.ok && d.backups.length > 0) {
+            d.backups.forEach(b => {
+                const size = b.size > 1048576 ? (b.size/1048576).toFixed(1)+'MB' : (b.size/1024).toFixed(1)+'KB';
+                const date = new Date(b.modified * 1000).toLocaleString();
+                select.innerHTML += '<option value="' + b.path + '">' + b.filename + ' (' + size + ', ' + date + ')</option>';
+            });
+        } else {
+            select.innerHTML = '<option value="">No backups found</option>';
+        }
+        select.disabled = false;
+    }).catch(e => {
+        select.innerHTML = '<option value="">Failed to load backups: ' + e.message + '</option>';
+        select.disabled = false;
+    });
+}
+
+function restoreBackup() {
+    const select = document.getElementById('backup-select');
+    const path = select.value;
+    if (!path) { alert('Select a backup file first.'); return; }
+    const name = select.options[select.selectedIndex].text;
+    if (!confirm('⚠️ RESTORE from:\n\n' + name + '\n\nThis will REPLACE the current database with the backup.\nCurrent DB will be saved as events.db.restore_bak.\n\nProceed?')) return;
+    const log = document.getElementById('status-log');
+    log.innerHTML += '<div class="log-entry log-running">▶ Restoring from ' + name + '...</div>';
+    log.scrollTop = log.scrollHeight;
+    api('/api/db/restore', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({backup_file: path})
+    }).then(r=>r.json()).then(d => {
+        if (d.ok) {
+            log.innerHTML += '<div class="log-entry log-ok">✓ Restore complete! Restored: ' + (d.restored || []).join(', ') + '</div>';
+            log.innerHTML += '<div class="log-entry log-running">⟳ Reloading page in 3 seconds...</div>';
+            setTimeout(() => location.reload(), 3000);
+        } else {
+            log.innerHTML += '<div class="log-entry log-error">✗ ' + (d.error || 'Restore failed') + '</div>';
+        }
+    }).catch(e => {
+        log.innerHTML += '<div class="log-entry log-error">✗ Network error: ' + e.message + '</div>';
+    });
+}
+
+function saveYamlConfig() {
+    const m=document.getElementById('yaml-save-msg'); m.textContent='Saving...';
+    api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw_yaml:document.getElementById('config-yaml').value})})
+        .then(r=>r.json()).then(d=>{m.textContent=d.ok?'✅ Saved':'❌ '+(d.error||'');m.className=d.ok?'text-success':'text-danger';if(d.ok)setTimeout(()=>m.textContent='',3000);});
+}
+
+function reloadYaml() { api('/api/config').then(r=>r.json()).then(d=>{if(d.yaml)document.getElementById('config-yaml').value=d.yaml;}); }
+function resetServer() { api('/api/pipeline/reset',{method:'POST'}).then(r=>r.json()).then(d=>{const m=document.getElementById('yaml-save-msg');m.textContent=d.ok?'✅ Reloaded':'❌ '+(d.error||'');m.className=d.ok?'text-success':'text-danger';if(d.ok)setTimeout(()=>m.textContent='',3000);reloadYaml();}); }
+
+function alarmMonitorAction(action) {
+    api('/api/alarm/monitor/' + action, {method: 'POST'})
+        .then(r => r.json())
+        .then(d => {
+            if (!d.ok) alert('Alarm monitor ' + action + ' failed: ' + (d.error || 'unknown error'));
+            pollAlarmStatus();
+        })
+        .catch(e => alert('Alarm monitor ' + action + ' failed: ' + e));
+}
+
+function pollAlarmStatus() {
+    api('/api/alarm/monitor/status').then(r=>r.json()).then(s=>{
+        const el = document.getElementById('alarm-monitor-status');
+        if (!el) return;
+        if (s.running) {
+            el.innerHTML = '<span class="text-success">Running</span>' +
+                ' <span class="text-secondary small">pid ' + (s.pid || '-') +
+                ' · ' + (s.connected_count || 0) + '/' + (s.pv_count || 0) + ' PV' +
+                ' · heartbeat ' + (s.last_heartbeat || '-') + '</span>';
+        } else {
+            el.innerHTML = '<span class="text-secondary">Stopped</span>' +
+                (s.error ? ' <span class="text-danger small">' + s.error + '</span>' : '');
+        }
+    }).catch(function(){});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    pollStatus();
+    pollAlarmStatus();
+    setInterval(pollAlarmStatus, 5000);
+    loadAppendDirs();
+});
+</script>
+{% endblock %}

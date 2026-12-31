@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}MCP Glossary raw JSON — SRF Postmortem Viewer{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col">
+        <h4 class="mb-1"><i class="bi bi-braces me-2"></i>MCP Glossary raw JSON</h4>
+        <div class="text-secondary small">
+            <code>postmortem_get_glossary()</code>가 반환하는 원본 JSON입니다.
+            <a href="/physics" class="ms-2">사람이 읽는 physics view</a>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-secondary py-2 small mb-3">
+    <strong>domain_glossary.json</strong> = 약어/인터록 계층/trip sequence/데이터 규칙,
+    <strong>physics_references.json</strong> = physics topics/참고문헌/PLS-II 파라미터,
+    <strong>analysis_guide.json</strong> = evidence order/금지 표현/good-bad 예시.
+    MCP의 <code>postmortem_get_glossary()</code>는 domain + physics + analysis_guide를 함께 반환합니다.
+</div>
+
+<details open class="mb-3">
+    <summary><strong>domain_glossary.json</strong></summary>
+    <pre class="small mt-2" style="white-space: pre-wrap; max-height: 70vh; overflow: auto;">{{ domain_json }}</pre>
+</details>
+
+<details class="mb-3">
+    <summary><strong>physics_references.json</strong></summary>
+    <pre class="small mt-2" style="white-space: pre-wrap; max-height: 70vh; overflow: auto;">{{ physics_json }}</pre>
+</details>
+
+<details class="mb-3">
+    <summary><strong>analysis_guide.json</strong></summary>
+    <pre class="small mt-2" style="white-space: pre-wrap; max-height: 70vh; overflow: auto;">{{ guide_json }}</pre>
+</details>
+{% endblock %}
